@@ -15,6 +15,12 @@
   #hud{position:fixed;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 12px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5;text-shadow:0 2px 4px rgba(0,0,0,.55)}
   #hud .box{background:rgba(8,40,60,.48);border:2px solid rgba(255,255,255,.38);border-radius:14px;padding:6px 12px;font-weight:800;font-size:clamp(14px,2.6vw,20px);backdrop-filter:blur(3px)}
   #hudBtns{display:flex;gap:8px;pointer-events:auto}
+  /* v24: caixa de itens do topo fica transparente quando a Luma
+     passa atrás dela — nunca cobre o personagem */
+  #hud .box,#energyWrap,#hudBtns,#stageLabel,#toast{transition:opacity .18s ease}
+  #hud.hudDim .box,#hud.hudDim #energyWrap{opacity:.14}
+  #hud.hudDimBtns #hudBtns{opacity:.14}
+  #stageLabel.hudDim,#toast.hudDim{opacity:.14}
   /* barra PEQUENA de energia do especial: enche sozinha com o tempo */
   #energyWrap{margin-top:5px;width:132px;background:rgba(8,40,60,.55);border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:2px;pointer-events:none}
   #energyBar{height:8px;width:0%;border-radius:999px;background:linear-gradient(90deg,#35b6ff,#4de8ff,#ffd94d);transition:width .18s linear}
@@ -174,7 +180,7 @@
   <div class="panel">
     <span class="badge">JWJ Produções</span>
     <h1>🦊 Luma e o<br>Reino das <span class="gold">Marés</span></h1>
-    <p class="sub">O Lorde Vórtex roubou os <b>Cristais da Maré</b> e o mar começou a recuar. Atravesse <b>20 capítulos</b> (<b>100 fases — 5 por capítulo</b>) — praia, floresta, caverna e castelo se alternando, cada vez mais difíceis. Em cada capítulo são <b>só 2 fases especiais, intercaladas</b> com as fases normais (trilhos, avião, barco, balão, submarino e foguete se alternam entre os capítulos), e as fases são <b>mais longas, com checkpoint no meio</b>. <b>Um chefe guarda o fim de cada capítulo</b>, cada um com um ataque diferente! Pelo caminho, <b>converse com os personagens amigos</b> 💬 — as conversas são <b>legendadas em português</b> e trazem dicas da aventura.</p>
+    <p class="sub">Luma, a guardiã do farol, vê o mar recuar quando o <b>Lorde Vórtex</b> rouba os <b>Cristais da Maré</b>. Para trazer a maré de volta, ela parte por praias, florestas, cavernas e castelos, enfrenta chefes e <b>faz amizades pelo caminho</b> — cada novo amigo ajuda a revelar um pedaço da história e a seguir viagem. Uma aventura de coragem, amizade e magia para recuperar os Cristais e salvar o <b>Reino das Marés</b>.</p>
     <button class="btn" id="btnPlay">▶ Jogar</button>
     <button class="btn alt" id="btnHow">Como jogar</button>
     <button class="btn blue" id="btnRestartZero">🔄 Recomeçar do zero</button>
@@ -190,7 +196,6 @@
     <div class="worldTag">🗺️ MAPA DOS 20 CAPÍTULOS</div>
     <div id="levels" class="mapWrap"></div>
     <button class="diffBtn" id="btnResetSave" style="font-size:12px;opacity:.85">🗑️ Apagar salvamento</button>
-    <p class="foot">20 capítulos · 100 fases (5 por capítulo) · 2 especiais intercaladas por capítulo · fases mais longas · checkpoint no meio · mapa 🗺️ · balões bônus 🎈 · história de 15s 🎬 · capítulo 10s 🏆 · vidas 🦊 · personagens e conversas 💬 · especial ✨ · planar com echarpe 🧣 · setas ◀ ▶ maiores · Luma dentro dos veículos · Versão 20</p>
   </div>
 </div>
 
@@ -199,15 +204,15 @@
     <h1 style="font-size:clamp(24px,5vw,38px)">Como jogar</h1>
     <p class="how">
       🏃 <b>Setas ou A/D</b> andam · <b>Shift</b> corre<br>
-      💬 <b>Personagens amigos:</b> chegue perto de um personagem e toque em <b>FALAR</b> (no computador, tecla <b>E</b> ou <b>Enter</b>). A conversa aparece <b>legendada em português</b> na parte de baixo da tela — toque na legenda ou em <b>Continuar ▶</b> para avançar. Na primeira conversa com cada personagem, você ganha um presentinho (coração ou conchas)!<br>
-      🛤️ <b>Fase especial de trilhos:</b> a Luma corre de carrinho pela caverna, subindo e descendo — <b>descendo ela pega mais velocidade</b>! Quando o trilho <b>acaba</b>, aperte <b>PULAR</b> para voar até o próximo trilho. ◀ freia · ▶ acelera<br>
+      💬 <b>Personagens amigos:</b> chegue perto de um personagem e toque em <b>FALAR</b> (no computador, tecla <b>E</b> ou <b>Enter</b>). A conversa aparece <b>legendada em português</b> na parte de baixo da tela — toque na legenda ou em <b>Continuar ▶</b> para avançar. Na primeira conversa com cada personagem, você ganha um presentinho (coração ou conchas)! As <b>conversas mudam a cada capítulo</b>: cada amigo tem várias histórias, dicas e despedidas diferentes.<br>
+      🛤️ <b>Fase especial de trilhos:</b> a Luma corre de carrinho pela caverna, subindo e descendo — <b>descendo ela pega mais velocidade</b>! Quando o trilho <b>acaba</b>, aperte <b>PULAR</b> para voar até o próximo trilho. ◀ freia · ▶ acelera. As <b>pedras são grandes</b> (pule por cima) e <b>pular em cima do morcego mata o inimigo</b> 💥 — vale também para os inimigos das outras fases especiais!<br>
       ✈️ <b>Fase de avião:</b> <b>segure PULAR</b> para subir e solte para descer, desviando das <b>nuvens de tempestade</b> e dos <b>inimigos voadores</b><br>
       ⛵🎈🐠🚀 As especiais se alternam entre os capítulos — <b>só 2 por capítulo, intercaladas</b> com as fases normais: <b>barco nas ondas</b> (pule as pedras e minas), <b>balão</b> e <b>submarino</b> (segure PULAR para subir) ou <b>foguete</b> desviando de asteroides<br>
-      🎈 <b>Um balão flutuante no céu por fase:</b> pule e <b>estoure o balão</b> para entrar numa <b>fase bônus de 25 segundos</b> — <b>cada bônus é diferente</b> (12 cenários: escada do céu, torre de nuvens, caracol, castelo de balões…), com <b>música própria, mais agitada e acelerada</b> 🎵. Pegue os <b>corações amarelos 💛</b> (recuperam coração) — ao pegar <b>todos</b>, você <b>volta automaticamente</b> para a fase normal. Às vezes aparece um <b>poder diferente</b>: escudo com bolhas, ímã de conchas, pulo duplo ou botas rápidas!<br>
+      🎈 <b>Um balão flutuante no céu por fase:</b> pule e <b>estoure o balão</b> para entrar numa <b>fase bônus de 25 segundos</b> — <b>cada bônus é diferente</b> (12 cenários: escada do céu, torre de nuvens, caracol, castelo de balões…), com <b>música própria, mais agitada e acelerada</b> 🎵. Pegue os <b>corações amarelos 💛</b> (recuperam coração) — ao pegar <b>todos</b>, você <b>volta automaticamente</b> para a fase normal. Quase sempre aparece um <b>poder diferente</b> (são <b>8 poderes</b> em rodízio): escudo com bolhas, ímã de conchas, pulo duplo, botas rápidas, <b>🌟 Estrela Cadente invencível</b>, <b>🪶 Pena Leve</b> (cai devagar e pula mais alto), <b>🐚 conchas em dobro</b> e <b>⚡ Energia Turbinada</b>!<br>
       🦊 <b>Sistema de vidas:</b> você começa com <b>5 vidas</b> e <b>3 corações ❤️</b>. Perder todos os corações custa <b>1 vida</b> e você volta com os corações cheios. A cada <b>100 corações amarelos 💛</b> coletados na aventura, ganha <b>+1 vida</b>; ao <b>vencer o chefe de um capítulo</b>, ganha <b>+1 coração de vida</b> (o total de corações aumenta!)<br>
       🦘 <b>Espaço / Z</b> pula (segure para pular mais alto)<br>
       🧣 <b>Planar com o echarpe:</b> no ar, <b>segure PULAR</b> (no computador, segurar <b>Espaço</b> ou a tecla <b>F</b>) e a Luma abre o <b>echarpe como uma asa</b> e plana, descendo bem devagar — use ◀ ▶ para guiar o voo e solte para cair. Ótimo para atravessar vãos grandes!<br>
-      💥 <b>Pule na cabeça</b> dos inimigos e dos chefes para derrotá-los<br>
+      💥 <b>Pule na cabeça</b> dos inimigos e dos chefes para derrotá-los — são <b>18 tipos de inimigos</b>, cada um de um jeito: ostra e vela pulando, gaivota e livro mergulhando, cobra que acelera de repente, macaco que <b>joga banana</b>, esqueleto que para e anda, pedra rolante rápida e <b>lesma/armadura duras</b>, que precisam de <b>2 pulos</b> na cabeça!<br>
       ✨ <b>Barra de energia (pequena, no topo):</b> ela <b>enche sozinha</b> com o tempo — derrotar inimigos e pegar conchas enche mais rápido. Quando estiver <b>cheia e brilhando</b>, toque em <b>✨ ESPECIAL</b> (no computador, tecla <b>C</b>): a <b>Onda da Maré</b> toma a tela inteira e <b>mata todos os inimigos que estão na tela</b>! No chefe, ela limpa os ajudantes/tiros e tira vida dele<br>
       ⚠️ Encostar de lado machuca — e o <b>Ouriço Espinhoso</b> não pode ser pisado!<br>
       🐚 Pegue conchas douradas e bata nos <b>blocos dourados</b> por baixo<br>
@@ -216,8 +221,9 @@
       ⚔️ <b>Chefe só no fim de cada capítulo</b> — são <b>20 capítulos (100 fases, 5 por capítulo)</b>, cada chefe ataca de um jeito e fica mais difícil<br>
       🗺️ No <b>mapa</b> da tela inicial você escolhe capítulo e fase já desbloqueados · 🎚️ a <b>dificuldade</b> (Fácil/Médio/Difícil) muda a velocidade dos inimigos e a vida do chefe — as <b>5 vidas e os 3 corações</b> são os mesmos em todas<br>
       💾 O progresso é <b>salvo automaticamente</b> neste aparelho — feche e volte quando quiser, o botão Continuar te leva de volta; para apagar tudo e voltar ao capítulo 1, toque em <b>🔄 Recomeçar do zero</b> no menu (pede confirmação)<br>
-      🎬 Na <b>primeira vez</b> que você jogar, rola a <b>animação da história (15 segundos)</b> — depois ela não repete; para rever, toque em <b>🎬 História</b> no menu<br>
+      🎬 Na <b>primeira vez</b> que você jogar, rola a <b>animação da história (30 segundos, bem devagar, com textos grandes)</b> — depois ela não repete; para rever, toque em <b>🎬 História</b> no menu<br>
       🎉 Ao concluir <b>cada fase</b> rola uma <b>animação de vitória diferente, de 7 segundos</b>; ao vencer o <b>chefe e fechar um capítulo</b>, rola uma <b>animação mágica de 10 segundos</b>: a cena da vitória sobre o chefe (diferente em cada capítulo) e a Luma seguindo o caminho encantado até o próximo capítulo (dá para pular depois de 1,5s)<br>
+      ✨ <b>Novidade em cada fase:</b> toda fase tem uma novidade própria (chuva de conchas, estrelas de energia, jardim de molas, fonte de bolhas, caminho de corações, blocos surpresa, plataformas douradas, turbo no chão, cristais de energia ou conchas da realeza) — ela é anunciada ao entrar na fase e aparece no mapa!<br>
       🌀 <b>Cada fase é diferente e sobe e desce</b> como uma trilha viva: jangadas e elevadores que se movem, plataformas que somem e voltam, portais de espelho e até vento na Torre do Vórtex!<br>
       📱 No celular: botões na tela ◀ ▶ à esquerda, ✨ ESPECIAL/BOLHA/CORRER/PULAR à direita (segurar PULAR no ar = planar com o echarpe 🧣) e <b>💬 FALAR</b> quando estiver perto de um personagem. A tela <b>acompanha o celular automaticamente</b>: em pé ela fica em pé, deitado ela fica larga — sem precisar escolher nada
     </p>
@@ -283,6 +289,24 @@
    do avião, casco do barco, cesto do balão e carrinho dos trilhos
    cobrindo as pernas; no submarino e no foguete o rosto dela
    aparece atrás do vidro da janelinha
+   v21: tela inicial só com a sinopse da aventura (história +
+   amizades pelo caminho); removido o texto longo do final da tela
+   v22: história do começo mais LENTA (30s, 6s por cena, movimentos
+   acompanhando) e textos BEM maiores, com quebra de linha
+   v23: obstáculos das fases especiais CLAROS — pedras dos trilhos
+   bem maiores (com faixa de aviso), halo de perigo pulsante em
+   todo obstáculo, hitbox justa e pular EM CIMA do inimigo MATA
+   o inimigo (carrinho caindo no morcego etc.), com quique
+   v24: VARIEDADE — conversas dos amigos mudam a cada capítulo
+   (várias saudações/histórias/dicas/despedidas por personagem),
+   8 poderes no bônus em rodízio (novos: Estrela Cadente
+   invencível, Pena Leve, conchas em dobro, Energia Turbinada)
+   e 18 tipos de inimigos com comportamentos próprios (ostra,
+   gaivota, lesma tanque, cobra que acelera, macaco que joga
+   banana, esqueleto, pedra rolante, vela, armadura, livro);
+   caixa de itens do topo fica transparente atrás da Luma;
+   NOVIDADE EM CADA FASE (10 tipos em rodízio, anunciada ao
+   entrar e no mapa, com itens/estruturas de verdade)
    ============================================================ */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 let VW=960,VH=540,DPR=1;
@@ -410,7 +434,22 @@ for(let ch=0;ch<20;ch++){
   boss:bossName,kind:BOSS_KINDS[world],special:null,layout:world*3+2});
 }
 const TOTAL_LEVELS=LEVELS.length; /* 100 */
-const ENEMY_POOL=[['crab','turtle','bee','urchin'],['mushroom','bee','turtle','spider'],['bat','spider','ghost','urchin'],['ghost','bat','spider','mushroom']];
+/* v24: variedade de inimigos — 18 tipos, cada mundo com os seus,
+   com comportamentos diferentes (pula, acelera, tanque de 2 pulos,
+   joga banana, rola rápido, mergulha voando...) */
+const ENEMY_POOL=[
+ ['crab','turtle','bee','urchin','clam','seagull','snail'],
+ ['mushroom','bee','turtle','spider','snake','monkey','snail'],
+ ['bat','spider','ghost','urchin','skeleton','rock','candle'],
+ ['ghost','bat','spider','mushroom','armor','book','candle']];
+const ENEMY_FLY=new Set(['bee','bat','ghost','seagull','book']);
+const ENEMY_INFO={ /* hp, comportamento, escala de velocidade */
+ crab:{},turtle:{spd:.7},bee:{},urchin:{spd:.55},mushroom:{spd:.8},
+ bat:{},spider:{spd:.9},ghost:{spd:.75},
+ clam:{beh:'hop',spd:.65},seagull:{beh:'swoop',spd:1.15},snail:{hp:2,spd:.38},
+ snake:{beh:'dash',spd:.8},monkey:{beh:'throw',spd:.75},
+ skeleton:{beh:'pause',spd:.95},rock:{beh:'roll',spd:1.55},candle:{beh:'hop',spd:.8},
+ armor:{hp:2,spd:.62},book:{beh:'swoop',spd:1.05}};
 
 /* ---------------- 12 trilhas bonitas (uma por fase) ----------------
    Composição de verdade: progressão de acordes (I–V–vi–IV e variantes),
@@ -601,7 +640,9 @@ let bonus=null; /* fase bônus dos balões */
 let particles=[],floaters=[],bubbles=[],shots=[];
 /* energia do especial (v16): barra pequena, enche AUTOMATICAMENTE */
 let energy=0,specialFxT=0,specialFxMax=1.7,specialKills=0;
-function gainEnergy(n){const was=energy>=100;energy=clamp(energy+n,0,100);
+function gainEnergy(n){const was=energy>=100;
+ if(player.power&&player.power.kind==='energy')n*=2.6; /* ⚡ Energia Turbinada */
+ energy=clamp(energy+n,0,100);
  if(!was&&energy>=100){sfx('energyFull');toast('✨ Energia cheia! Toque em ESPECIAL (tecla C)');}
  updateEnergyBar();}
 function updateEnergyBar(){const w=$('energyWrap'),b=$('energyBar'),btn=$('tSpecial');
@@ -609,6 +650,28 @@ function updateEnergyBar(){const w=$('energyWrap'),b=$('energyBar'),btn=$('tSpec
  if(w)w.classList.toggle('full',energy>=100);
  if(btn)btn.classList.toggle('ready',energy>=100);}
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('hidden');toastT=2.6;}
+/* v24: a caixa de itens do topo (vidas/corações/conchas + energia),
+   os botões, a barra do chefe e os avisos ficam transparentes
+   quando a Luma passa atrás deles, para não cobrir o personagem */
+function updateHudDim(){
+ const hud=$('hud');if(!hud)return;
+ const playing=(state==='play'||state==='bonus'||state==='dialogue');
+ if(!playing||hud.classList.contains('hidden')){
+  hud.classList.remove('hudDim','hudDimBtns');
+  $('stageLabel').classList.remove('hudDim');$('toast').classList.remove('hudDim');return;}
+ const cw=window.innerWidth||VIEW.w,ch=window.innerHeight||VIEW.h;
+ const sx=(player.x+player.w/2-cam.x)/VIEW.w*cw;
+ const sy=(player.y-cam.y)/VIEW.h*ch;
+ const sy2=(player.y+player.h-cam.y)/VIEW.h*ch;
+ const overlaps=(el,pad)=>{
+  if(!el||el.classList.contains('hidden'))return false;
+  const r=el.getBoundingClientRect();if(r.width<4||r.height<4)return false;
+  return sx>r.left-(pad||26)&&sx<r.right+(pad||26)&&sy2>r.top-14&&sy<r.bottom+(pad||26);};
+ hud.classList.toggle('hudDim',overlaps($('hudLeft'))||overlaps($('energyWrap')));
+ hud.classList.toggle('hudDimBtns',overlaps($('hudBtns')));
+ $('stageLabel').classList.toggle('hudDim',overlaps($('bossBarWrap'))||overlaps($('bossName')));
+ $('toast').classList.toggle('hudDim',overlaps($('toast'),10));
+}
 
 /* ============================================================
    PERSONAGENS AMIGOS (v15) — interações com legenda em português
@@ -653,6 +716,205 @@ const NPC_DEFS=[
    tip:'Perto do chefe, guarde seus corações: pule na cabeça dele quando ele ficar cansado e com estrelinhas girando.',
    bye:'Tic-tac! Não perca tempo, guardiã: a maré não espera!'}],
 ];
+
+/* v24: VARIEDADE DE CONVERSAS — cada amigo tem várias saudações,
+   histórias, dicas, despedidas e falas de repetição. A escolha muda
+   a cada capítulo/fase (determinística), então a mesma conversa
+   nunca se repete igual ao longo da aventura. */
+const NPC_CHATS={
+ turtle:{greet:[
+   'Luma, minha querida! Hoje o vento trouxe cheiro de maré voltando. Será que é você chegando?',
+   'Ora, ora... a guardiã do farol em pessoa! Senta aqui um pouquinho, a areia está morninha.',
+   'Você voltou, Luma! Os peixinhos me contaram que viram seu echarpe voando por aí.',
+   'Luma! Eu estava justamente remendando a rede e pensando: cadê nossa heroína?'],
+  story:[
+   'Quando eu era uma tartaruguinha, o farol piscava três vezes para chamar os barcos perdidos. Hoje ele só pisca uma...',
+   'Meu avô dizia que cada Cristal guarda um pedaço do barulho das ondas. Sem eles, o mar fica quieto demais.',
+   'Ontem encontrei uma garrafa com um desenho do Vórtex. Alguém anda avisando a gente, Luma.',
+   'As gaivotas estão nervosas: elas sentem a maré presa lá longe, esperando para voltar.'],
+  tip:[
+   'Se a energia do especial estiver cheia e brilhando, use sem medo: a Onda da Maré limpa a tela!',
+   'Segure PULAR no ar para planar com o echarpe e atravessar os vãos grandes sem cair.',
+   'Concha também enche sua energia. Pegar tudo pelo caminho deixa o especial pronto rapidinho.'],
+  bye:[
+   'Vai com calma e com coragem, querida. O mar sabe esperar quem não desiste.',
+   'Quando a maré voltar, prometo uma sopa de algas para comemorar!',
+   'Cuida desse echarpe, viu? Ele já virou lenda aqui na praia.'],
+  repeat:[
+   'Já conversamos, querida, mas sua visita sempre alegra minha praia!',
+   'De novo por aqui, Luma? O caminho do Cristal continua logo ali na frente.',
+   'Tartaruga velha não esquece: você está indo muito bem, guardiã!']},
+ crab:{greet:[
+   'Luma! Olha só o que achei hoje: uma concha que canta quando encosta no ouvido!',
+   'Ei, ei! Cuidado onde pisa, minha coleção de conchas está espalhada por aqui!',
+   'A guardiã chegou! Aposto que você veio ver minha concha mais brilhante, né?',
+   'Luma, rapidinho: você viu uma concha azul por aí? É a última que falta na minha coleção!'],
+  story:[
+   'Desde que o Vórtex passou, as conchas pararam de chegar com a maré. Minha coleção ficou congelada no tempo...',
+   'Dizem que existe uma concha dourada gigante no fundo do Reino. Um dia eu acho ela!',
+   'Meu tio Caranguejo mora do outro lado da praia e jura que viu um Cristal brilhando na água.',
+   'Eu conto minhas conchas toda noite: 1.204! Se a maré voltar, vou passar de 2.000 fácil.'],
+  tip:[
+   'Poder novo no bônus: a Estrela Cadente deixa você invencível por alguns segundos!',
+   'O ímã de conchas puxa tudo de pertinho. Com conchas em dobro, então, é festa!',
+   'Caranguejo inimigo anda de ladinho, mas pular na cabeça dele resolve rapidinho.'],
+  bye:[
+   'Se sobrar concha, lembra do Bento aqui, tá? Boa aventura!',
+   'Vai lá, Luma! E volta para me contar tudo depois!',
+   'Pinças cruzadas por você, guardiã!'],
+  repeat:[
+   'A gente já se falou, Luma! Minhas conchas mandam um oi.',
+   'De novo aqui? Aproveita e admira minha coleção rapidinho!',
+   'Segue em frente, guardiã: concha nenhuma vale mais que os Cristais!']},
+ owl:{greet:[
+   'Hmm... passos leves, echarpe ao vento. Só pode ser a Luma chegando à minha biblioteca.',
+   'Silêncio na floresta, por favor... ah, é você, guardiã. Pode falar, você tem passe livre.',
+   'Luma! Eu estava relendo a profecia da maré. Quer ouvir a parte que fala de você?',
+   'Boa noite, boa tarde, bom dia — coruja bibliotecária perde a noção do tempo, Luma.'],
+  story:[
+   'No livro mais antigo daqui, o Vórtex era só um vento triste que ninguém convidava para brincar...',
+   'A profecia diz: "quando o echarpe virar asa, a maré encontra o caminho de casa". Interessante, não?',
+   'Cada capítulo da sua aventura vira uma página nova no meu livro. Já estamos bem longe!',
+   'Os cogumelos da floresta guardam memórias: quem quica neles ouve risadas de antigamente.'],
+  tip:[
+   'A Pena Leve do bônus faz você cair devagarinho e pular mais alto. Muito útil nas copas!',
+   'Abelha voa em onda: espere ela subir para passar por baixo com segurança.',
+   'Macaco travesso joga banana! Fique de olho e pule quando ele arremessar.'],
+  bye:[
+   'Que suas páginas sejam felizes, pequena guardiã.',
+   'Volte quando quiser: sempre há um livro e um chá de folhas esperando.',
+   'A floresta inteira está lendo sua história, Luma. Não pare agora!'],
+  repeat:[
+   'Já conversamos, Luma. A biblioteca continua de portas abertas para você.',
+   'Relendo nossa conversa anterior... foi ótima. Agora siga em frente!',
+   'Hmm, de volta tão cedo? O Cristal não vai se pegar sozinho, guardiã.']},
+ frog:{greet:[
+   'Croac-croac! Luma, ouviu? Compus um refrão novo só para a sua chegada!',
+   'Ei, guardiã! Meu banjo de folha está afinado e esperando a festa da maré!',
+   'Luma! O rio me contou que você anda pulando mais alto que sapo em dia de chuva!',
+   'Croac! Que bom te ver. Senta na vitória-régia, mas só um pouquinho, tá?'],
+  story:[
+   'Minha música tem um buraco no meio: é o som da maré que falta. Quando ela voltar, eu completo!',
+   'Os vaga-lumes da floresta fazem o coro das minhas canções. Sem maré, eles cantam baixinho...',
+   'Um dia toquei para o Vórtex de longe. Ele fez uma careta e foi embora. Música espanta tristeza!',
+   'O rio já foi tão cheio que eu fazia show de barco. Hoje faço show de poça mesmo.'],
+  tip:[
+   'Cobra da floresta acelera de repente! Espere ela passar e pule na cabeça dela.',
+   'Lesma de casca dura aguenta dois pulos na cabeça. Não desista no primeiro!',
+   'Com as Botas Rápidas você corre que nem rio depois da chuva!'],
+  bye:[
+   'Vai, Luma! Já estou ensaiando a música da vitória!',
+   'Croac de boa sorte para você, guardiã!',
+   'Quando voltar, quero ouvir a aventura inteira, com detalhes!'],
+  repeat:[
+   'Já conversamos, Luma, mas posso tocar um trechinho de novo!',
+   'Croac! De volta? O Cristal fica logo ali, segue o som do rio!',
+   'Minha música continua esperando você terminar a aventura!']},
+ bat:{greet:[
+   'Luma! Não se assuste com minhas asas: sou só o Nilo, o cartógrafo mais perdido da caverna.',
+   'Você chegou! Meu mapa dizia que uma heroína passaria por aqui hoje. Acertei!',
+   'Ei, guardiã! Desenhei um atalho novo no mapa. Quer que eu te mostre onde fica?',
+   'Luma, cuidado com o eco: ele repete tudo que a gente fala... fala... fala...'],
+  story:[
+   'O Vórtex apagou metade dos meus mapas com um sopro. Estou redesenhando tudo, pedra por pedra.',
+   'Debaixo da caverna existe um rio que canta. Dizem que ele nasce de um Cristal escondido.',
+   'Cada cristal brilhante daqui é uma lanterninha que os antigos deixaram para quem se perdesse.',
+   'Eu já mapeei 300 túneis! Bom... 297. Três deles eu inventei sem querer.'],
+  tip:[
+   'Esqueleto da caverna para e anda, para e anda. Aproveite a pausa para pular nele!',
+   'Pedra rolante vem rápida: pule cedo ou use o especial para limpar o caminho.',
+   'Vela assombrada pula de um lado para o outro. Acerte o ritmo e pule na cabeça dela!'],
+  bye:[
+   'Segue os cristais brilhantes, Luma. Meu mapa nunca erra... quase nunca.',
+   'Se se perder, chama meu nome três vezes. O eco me avisa!',
+   'Boa viagem, guardiã! Vou desenhar seu caminho no mapa dos heróis.'],
+  repeat:[
+   'Já conversamos, Luma! Meu mapa continua dizendo: é por ali!',
+   'De volta, guardiã? O eco já estava com saudade da sua voz.',
+   'Segue em frente: desenhei uma estrelinha no seu destino!']},
+ firefly:{greet:[
+   'Pisca-pisca-pisca! Luma, minha luz ficou mais forte só de te ver!',
+   'Oi, oi! Sou a Luzia, a menor guia da maior caverna do Reino!',
+   'Luma! Quer que eu ilumine seu caminho um pouquinho? É meu trabalho favorito!',
+   'Pisca! Você brilha mais que eu hoje, guardiã. Que echarpe lindo!'],
+  story:[
+   'Quando a maré sumiu, a caverna ficou mais escura. Minha luzinha virou farol dos perdidos!',
+   'Nós, vaga-lumes, fazemos fila de luz para mostrar a saída para quem tem medo do escuro.',
+   'Uma vez guiei um filhote de morcego até em casa. Ele chorou de alegria, acredita?',
+   'Dizem que o primeiro Cristal nasceu de uma estrela que caiu no mar. Eu acredito!'],
+  tip:[
+   'A Energia Turbinada do bônus enche a barra do especial bem mais rápido!',
+   'Fantasma flutua devagar: pule na cabeça dele quando ele descer pertinho.',
+   'No bônus, pegue todos os corações amarelos e você volta sozinha para a fase!'],
+  bye:[
+   'Brilha, Luma, brilha! Vou piscar daqui torcendo por você!',
+   'Segue a luz dos cristais e a do seu coração, guardiã!',
+   'Até logo! Minha luzinha fica acesa esperando você voltar.'],
+  repeat:[
+   'Já conversamos, Luma, mas piscar para você nunca cansa!',
+   'Pisca-pisca! O caminho continua logo ali, guardiã!',
+   'De volta? Então brilha mais um pouquinho e segue em frente!']},
+ gargoyle:{greet:[
+   'Luma... cem anos de pedra e eu nunca vi coragem tão pequenina e tão grande ao mesmo tempo.',
+   'A guardiã voltou ao castelo. As pedras antigas sussurraram seu nome a noite toda.',
+   'Não tenha medo das minhas asas, Luma. Elas só servem para abraçar o vento.',
+   'Você de novo, raposinha valente. O castelo inteiro reconhece seus passos.'],
+  story:[
+   'Este castelo já teve festas com a maré batendo nas muralhas. Hoje só o silêncio bate...',
+   'O Vórtex passou por aqui uma vez e todas as velas se apagaram juntas. Eu vi, Luma. Eu vi.',
+   'Debaixo da torre existe uma sala de espelhos que mostra quem a gente pode ser. Um dia te levo lá.',
+   'Cada pedra daqui guarda um nome de quem protegeu o Reino. O seu já está sendo escrito.'],
+  tip:[
+   'Armadura assombrada aguenta dois pulos na cabeça. O segundo derruba!',
+   'Livro voador mergulha em onda: espere ele subir para passar.',
+   'Guarde o especial para quando a tela estiver cheia de inimigos. Vale muito!'],
+  bye:[
+   'Que as pedras antigas protejam seus passos, guardiã.',
+   'Volte com a maré, Luma. O castelo quer ouvir o mar de novo.',
+   'Eu fico aqui, vigiando. Você vai lá e salva todo mundo. Combinado?'],
+  repeat:[
+   'Já conversamos, Luma. Minha vigília continua, e sua missão também.',
+   'As pedras lembram de você, guardiã. Siga em frente.',
+   'De volta tão cedo? O chefe não vai esperar para sempre...']},
+ crow:{greet:[
+   'Tic-tac, tic-tac! Luma, você chegou dois minutos adiantada. Impressionante!',
+   'A guardiã em pessoa! Meu relógio parou de novo só para te ver passar.',
+   'Luma! Ajustei todos os relógios do castelo. Só falta a maré voltar para eles andarem!',
+   'Tic-tac! Sabia que corvo relojoeiro nunca se atrasa? Eu só me adianto para te esperar.'],
+  story:[
+   'Quando o Vórtex roubou os Cristais, todos os relógios do Reino pararam no mesmo segundo.',
+   'Eu guardo as engrenagens de um relógio que marcava a hora da maré alta. Que saudade...',
+   'Dizem que quem recuperar os Cristais ganha um dia inteiro de presente. Eu quero o meu!',
+   'Meu bisavô era o corvo que anunciava a chegada dos barcos. Tic-tac, que orgulho!'],
+  tip:[
+   'Perto do chefe, chegue com a energia cheia: o especial tira vida dele e limpa a tela!',
+   'Vela assombrada e livro voador adoram aparecer juntos. Um de cada vez, Luma!',
+   'Conchas em dobro no bônus: cada concha vale por duas. Aproveite!'],
+  bye:[
+   'Tic-tac! Não perca tempo, guardiã: a maré não espera!',
+   'Vai, Luma! Vou contar os segundos até você voltar vitoriosa!',
+   'Que seus ponteiros apontem sempre para a coragem!'],
+  repeat:[
+   'Já conversamos, Luma! Tic-tac, o tempo da aventura continua correndo!',
+   'De volta? Meu relógio diz que o Cristal está logo ali!',
+   'Tic-tac! Sem tempo a perder, guardiã!']},
+};
+const LUMA_CHAT=[
+ 'Oi! Que bom encontrar um amigo no caminho. A aventura fica mais leve assim!',
+ 'Olá! Estava mesmo precisando de uma pausa e de uma boa conversa.',
+ 'Oi, oi! Você não imagina o que já passei até chegar aqui!',
+ 'Que alegria te ver! Cada amigo que faço me dá mais força para continuar.'];
+const LUMA_CHAT2=[
+ 'Entendi! Vou guardar essa dica com carinho. Obrigada!',
+ 'Boa! Isso vai me ajudar muito daqui para frente.',
+ 'Anotado no coração! Você sempre sabe o que dizer.',
+ 'Perfeito! Com amigos assim, nenhum chefe me assusta.'];
+const LUMA_BYE=[
+ 'Obrigada pela conversa! Prometo trazer a maré de volta para todo mundo. 🌊',
+ 'Até logo! Quando a maré voltar, a gente comemora junto!',
+ 'Você é um amigo de verdade. Não vou decepcionar o Reino das Marés!',
+ 'Tchauzinho! Meu echarpe e eu temos uma missão para terminar!'];
+
 const LAYOUT_HINTS=[
  'Nesta praia tranquila, aproveite para pegar todas as conchas do caminho.',
  'Suba pelas pedras do farol com calma: pulo segurado sobe mais alto.',
@@ -670,27 +932,35 @@ let dialogue=null,nearNpc=null;
 function npcLines(npc){
  const def=npc.def,lv=LEVELS[levelIdx],ch=Math.floor(levelIdx/5);
  const id=levelIdx+'-'+npc.slot;
+ const chat=NPC_CHATS[def.kind]||{greet:[],story:[],tip:[],bye:[],repeat:[]};
+ /* escolha determinística que muda a cada capítulo e fase:
+    a mesma fala não se repete igual na aventura */
+ const pick=(arr,extra)=>arr.length?arr[((ch*3+levelIdx+(extra||0))%arr.length+arr.length)%arr.length]:'';
+ const line=(who,role,icon,col,text)=>({who,role,icon,col,text});
+ const npcLine=t=>line(def.name,def.role,def.icon,def.col,t);
+ const lumaLine=t=>line('Luma','guardiã do farol','🦊','#ffb03c',t);
  if(save.talked.includes(id))
-  return[{who:def.name,role:def.role,icon:def.icon,col:def.col,
-   text:'A gente já conversou, Luma! '+(L.bossPhase?'Cuidado com o '+lv.boss+', ele está logo ali na frente!':'Segue em frente: o Cristal está no fim da fase!')}];
+  return[npcLine(pick(chat.repeat,npc.slot)||('A gente já conversou, Luma! '+(L.bossPhase?'Cuidado com o '+lv.boss+', ele está logo ali na frente!':'Segue em frente: o Cristal está no fim da fase!')))];
  const lines=[];
+ const greet=pick([def.hello,...chat.greet],npc.slot);
+ const story=pick(chat.story,npc.slot+1);
+ const tip=pick([def.tip,...chat.tip],npc.slot+2);
+ const bye=pick([def.bye,...chat.bye],npc.slot+3);
  if(npc.slot===0){
-  lines.push({who:def.name,role:def.role,icon:def.icon,col:def.col,text:def.hello});
-  lines.push({who:'Luma',role:'guardiã do farol',icon:'🦊',col:'#ffb03c',
-   text:'Oi, '+def.name+'! Estou atravessando '+(ch===0?'o primeiro capítulo':('o capítulo '+(ch+1)))+' — '+CHAPTER_NAMES[ch]+' — para recuperar os Cristais da Maré que o Lorde Vórtex roubou.'});
-  lines.push({who:def.name,role:def.role,icon:def.icon,col:def.col,
-   text:LAYOUT_HINTS[lv.layout%12]+' '+def.tip});
+  lines.push(npcLine(greet));
+  lines.push(lumaLine(pick(LUMA_CHAT,ch)+' Estou atravessando '+(ch===0?'o primeiro capítulo':('o capítulo '+(ch+1)))+' — '+CHAPTER_NAMES[ch]+' — para recuperar os Cristais da Maré que o Lorde Vórtex roubou.'));
+  if(story)lines.push(npcLine(story));
+  lines.push(npcLine(LAYOUT_HINTS[lv.layout%12]+' '+tip));
+  lines.push(lumaLine(pick(LUMA_CHAT2,ch+1)));
  }else{
-  lines.push({who:def.name,role:def.role,icon:def.icon,col:def.col,
-   text:L.bossPhase?('Luma, espera! Logo ali na frente está o '+lv.boss+', o chefe deste capítulo. Ele '+CHAPTER_BOSSES[ch%4].attackHint+'.')
-    :('Você já veio até aqui, Luma! Falta pouco para o Cristal desta fase: '+lv.name+'.')});
-  lines.push({who:'Luma',role:'guardiã do farol',icon:'🦊',col:'#ffb03c',
-   text:L.bossPhase?'Obrigada pelo aviso! Vou pular na cabeça dele quando ele ficar cansado.':'Obrigada! E o balão bônus, você viu por aí?'});
-  lines.push({who:def.name,role:def.role,icon:def.icon,col:def.col,
-   text:L.bossPhase?def.bye:'Vi sim: ele flutua no céu da fase. Estoure o balão pulando para entrar na fase bônus dos corações amarelos! '+def.bye});
+  lines.push(npcLine(L.bossPhase?('Luma, espera! Logo ali na frente está o '+lv.boss+', o chefe deste capítulo. Ele '+CHAPTER_BOSSES[ch%4].attackHint+'.')
+    :(pick(['Você já veio até aqui, Luma!','Quase lá, guardiã!','Olha só quem chegou até aqui!','Falta pouco, Luma, eu sinto!'],ch)+' Falta pouco para o Cristal desta fase: '+lv.name+'.')));
+  lines.push(lumaLine(L.bossPhase?pick(['Obrigada pelo aviso! Vou pular na cabeça dele quando ele ficar cansado.','Pode deixar: já enfrentei chefes antes e não vou recuar agora!','Entendi! Vou guardar energia para o especial e ficar de olho nos ataques.'],ch)
+   :pick(['Obrigada! E o balão bônus, você viu por aí?','Que bom ouvir isso! Viu algum balão flutuando por aqui?','Ufa! E o bônus dos corações amarelos, fica para que lado?'],ch)));
+  if(story&&!L.bossPhase)lines.push(npcLine(story));
+  lines.push(npcLine(L.bossPhase?bye:'Vi sim: ele flutua no céu da fase. Estoure o balão pulando para entrar na fase bônus dos corações amarelos! '+bye));
  }
- lines.push({who:'Luma',role:'guardiã do farol',icon:'🦊',col:'#ffb03c',
-  text:'Obrigada, '+def.name+'! Prometo trazer a maré de volta para todo mundo. 🌊'});
+ lines.push(lumaLine(pick(LUMA_BYE,ch+npc.slot)));
  return lines;
 }
 function showDialogueLine(){
@@ -759,6 +1029,55 @@ function updateNearNpc(){
    ⛵ barco / 🎈 balão / 🐠 submarino / 🚀 foguete (rodízio).
    Chegar ao fim do percurso conclui a fase (vitória de 7s).
    ============================================================ */
+
+/* v24: NOVIDADE EM CADA FASE — cada uma das 100 fases tem uma
+   novidade própria em rodízio (10 tipos), anunciada ao entrar na
+   fase e mostrada no mapa: itens e estruturas de verdade no
+   caminho, não só o nome. */
+const NOVELTIES=[
+ {kind:'shellrain',icon:'🐚',name:'Chuva de Conchas',desc:'arcos extras de conchas douradas pelo caminho'},
+ {kind:'stars',icon:'⭐',name:'Estrelas de Energia',desc:'pegue as estrelas para encher a barra do especial'},
+ {kind:'springs',icon:'🌀',name:'Jardim de Molas',desc:'molas extras para voar bem alto'},
+ {kind:'bubbles',icon:'🫧',name:'Fonte de Bolhas',desc:'bolhas mágicas dão escudo e bolhas para atirar'},
+ {kind:'hearts',icon:'💛',name:'Caminho de Corações',desc:'corações amarelos escondidos na fase recuperam coração'},
+ {kind:'blocks',icon:'🎁',name:'Blocos Surpresa',desc:'blocos dourados extras para bater por baixo'},
+ {kind:'platforms',icon:'☁️',name:'Plataformas Douradas',desc:'plataformas extras no alto, cheias de conchas'},
+ {kind:'speedpads',icon:'💨',name:'Turbo no Chão',desc:'pise nas setas turbo para disparar para frente'},
+ {kind:'crystals',icon:'💎',name:'Cristais de Energia',desc:'cristais brilhantes enchem muito a barra do especial'},
+ {kind:'goldenshells',icon:'👑',name:'Conchas da Realeza',desc:'conchas gigantes que valem 10 conchas cada'}];
+function phaseNovelty(idx){
+ const ch=Math.floor(idx/5);
+ let nov=NOVELTIES[(idx*3+ch*2)%NOVELTIES.length];
+ /* nas especiais, novidade estrutural vira coletável equivalente */
+ if(LEVELS[idx].special&&['springs','blocks','platforms'].includes(nov.kind))
+  nov=NOVELTIES[{springs:1,blocks:8,platforms:9}[nov.kind]];
+ return nov;
+}
+function noveltyCollect(it){
+ const p=player;it.taken=true;
+ if(it.kind==='stars'){gainEnergy(25);sfx('power');
+  floater(it.x,it.y-20,'⭐ +energia','#ffd94d');burst(it.x,it.y,'#ffd94d',16,170);}
+ else if(it.kind==='crystals'){gainEnergy(42);sfx('crystal');
+  floater(it.x,it.y-20,'💎 +muita energia','#4de8ff');burst(it.x,it.y,'#4de8ff',20,190);}
+ else if(it.kind==='bubbles'){
+  if(!p.shield){p.shield=true;toast('🫧 Bolha mágica: escudo + bolhas (X / BOLHA)!');}
+  else gainEnergy(18);
+  sfx('bubble');floater(it.x,it.y-20,'🫧','#aee9ff');burst(it.x,it.y,'#aee9ff',16,150);}
+ else if(it.kind==='hearts'){
+  save.yellowHearts++;persist();
+  if(save.yellowHearts%100===0){save.lives++;sfx('power');
+   floater(it.x,it.y-24,'🦊 +1 VIDA! (100 💛)','#ffd94d');}
+  else if(p.hearts<save.maxHearts){p.hearts++;sfx('heart');
+   floater(it.x,it.y-20,'💛 +1 ❤️','#ffd94d');}
+  else{p.shells+=15;sfx('heart');floater(it.x,it.y-20,'💛 +15 🐚','#ffd94d');}
+  burst(it.x,it.y,'#ffd94d',16,160);}
+ else if(it.kind==='goldenshells'){
+  const gain=(p.power&&p.power.kind==='shells2')?20:10;
+  p.shells+=gain;gainEnergy(10);sfx('power');
+  floater(it.x,it.y-22,'👑 +'+gain+' 🐚','#ffd94d');burst(it.x,it.y,'#ffd94d',24,210);}
+ updateHud();
+}
+
 function genSpecial(idx,chapter,world,R){
  const type=LEVELS[idx].special;
  const goal=9200+chapter*190+(type==='rocket'?900:0); /* v19: fases mais longas */
@@ -771,8 +1090,8 @@ function genSpecial(idx,chapter,world,R){
    const dy=clamp((R()*2-1)*190,190-y,478-y);
    sp.segs.push({x1:x,y1:y,x2:x+len,y2:y+dy});
    for(let i=0;i<4;i++){const t=(i+1)/5;sh(x+len*t,y+dy*t-58);}
-   if(R()<.55&&x>500)sp.obs.push({kind:'rock',x:x+len*(.35+R()*.4),r:24+R()*10,hit:false});
-   if(R()<.5&&x>700)sp.obs.push({kind:'bat',x:x+len*.5,y:y+dy*.5-128-R()*60,r:26,ph:R()*6,hit:false});
+   if(R()<.55&&x>500)sp.obs.push({kind:'rock',x:x+len*(.35+R()*.4),r:42+R()*14,hit:false}); /* v23: pedra GRANDE e visível */
+   if(R()<.5&&x>700)sp.obs.push({kind:'bat',x:x+len*.5,y:y+dy*.5-132-R()*56,r:36,ph:R()*6,hit:false});
    const gap=112+R()*58+Math.min(22,chapter*1.1); /* trilho acaba: pular! */
    for(let i=0;i<4;i++){const t=i/3;sh(x+len+gap*t,y+dy-Math.sin(t*Math.PI)*86-40);}
    x=x+len+gap;y=clamp(y+dy+(R()*2-1)*70,215,478);
@@ -780,7 +1099,7 @@ function genSpecial(idx,chapter,world,R){
   sp.startY=430-64;
  }else if(type==='boat'){
   for(let x=850;x<goal-350;x+=520+R()*420){
-   sp.obs.push({kind:R()<.5?'rock':'mine',x,r:26+R()*12,hit:false,ph:R()*6});
+   sp.obs.push({kind:R()<.5?'rock':'mine',x,r:40+R()*12,hit:false,ph:R()*6}); /* v23: maior */
    for(let i=0;i<4;i++)sh(x-90+i*58,318-Math.sin(i/3*Math.PI)*54);
   }
   for(let x=420;x<goal;x+=760)for(let i=0;i<4;i++)sh(x+i*52,352);
@@ -791,17 +1110,26 @@ function genSpecial(idx,chapter,world,R){
   const step=(type==='rocket'?560:640)-Math.min(150,chapter*7);
   for(let x=900;x<goal-300;x+=step+R()*260){
    const kind=kinds[Math.floor(R()*kinds.length)];
-   sp.obs.push({kind,x,y:105+R()*330,r:kind==='cloud'?52:30,ph:R()*6,hit:false,
+   sp.obs.push({kind,x,y:105+R()*330,r:kind==='cloud'?60:38,ph:R()*6,hit:false, /* v23: maior */
     vx:kind==='bird'||kind==='bee'?-(26+R()*40):0});
    if(R()<.45){const y2=105+R()*330;
     if(Math.abs(y2-sp.obs[sp.obs.length-1].y)>190)
-     sp.obs.push({kind:kinds[Math.floor(R()*kinds.length)],x:x+170,y:y2,r:30,ph:R()*6,hit:false,vx:0});}
+     sp.obs.push({kind:kinds[Math.floor(R()*kinds.length)],x:x+170,y:y2,r:38,ph:R()*6,hit:false,vx:0});}
   }
   for(let x=460;x<goal-200;x+=690){const y=130+R()*280;
    for(let i=0;i<5;i++)sh(x+i*54,y+Math.sin(i/4*Math.PI)*-36);}
   sp.startY=262;
  }
- return{idx,world,chapter:chapter+1,bossPhase:false,special:sp,
+ /* novidade da fase especial: itens brilhantes ao longo do percurso */
+ const novelty=phaseNovelty(idx),noveltyItems=[];
+ {const itemKind={shellrain:'goldenshells',springs:'stars',blocks:'crystals',
+   platforms:'stars',speedpads:'stars'}[novelty.kind]||novelty.kind;
+  for(let i=0;i<6;i++){const x=1300+i*(goal-2400)/5;
+   let y=250+((i*137)%190);
+   if(type==='rails'){const tr=trackAt(sp,x);y=(tr?tr.y:430)-105;}
+   else if(type==='boat')y=292+((i*71)%70);
+   noveltyItems.push({kind:itemKind,x,y,taken:false,ph:R()*6.28});}}
+ return{idx,world,chapter:chapter+1,bossPhase:false,special:sp,novelty,noveltyItems,
   elevAt:()=>0,minY:0,maxY:540,
   plats:[{x:-200,y:460,w:900,h:200,ground:1,kind:'stone',solid:true}],
   shells:sp.shells,blocks:[],springs:[],enemies:[],hazards:[],props:[],portals:[],balloons:[],
@@ -891,6 +1219,7 @@ function updateSpecial(dt){
  if(!L.checkpoint.on&&p.x>=sp.goal/2&&cpOk){
   L.checkpoint={x:p.x,y:p.y+64,on:true};sfx('checkpoint');gainEnergy(20);
   toast('🔔 Checkpoint no meio da fase!');}
+ drawNoveltyItems(); /* novidade da fase */
  /* obstáculos */
  for(const o of sp.obs){
   if(o.hit||Math.abs(o.x-p.x)>900)continue;
@@ -901,11 +1230,27 @@ function updateSpecial(dt){
   else oy=o.y+Math.sin(time*2.1+o.ph)*(o.kind==='cloud'?7:17);
   o._y=oy;
   const dx=(p.x+18)-o.x,dy=(p.y+25)-oy;
-  const rr2=o.kind==='cloud'?58:o.r+16;
+  /* v23: hitbox um pouco MENOR que o desenho (justa e clara) */
+  const rr2=o.kind==='cloud'?52:o.r*.92+8;
+  /* v23: pular EM CIMA do inimigo (caindo sobre ele) MATA o inimigo
+     — ex.: carrinho dos trilhos caindo no morcego — e quica.
+     Janela generosa: o carrinho anda rápido, então vale cair na
+     cabeça dele mesmo chegando um pouco antes/depois do centro. */
+  const stompable=['bat','bird','bee','fish','jelly','rock'].includes(o.kind);
+  const feet=p.y+p.h;
+  if(stompable&&p.vy>90&&Math.abs(dx)<o.r+28&&feet>oy-o.r-52&&feet<oy+o.r*.45){
+   o.hit=true;o.dead=true;sfx('stomp');gainEnergy(16);
+   burst(o.x,oy,o.kind==='rock'?'#c8cfd8':'#ffd94d',22,220);
+   floater(o.x,oy-o.r-8,o.kind==='rock'?'💥 Pedra quebrada!':'💥 Inimigo derrotado!','#ffd94d');
+   p.vy=sp.type==='rails'||sp.type==='boat'?-640:-400;p.onGround=false;
+   continue;}
   if(dx*dx/(rr2*rr2*1.35)+dy*dy/(rr2*rr2)<1){
    o.hit=true;hurtPlayer(o.x);
    if(p.dead)return;
    sp.speed=Math.max(320,sp.speed*.68);}}
+ /* itens da novidade da fase */
+ for(const it of L.noveltyItems||[]){
+  if(!it.taken&&Math.abs(it.x-(p.x+18))<46&&Math.abs(it.y-(p.y+25))<54)noveltyCollect(it);}
  /* conchas */
  for(const s of sp.shells){
   if(!s.taken&&Math.abs(s.x-(p.x+18))<40&&Math.abs(s.y-(p.y+25))<48){
@@ -1021,19 +1366,40 @@ function drawSpecial(W){
    if(type==='rails'&&o.kind==='rock'){const tr=trackAt(sp,o.x);oy=(tr?tr.y:460)-o.r*.55;}
    else if(type==='boat')oy=boatSurface(o.x)-o.r*.35;
    else oy=o.y+Math.sin(time*2.1+o.ph)*12;}
+  if(o.dead)continue; /* v23: inimigo pisado some de vez */
   ctx.save();ctx.translate(o.x,oy);
   if(o.hit)ctx.globalAlpha=.35;
+  /* v23: halo de perigo pulsante atrás de TODO obstáculo, para
+     ninguém confundir obstáculo com cenário/concha */
+  if(!o.hit){const hr=(o.kind==='cloud'?78:o.r*1.5)+Math.sin(time*5+o.ph)*4;
+   ctx.strokeStyle='rgba(255,84,84,.85)';ctx.lineWidth=4;
+   ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(0,0,hr,0,6.29);ctx.stroke();
+   ctx.setLineDash([]);
+   ctx.fillStyle='rgba(255,84,84,.13)';circ(0,0,hr);}
   if(o.kind==='cloud'){
    ctx.fillStyle='#5d6a7a';ell(0,0,62,30);ell(-34,9,40,22);ell(36,9,44,23);ell(0,-17,42,24);
    ctx.fillStyle='#48545f';ell(8,12,46,18);
    ctx.strokeStyle='#ffd94d';ctx.lineWidth=4;ctx.lineJoin='round';
    ctx.beginPath();ctx.moveTo(4,20);ctx.lineTo(-8,42);ctx.lineTo(3,42);ctx.lineTo(-6,62);ctx.stroke();
   }else if(o.kind==='rock'){
-   ctx.fillStyle='#7a7f8a';ctx.beginPath();
-   ctx.moveTo(-o.r,o.r*.8);ctx.lineTo(-o.r*.7,-o.r*.5);ctx.lineTo(0,-o.r);
-   ctx.lineTo(o.r*.8,-o.r*.4);ctx.lineTo(o.r,o.r*.8);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#9aa0ab';ctx.beginPath();
-   ctx.moveTo(-o.r*.5,o.r*.2);ctx.lineTo(0,-o.r);ctx.lineTo(o.r*.45,-o.r*.2);ctx.closePath();ctx.fill();
+   /* v23: pedra GRANDE, clara, com contorno escuro e faixa de aviso */
+   ctx.fillStyle='#8b93a1';ctx.strokeStyle='#2e3440';ctx.lineWidth=5;ctx.lineJoin='round';
+   ctx.beginPath();
+   ctx.moveTo(-o.r,o.r*.82);ctx.lineTo(-o.r*.74,-o.r*.52);ctx.lineTo(-o.r*.18,-o.r);
+   ctx.lineTo(o.r*.55,-o.r*.72);ctx.lineTo(o.r,o.r*.82);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle='#c3cad4';ctx.beginPath();
+   ctx.moveTo(-o.r*.55,o.r*.25);ctx.lineTo(-o.r*.18,-o.r);ctx.lineTo(o.r*.42,-o.r*.25);
+   ctx.lineTo(o.r*.1,o.r*.3);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='rgba(46,52,64,.55)';ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(-o.r*.1,-o.r*.55);ctx.lineTo(o.r*.08,-o.r*.1);
+   ctx.lineTo(-o.r*.05,o.r*.35);ctx.stroke();
+   /* faixa laranja de aviso na base */
+   ctx.save();ctx.beginPath();ctx.rect(-o.r,o.r*.42,o.r*2,o.r*.4);ctx.clip();
+   ctx.fillStyle='#ff8a1e';ctx.fillRect(-o.r,o.r*.42,o.r*2,o.r*.4);
+   ctx.fillStyle='#2e3440';
+   for(let i=-3;i<4;i++){ctx.save();ctx.translate(i*o.r*.42,o.r*.62);ctx.rotate(-.6);
+    ctx.fillRect(-o.r*.11,-o.r*.34,o.r*.22,o.r*.68);ctx.restore();}
+   ctx.restore();
   }else if(o.kind==='mine'){
    ctx.fillStyle='#333a44';circ(0,0,o.r*.72);
    ctx.strokeStyle='#333a44';ctx.lineWidth=5;ctx.lineCap='round';
@@ -1058,18 +1424,19 @@ function drawSpecial(W){
    ctx.fillStyle='#6e543f';circ(-9,-6,8);circ(11,8,6);circ(4,-14,5);
    ctx.restore();
   }else if(o.kind==='satellite'){
-   ctx.fillStyle='#c8d4de';rr(-17,-13,34,26,5);ctx.fill();
+   ctx.scale(o.r/30,o.r/30);ctx.fillStyle='#c8d4de';rr(-17,-13,34,26,5);ctx.fill();
    ctx.fillStyle='#2a6fd6';rr(-58,-10,36,20,3);ctx.fill();rr(22,-10,36,20,3);ctx.fill();
    ctx.strokeStyle='#9aa7b1';ctx.lineWidth=3;
    ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(0,-30);ctx.stroke();
    ctx.fillStyle='#ff5a5a';circ(0,-33,4+Math.sin(time*7)*1.4);
   }else if(o.kind==='fish'){
-   ctx.fillStyle='#ff8a3c';ell(0,0,30,16);
+   ctx.scale(o.r/30,o.r/30);ctx.fillStyle='#ff8a3c';ell(0,0,30,16);
    ctx.beginPath();ctx.moveTo(26,0);ctx.lineTo(46,-16);ctx.lineTo(46,16);ctx.closePath();ctx.fill();
    ctx.fillStyle='#fff';circ(-16,-4,6);ctx.fillStyle='#222';circ(-17,-4,3);
    ctx.strokeStyle='#d66a1e';ctx.lineWidth=4;
    ctx.beginPath();ctx.moveTo(-2,-14);ctx.quadraticCurveTo(6,0,-2,14);ctx.stroke();
-  }else{ /* bird / bee / bat voadores */
+  }else{ /* bird / bee / bat voadores — v23: desenhados maiores */
+   ctx.scale(o.r/26,o.r/26);
    const flap=Math.sin(time*16+o.ph)*13;
    ctx.fillStyle=o.kind==='bat'?'#4a3577':o.kind==='bee'?'#ffd94d':'#4db8ff';
    ell(0,0,24,15);
@@ -1521,6 +1888,19 @@ function genLevel(idx){
   if(pl){e.y=pl.y-e.h;e.baseY=e.y;}}
  for(const pr of props)if(pr.y>200){const pl=platUnder(pr.x,pr.y);
   if(pl&&Math.abs(pl.y+2-pr.y)<70)pr.y=pl.y+2;}
+ /* v24: variedade de inimigos na fase inteira — os inimigos do
+    desenho original viram os tipos do mundo (voador continua
+    voador, chão continua chão), mudando a cada capítulo/fase */
+ {const pool=ENEMY_POOL[world],groundPool=pool.filter(t=>!ENEMY_FLY.has(t)),
+   flyPool=pool.filter(t=>ENEMY_FLY.has(t));
+  enemies.forEach((e,i)=>{
+   if(e.type==='urchin'&&i%3!==0)return; /* ouriço continua aparecendo */
+   const list=e.fly?flyPool:groundPool;
+   const type=list[(i*3+idx*2+chapter)%list.length];
+   if(type!==e.type){const info=ENEMY_INFO[type]||{};
+    e.type=type;e.hp=info.hp||1;e.beh=info.beh||'patrol';
+    e.vx=Math.sign(e.vx||1)*Math.abs(e.vx)*(info.spd||1);
+    e.throwT=1.2+((i*37)%10)/6;}});}
  /* balão bônus flutuando no céu (1 por fase — antes eram 3):
     pular e estourar leva à fase bônus dos corações amarelos */
  const balloonCols=['#ff5a7a','#35b6ff','#c77dff','#ffb03c'];
@@ -1561,16 +1941,48 @@ function genLevel(idx){
     placed={x:clamp(target,pl.x+70,pl.x+pl.w-70),y:pl.y};}
    npcs.push({x:placed.x,y:placed.y,slot,def:defs[slot],ph:R()*6.28});}}
  const bossPhase=(idx%5===4);
+ /* v24: novidade desta fase, de verdade no caminho */
+ const novelty=phaseNovelty(idx),noveltyItems=[];
+ {const grounds=plats.filter(pl=>pl.ground&&!pl.arena&&pl.w>=220&&pl.x>200&&pl.x<arenaX-120)
+   .sort((a,b)=>a.x-b.x);
+  const spots=[.16,.40,.64,.88].map(fr=>{
+   const target=arenaX*fr;
+   const pl=grounds.slice().sort((a,b)=>
+    Math.abs(a.x+a.w/2-target)-Math.abs(b.x+b.w/2-target))[0];
+   return pl?{x:clamp(target,pl.x+70,pl.x+pl.w-70),y:pl.y,pl}:null;}).filter(Boolean);
+  const item=(kind,x,y)=>noveltyItems.push({kind,x,y,taken:false,ph:R()*6.28});
+  if(novelty.kind==='shellrain'){
+   for(const sp2 of spots)for(let i=0;i<5;i++){const t=i/4;
+    shells.push({x:sp2.x-104+t*208,y:sp2.y-64-Math.sin(t*Math.PI)*58,taken:false,ph:R()*6});}
+  }else if(novelty.kind==='springs'){
+   for(const sp2 of spots.slice(0,3))
+    if(!springs.some(q=>Math.abs(q.x-sp2.x)<130))
+     springs.push({x:sp2.x-20,y:sp2.y-16,w:40,sq:0});
+  }else if(novelty.kind==='blocks'){
+   spots.forEach((sp2,i)=>blocks.push({x:sp2.x-22,y:sp2.y-168,w:44,h:44,
+    hit:false,kind:i%2?'star':'shell',bump:0}));
+  }else if(novelty.kind==='platforms'){
+   for(const sp2 of spots.slice(0,3)){
+    plats.push({x:sp2.x-95,y:sp2.y-150,w:190,h:24,float:1,oneWay:1,kind:'wood',solid:true});
+    for(let i=0;i<4;i++)shells.push({x:sp2.x-66+i*44,y:sp2.y-190,taken:false,ph:R()*6});}
+  }else if(novelty.kind==='speedpads'){
+   for(const sp2 of spots)item('speedpads',sp2.x,sp2.y-8);
+  }else{
+   for(const sp2 of spots)item(novelty.kind,sp2.x,sp2.y-78);
+  }}
  const minY=Math.min(...plats.map(p=>p.y)),maxY=Math.max(...plats.map(p=>p.y));
- return{idx,world,chapter:chapter+1,bossPhase,elevAt,minY,maxY,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,wind,arenaX,checkpoint,
+ return{idx,world,chapter:chapter+1,bossPhase,elevAt,minY,maxY,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,wind,arenaX,checkpoint,novelty,noveltyItems,
   boss:null,bossActive:false,bossDead:false,
   crystal:bossPhase?null:{x:arenaX+560,y:388,ph:0}, /* sem chefe: cristal espera no fim */
   pickup:null,length:arenaX+1120};
 }
 function mkEnemy(type,x,groundY,lvl,R,range){
- const fly=(type==='bee'||type==='bat'||type==='ghost');
- return{type,x,y:fly?groundY-120-R()*40:groundY-38,w:40,h:38,vx:(34+lvl*3)*diff().enemy*(R()<.5?-1:1),
-  baseY:fly?groundY-120:groundY-38,ph:R()*6.28,dead:false,home:x,range:range||90+R()*90,fly};
+ const fly=ENEMY_FLY.has(type),info=ENEMY_INFO[type]||{};
+ return{type,x,y:fly?groundY-120-R()*40:groundY-38,w:40,h:38,
+  vx:(34+lvl*3)*diff().enemy*(info.spd||1)*(R()<.5?-1:1),
+  baseY:fly?groundY-120:groundY-38,ph:R()*6.28,dead:false,home:x,
+  range:range||90+R()*90,fly,hp:info.hp||1,beh:info.beh||'patrol',
+  throwT:1.2+R()*1.6,flash:0};
 }
 function mkBoss(idx){
  const lv=LEVELS[idx],chapter=Math.floor(idx/5);
@@ -1594,14 +2006,20 @@ function startLevel(idx){
  document.body.classList.add('playing');$('finaleUi').classList.add('hidden');
  $('bossBarWrap').classList.add('hidden');$('bossName').textContent='';
  updateHud();startMusic(L.special?(idx*2+3)%12:idx);
- toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe do capítulo no fim: '+LEVELS[idx].boss+'!':L.special?' — chegue ao fim do percurso! 🏁':' — chegue ao Cristal 💎'));
+ toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe do capítulo no fim: '+LEVELS[idx].boss+'!':L.special?' — chegue ao fim do percurso! 🏁':' — chegue ao Cristal 💎')
+  +(L.novelty?' · ✨ Novidade da fase: '+L.novelty.icon+' '+L.novelty.name+' — '+L.novelty.desc+'!':''));
 }
 function toMenu(){state='menu';dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
  $('hud').classList.add('hidden');$('stageLabel').classList.add('hidden');
  $('pauseOv').classList.add('hidden');$('endOv').classList.add('hidden');$('how').classList.add('hidden');
  buildMenu();$('menu').classList.remove('hidden');
  if(!L)L=genLevel(0);}
-const POWER_INFO={shield:['⭐','Escudo + bolhas'],magnet:['🧲','Ímã de conchas'],double:['🦘','Pulo duplo'],speed:['👟','Botas rápidas']};
+/* v24: variedade de poderes — 8 poderes diferentes no bônus */
+const POWER_INFO={shield:['⭐','Escudo + bolhas'],magnet:['🧲','Ímã de conchas'],
+ double:['🦘','Pulo duplo'],speed:['👟','Botas rápidas'],
+ invincible:['🌟','Estrela Cadente invencível'],feather:['🪶','Pena Leve'],
+ shells2:['🐚','Conchas em dobro'],energy:['⚡','Energia Turbinada']};
+const POWER_KINDS=Object.keys(POWER_INFO);
 function updateHud(){updateEnergyBar();
  const hearts=save.maxHearts<=10
   ?'❤️'.repeat(clamp(player.hearts,0,save.maxHearts))+'🖤'.repeat(clamp(save.maxHearts-player.hearts,0,save.maxHearts))
@@ -1641,7 +2059,7 @@ const VICTORY=[
  {title:'🌪️ O Vórtex se desfez!',cap:'O tornado virou pétalas e luz — o Reino está livre!',pose:'hold',move:'vortex',boss:true},
 ];
 let victoryT=0,victoryStart=0;
-let introT=0,introStart=0,introScene=-1,introNext=null; /* história de abertura: 15s, só na 1ª vez */
+let introT=0,introStart=0,introScene=-1,introNext=null; /* história de abertura: 30s, só na 1ª vez */
 let introSeen=false;try{introSeen=localStorage.getItem('luma2d-intro-seen')==='1';}catch(e){}
 function startVictory(){
  const v=VICTORY[levelIdx%12];
@@ -1665,13 +2083,15 @@ function finishVictory(){
   (L.bossPhase?'Você venceu o chefe do capítulo, <b>'+LEVELS[levelIdx].boss+'</b>, e pegou':'Você pegou')+' o Cristal da Maré da fase '+(levelIdx+1)+'. 🐚 '+player.shells+' conchas coletadas.',
   [['Próxima fase ▶','',()=>startLevel(levelIdx+1)],['Menu','blue',toMenu]]);
 }
-/* ---------------- animação da história (15s, só na primeira vez) ----------------
-   5 cenas de 3s: o Reino e o farol → Vórtex rouba os Cristais → a maré
-   recua → Luma decide atravessar os 20 capítulos → a aventura começa.
+/* ---------------- animação da história (30s, só na primeira vez) ----------------
+   5 cenas de 6s (bem devagar, para dar tempo de ler os textos grandes):
+   o Reino e o farol → Vórtex rouba os Cristais → a maré recua → Luma
+   decide atravessar os 20 capítulos → a aventura começa.
    Passa sozinha na 1ª vez que aperta Jogar; depois, só pelo botão
    🎬 História do menu. Dá para pular depois de 1,5s. */
+const INTRO_SCENE_T=6,INTRO_TOTAL_T=INTRO_SCENE_T*5;
 const INTRO=[
- {world:0,track:0,title:'🌊 Era uma vez o Reino das Marés',cap:'60 Cristais guardavam a maré, e a Luma cuidava do farol'},
+ {world:0,track:0,title:'🌊 Era uma vez o Reino das Marés',cap:'os Cristais guardavam a maré, e a Luma cuidava do farol'},
  {world:3,track:11,title:'🌪️ Numa noite de tempestade…',cap:'o Lorde Vórtex roubou todos os Cristais da Maré!'},
  {world:0,track:1,title:'🏖️ Sem os Cristais, o mar recuou',cap:'a praia, a floresta e a caverna ficaram em perigo'},
  {world:1,track:3,title:'🦊 Mas a Luma não desistiu!',cap:'ela atravessaria 20 capítulos para recuperar cada Cristal'},
@@ -1696,19 +2116,19 @@ function finishIntro(){
  else startLevel(typeof next==='number'?next:0);}
 function updateIntro(dt){
  introT=(performance.now()-introStart)/1000;
- const scene=Math.min(4,Math.floor(introT/3));
+ const scene=Math.min(4,Math.floor(introT/INTRO_SCENE_T));
  if(scene!==introScene){introScene=scene;const sc=INTRO[scene];
   if(L)L.world=sc.world;startMusic(sc.track);
   if(scene===1)sfx('roar');if(scene===4)sfx('crystal');}
- player.anim+=dt*(scene===4?13:6);lumaPoseT=introT;
+ player.anim+=dt*(scene===4?9:4);lumaPoseT=introT;
  lumaPose=['wave','balance','bow','point','run'][scene];
- cam.x=introT*90;cam.y=540-VIEW.h;
+ cam.x=introT*45;cam.y=540-VIEW.h;
  if(scene===4&&Math.random()<dt*5)
   burst(VIEW.w*(.15+Math.random()*.7),70+Math.random()*VIEW.h*.35,
    ['#ffd94d','#4de8ff','#ff8aa0','#7dffb0'][Math.floor(Math.random()*4)],18,200);
- $('finaleBar').style.width=Math.min(100,introT/15*100)+'%';
+ $('finaleBar').style.width=Math.min(100,introT/INTRO_TOTAL_T*100)+'%';
  if(introT>1.5)$('btnSkipFinale').classList.remove('hidden');
- if(introT>=15)finishIntro();}
+ if(introT>=INTRO_TOTAL_T)finishIntro();}
 function updateVictory(dt){
  victoryT=(performance.now()-victoryStart)/1000;
  const v=VICTORY[levelIdx%12];
@@ -2320,7 +2740,8 @@ function buildMenu(){
    b.className='lv'+(save.done.includes(idx)?' done':'');
    const locked=idx+1>save.unlocked;b.disabled=locked;
    b.innerHTML=(locked?'🔒':(save.done.includes(idx)?'💎':(i+1)))+
-    '<small>'+LEVELS[idx].icon+' '+LEVELS[idx].name+(i===4?' ⚔️':'')+'</small>';
+    '<small>'+LEVELS[idx].icon+' '+LEVELS[idx].name+(i===4?' ⚔️':'')+
+    '<br>✨ '+phaseNovelty(idx).icon+' '+phaseNovelty(idx).name+'</small>';
    b.onclick=()=>{audio();if(idx===0&&!introSeen)startIntro(0);else startLevel(idx);};grid.appendChild(b);}
   card.appendChild(grid);box.appendChild(card);}
 }
@@ -2451,6 +2872,7 @@ function burst(x,y,color,n,spd){for(let i=0;i<(n||14);i++){const a=Math.random()
 function floater(x,y,txt,color){floaters.push({x,y,txt,color:color||'#fff',t:0});}
 function hurtPlayer(fromX){
  if(player.invuln>0||player.dead)return;
+ if(player.power&&player.power.kind==='invincible')return; /* 🌟 invencível */
  if(player.shield){player.shield=false;player.invuln=1.4;sfx('hurt');burst(player.x+18,player.y+24,'#ffd94d',18);toast('⭐ O escudo te protegeu!');updateHud();return;}
  player.hearts--;player.invuln=diff().invuln;player.gliding=false;shake=Math.max(shake,7);sfx('hurt');
  player.vy=-430;player.vx=(player.x<fromX?-1:1)*260;updateHud();
@@ -2571,7 +2993,8 @@ function bonusLayout(v){
 function applyPower(kind){
  if(kind==='shield'){player.shield=true;player.power=null;
   toast('⭐ Poder: escudo + bolhas (X / BOLHA)!');}
- else{player.power={kind,t:kind==='double'?25:20};
+ else{const dur={double:25,invincible:9,feather:24,shells2:26,energy:22}[kind]||20;
+  player.power={kind,t:dur};
   toast(POWER_INFO[kind][0]+' Poder: '+POWER_INFO[kind][1]+' por '+player.power.t+'s!');}
  sfx('power');burst(player.x+18,player.y+20,'#ffd94d',26,220);updateHud();}
 function startBonus(){
@@ -2581,12 +3004,13 @@ function startBonus(){
  const variant=save.bonusCount%BONUS_VARIANTS.length;
  save.bonusCount++;persist();
  const lay=bonusLayout(variant),info=BONUS_VARIANTS[variant];
- const hasPower=Math.random()<.62;
- const kinds=['shield','magnet','double','speed'];
+ const hasPower=Math.random()<.82;
  const topPlat=lay.plats.reduce((a,b)=>b.y<a.y?b:a,lay.plats[0]);
  bonus={t:25,hearts:lay.hearts,got:0,total:lay.hearts.length,endT:0,
   variant,music:variant%BONUS_TRACKS.length,
-  power:hasPower?{x:topPlat.x+topPlat.w/2,y:topPlat.y-64,kind:kinds[Math.floor(Math.random()*kinds.length)],taken:false}:null,
+  /* rodízio pelos 8 poderes: cada bônus traz um poder diferente */
+  power:hasPower?{x:topPlat.x+topPlat.w/2,y:topPlat.y-64,
+   kind:POWER_KINDS[(save.bonusCount*3+variant)%POWER_KINDS.length],taken:false}:null,
   plats:[{x:-80,y:460,w:1280,h:200},...lay.plats],
   ret:{x:p.x,y:p.y,face:p.face,camX:cam.x,camY:cam.y}};
  Object.assign(p,{x:70,y:400,vx:0,vy:0,face:1,invuln:0,groundPlat:null});
@@ -2643,12 +3067,14 @@ function updateBonus(dt){
  else if(right){p.vx=Math.min(p.vx+acc*dt,maxV);p.face=1;}
  else{p.vx*=p.onGround?Math.pow(.0001,dt):Math.pow(.12,dt);if(Math.abs(p.vx)<4)p.vx=0;}
  p.vy=Math.min(p.vy+1850*dt,1050);
+ if(p.power&&p.power.kind==='feather'&&!p.onGround&&p.vy>165)
+  p.vy=Math.max(165,p.vy-2400*dt); /* 🪶 Pena Leve também no bônus */
  if(p.onGround)p.coyote=.11;else p.coyote-=dt;
  p.jbuf-=dt;
  const jumpKey=keys[' ']||keys['z']||keys['arrowup']||keys['w'];
  updateGlide(dt,left,right); /* planar com o echarpe também no bônus */
  if(p.onGround){p.doubleJump=false;p.gliding=false;}
- if(p.jbuf>0&&p.coyote>0){p.vy=-835;p.coyote=0;p.jbuf=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
+ if(p.jbuf>0&&p.coyote>0){p.vy=(p.power&&p.power.kind==='feather')?-920:-835;p.coyote=0;p.jbuf=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
  else if(p.jbuf>0&&player.power&&player.power.kind==='double'&&!p.doubleJump){
   p.doubleJump=true;p.jbuf=0;p.vy=-760;sfx('spring');burst(p.x+18,p.y+p.h,'#aee9ff',14,130);}
  if(!jumpKey&&p.vy<-330)p.vy=-330;
@@ -2688,6 +3114,7 @@ function updatePlatforms(dt){
 }
 function update(dt){
  time+=dt;
+ updateHudDim(); /* caixa do topo transparente atrás da Luma */
  /* energia enche AUTOMATICAMENTE (~14s do zero ao cheio) */
  if((state==='play'||state==='bonus')&&energy<100)gainEnergy(dt*(100/14));
  if(specialFxT>0){specialFxT-=dt;dt*=.22; /* câmera lenta na animação */}
@@ -2751,13 +3178,18 @@ function update(dt){
  else if(right){p.vx=Math.min(p.vx+acc*dt,maxV);p.face=1;}
  else{p.vx*=p.onGround?Math.pow(.0001,dt):Math.pow(.12,dt);if(Math.abs(p.vx)<4)p.vx=0;}
  p.vy=Math.min(p.vy+1850*dt,980);
+ if(p.power&&p.power.kind==='feather'&&!p.onGround&&p.vy>165&&(p.springT||0)<=0)
+  p.vy=Math.max(165,p.vy-2400*dt); /* 🪶 Pena Leve: queda lenta */
+ if(p.power&&p.power.kind==='invincible'&&Math.random()<dt*30)
+  particles.push({x:p.x+Math.random()*36,y:p.y+Math.random()*50,vx:(Math.random()-.5)*60,
+   vy:-40-Math.random()*70,life:.55,t:0,color:'#ffd94d',r:3});
  if(p.onGround)p.coyote=.11;else p.coyote-=dt;
  p.jbuf-=dt;
  const jumpKey=keys[' ']||keys['z']||keys['arrowup']||keys['w'];
  p.springT=Math.max(0,(p.springT||0)-dt);
  if(p.onGround)p.doubleJump=false;
  if(p.jbuf>0&&p.coyote>0){
-  p.vy=-835;p.coyote=0;p.jbuf=0;p.springT=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
+  p.vy=(p.power&&p.power.kind==='feather')?-920:-835;p.coyote=0;p.jbuf=0;p.springT=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
  else if(p.jbuf>0&&p.springT>.25){p.vy=Math.min(p.vy,-1340);p.jbuf=0;sfx('spring');
   burst(p.x+18,p.y+p.h,'#ffd94d',12,130);}
  else if(p.jbuf>0&&p.power&&p.power.kind==='double'&&!p.doubleJump&&!p.onGround){
@@ -2793,9 +3225,21 @@ function update(dt){
    const dx=(p.x+18)-s.x,dy=(p.y+24)-s.y,d=Math.hypot(dx,dy);
    if(d<270&&d>4){s.x+=dx/d*430*dt;s.y+=dy/d*430*dt;}}
   if(!s.taken&&Math.abs(s.x-(p.x+18))<36&&Math.abs(s.y-(p.y+24))<44){
-   s.taken=true;player.shells++;gainEnergy(3);sfx('shell');burst(s.x,s.y,'#ffd94d',8,110);
+   s.taken=true;const gain=(p.power&&p.power.kind==='shells2')?2:1; /* 🐚 em dobro */
+   player.shells+=gain;gainEnergy(3);sfx('shell');burst(s.x,s.y,'#ffd94d',8,110);
+   if(gain>1)floater(s.x,s.y-16,'+2 🐚','#ffd94d');
    if(player.shells%50===0&&player.hearts<save.maxHearts){player.hearts++;floater(p.x+18,p.y-14,'+1 ❤️','#ff8aa0');}
    updateHud();}}
+ /* itens da novidade da fase */
+ for(const it of L.noveltyItems||[]){
+  if(it.taken)continue;
+  if(it.kind==='speedpads'){
+   it.cd=Math.max(0,(it.cd||0)-dt);
+   if(it.cd<=0&&p.onGround&&Math.abs(it.x-(p.x+18))<44&&Math.abs(it.y-(p.y+p.h))<34){
+    it.cd=1.2;p.vx=620;p.face=1;sfx('spring');gainEnergy(4);
+    floater(it.x,it.y-42,'💨 TURBO!','#7fdcff');
+    burst(it.x,it.y-8,'#7fdcff',16,190);}}
+  else if(Math.abs(it.x-(p.x+18))<46&&Math.abs(it.y-(p.y+24))<56)noveltyCollect(it);}
  const cp=L.checkpoint;
  if(!cp.on&&p.x>cp.x){cp.on=true;gainEnergy(20);sfx('checkpoint');toast('🔔 Checkpoint!');burst(cp.x,cp.y-70,'#7dffb0',20);}
  for(const hz of L.hazards){if(p.x+p.w>hz.x+6&&p.x<hz.x+hz.w-6&&p.y+p.h>hz.y-16&&p.y+p.h<hz.y+26) hurtPlayer(hz.x+hz.w/2);}
@@ -2803,20 +3247,42 @@ function update(dt){
   if(Math.abs(p.x+p.w/2-po.x)<44&&Math.abs(p.y+p.h-po.y)<86){
    burst(po.x,po.y-58,'#c8f7ff',26,210);p.x=po.tx-p.w/2;p.y=po.ty-p.h;p.vy=0;p.portalT=1.3;
    burst(po.tx,po.ty-58,'#ffb3ec',26,210);sfx('power');toast('🪞 Portal de espelho!');break;}}
- for(const e of L.enemies){if(e.dead)continue;e.ph+=dt*4;
+ for(const e of L.enemies){if(e.dead)continue;e.ph+=dt*4;e.flash=Math.max(0,(e.flash||0)-dt);
   if(Math.abs(e.x-p.x)>1250)continue;
-  if(e.fly){e.x+=e.vx*dt;e.y=e.baseY+Math.sin(e.ph)*22;
+  /* v24: cada inimigo se comporta de um jeito */
+  let spdMul=1;
+  if(e.beh==='dash')spdMul=.45+Math.max(0,Math.sin(e.ph*1.15))*1.9; /* cobra: acelera de repente */
+  else if(e.beh==='pause')spdMul=(Math.sin(e.ph*.9)>-.15)?1:0; /* esqueleto: para e anda */
+  else if(e.beh==='roll')spdMul=1.25; /* pedra rolante: rápida */
+  if(e.fly){e.x+=e.vx*spdMul*dt;
+   e.y=e.baseY+Math.sin(e.ph)*(e.beh==='swoop'?44:22); /* gaivota/livro: mergulha em onda */
    if(e.x<e.home-e.range||e.x>e.home+e.range)e.vx*=-1;}
-  else{e.x+=e.vx*dt;if(e.x<e.home-e.range||e.x>e.home+e.range)e.vx*=-1;
-   for(const pl of L.plats)if(platSolid(pl)&&e.x+20>pl.x&&e.x+20<pl.x+pl.w&&Math.abs(pl.y-(e.y+e.h))<52)e.y=pl.y-e.h;}
+  else{e.x+=e.vx*spdMul*dt;if(e.x<e.home-e.range||e.x>e.home+e.range)e.vx*=-1;
+   for(const pl of L.plats)if(platSolid(pl)&&e.x+20>pl.x&&e.x+20<pl.x+pl.w&&Math.abs(pl.y-(e.y+e.h))<64)
+    e.y=pl.y-e.h-(e.beh==='hop'?Math.abs(Math.sin(e.ph*2.2))*34:0); /* ostra/vela: pulando */}
+  if(e.beh==='throw'){e.throwT-=dt; /* macaco joga banana na Luma */
+   if(e.throwT<=0&&Math.abs(e.x-p.x)<520&&Math.abs(e.y-p.y)<260){
+    e.throwT=2.6+Math.random()*1.2;
+    shots.push({x:e.x+20,y:e.y-6,vx:clamp((p.x-e.x)*1.15,-330,330),vy:-330,
+     kind:'banana',grav:760,life:2.6});sfx('bubble');}}
   if(p.x+p.w>e.x+5&&p.x<e.x+e.w-5&&p.y+p.h>e.y+4&&p.y<e.y+e.h){
    const stomp=p.vy>60&&(p.y+p.h-e.y)<30;
-   if(stomp&&e.type!=='urchin'){e.dead=true;gainEnergy(16);p.vy=jumpKey?-880:-610;sfx('stomp');
-    burst(e.x+20,e.y+16,'#ffffff',16);floater(e.x+20,e.y-10,'💥','#fff');shake=Math.max(shake,3);}
+   const star=p.power&&p.power.kind==='invincible';
+   if(star||(stomp&&e.type!=='urchin')){
+    e.hp=(e.hp||1)-1;
+    if(e.hp<=0){e.dead=true;gainEnergy(16);sfx('stomp');
+     burst(e.x+20,e.y+16,star?'#ffd94d':'#ffffff',16);
+     floater(e.x+20,e.y-10,star?'🌟':'💥','#fff');shake=Math.max(shake,3);}
+    else{e.flash=.3;sfx('stomp');burst(e.x+20,e.y+10,'#ffffff',10);
+     floater(e.x+20,e.y-12,'💢 mais um pulo!','#ffd94d');}
+    if(stomp)p.vy=jumpKey?-880:-610;}
    else hurtPlayer(e.x+20);}}
  bubbles=bubbles.filter(b=>{b.life-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy-=160*dt;
   for(const e of L.enemies)if(!e.dead&&Math.abs(b.x-(e.x+20))<34&&Math.abs(b.y-(e.y+19))<34){
-    if(e.type!=='urchin'){e.dead=true;gainEnergy(16);burst(e.x+20,e.y+16,'#aee9ff',16);sfx('stomp');}return false;}
+    if(e.type!=='urchin'){e.hp=(e.hp||1)-1;e.flash=.3;
+     if(e.hp<=0){e.dead=true;gainEnergy(16);burst(e.x+20,e.y+16,'#aee9ff',16);}
+     else floater(e.x+20,e.y-12,'💢 mais uma!','#ffd94d');
+     sfx('stomp');}return false;}
   if(L.boss&&!L.boss.dead&&b.x>L.boss.x&&b.x<L.boss.x+L.boss.w&&b.y>L.boss.y&&b.y<L.boss.y+L.boss.h){damageBoss(1);return false;}
   return b.life>0;});
  shots=shots.filter(s=>{s.vy+=(s.grav||0)*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;
@@ -3021,6 +3487,11 @@ function draw(){
    for(let i=0;i<4;i++){const a=i*Math.PI/4+time*3;ctx.beginPath();
     ctx.moveTo(sh.x-Math.cos(a)*13,sh.y-Math.sin(a)*13);ctx.lineTo(sh.x+Math.cos(a)*13,sh.y+Math.sin(a)*13);ctx.stroke();}
    ctx.fillStyle='rgba(240,248,255,.9)';circ(sh.x,sh.y,4);}
+  else if(sh.kind==='banana'){ctx.save();ctx.translate(sh.x,sh.y);ctx.rotate(time*9);
+   ctx.strokeStyle='#ffd94d';ctx.lineWidth=7;ctx.lineCap='round';
+   ctx.beginPath();ctx.arc(0,-4,13,.35,2.75);ctx.stroke();
+   ctx.strokeStyle='#c98a1e';ctx.lineWidth=2.4;
+   ctx.beginPath();ctx.arc(0,-4,13,.35,2.75);ctx.stroke();ctx.restore();}
   else if(sh.kind==='debris'){ctx.fillStyle='#c77dff';circ(sh.x,sh.y,11);
    ctx.fillStyle='#4de8ff';circ(sh.x-3,sh.y-3,4);}
   else{ctx.fillStyle='#ff5a7a';circ(sh.x,sh.y,11);ctx.fillStyle='#ffd94d';circ(sh.x-3,sh.y-3,4);}}
@@ -3360,7 +3831,31 @@ function drawPortals(){
   for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,0,14+i*8,26+i*13,time*2.2+i*2.1,time*2.2+i*2.1+3.6);ctx.stroke();}
   ctx.restore();}
 }
+
+function drawNoveltyItems(){
+ for(const it of L.noveltyItems||[]){
+  if(it.taken||it.x<cam.x-70||it.x>cam.x+VIEW.w+90)continue;
+  const bob=it.kind==='speedpads'?0:Math.sin(time*3.2+it.ph)*5;
+  ctx.save();ctx.translate(it.x,it.y+bob);
+  if(it.kind==='speedpads'){
+   ctx.fillStyle='rgba(53,182,255,.30)';rr(-34,-8,68,16,8);ctx.fill();
+   ctx.fillStyle='#35b6ff';
+   for(let i=0;i<3;i++){ctx.beginPath();
+    ctx.moveTo(-24+i*20,-7);ctx.lineTo(-12+i*20,0);ctx.lineTo(-24+i*20,7);
+    ctx.lineTo(-18+i*20,0);ctx.closePath();ctx.fill();}
+  }else{
+   ctx.fillStyle='rgba(255,255,255,.30)';circ(0,0,27+Math.sin(time*4+it.ph)*3);
+   ctx.font=(it.kind==='goldenshells'?'38px':'31px')+' sans-serif';
+   ctx.textAlign='center';
+   ctx.fillText({stars:'⭐',crystals:'💎',bubbles:'🫧',hearts:'💛',
+    goldenshells:'🐚'}[it.kind]||'✨',0,12);
+   if(it.kind==='goldenshells'){ctx.font='19px sans-serif';ctx.fillText('👑',0,-22);}
+  }
+  ctx.restore();}
+}
+
 function drawItems(W){
+ drawNoveltyItems();
  for(const s of L.shells){if(s.taken||s.x<cam.x-50||s.x>cam.x+VIEW.w+80)continue;
   const bob=Math.sin(time*3.4+s.ph)*4;
   ctx.save();ctx.translate(s.x,s.y+bob);
@@ -3466,12 +3961,16 @@ function drawBonus(W){
   ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=4;ctx.strokeText(f.txt,f.x,f.y);ctx.fillText(f.txt,f.x,f.y);}
  ctx.globalAlpha=1;
  ctx.restore();
- /* relógio do bônus */
+ /* relógio do bônus: caixa do topo transparente se a Luma estiver atrás */
  const bw=Math.min(420,VIEW.w*.72),bx=(VIEW.w-bw)/2;
+ const psx=player.x+18-cam.x,psy=player.y-cam.y;
+ const behindBox=psx>bx-30&&psx<bx+bw+30&&psy<150&&psy+player.h>58;
+ ctx.save();if(behindBox)ctx.globalAlpha=.16;
  ctx.fillStyle='rgba(8,40,60,.62)';rr(bx,86,bw,34,17);ctx.fill();
  ctx.fillStyle='#ffd94d';rr(bx+4,90,(bw-8)*clamp(b.t/25,0,1),26,13);ctx.fill();
  ctx.fillStyle='#5d3a08';ctx.font='900 17px "Trebuchet MS",sans-serif';ctx.textAlign='center';
  ctx.fillText('🎈 '+Math.ceil(Math.max(0,b.t))+'s · 💛 '+b.got+'/'+b.total+' · 🦊×'+save.lives,VIEW.w/2,109);
+ ctx.restore();
 }
 
 function drawCrystal(c){const bob=Math.sin(c.ph)*7;
@@ -3486,9 +3985,17 @@ function drawCrystal(c){const bob=Math.sin(c.ph)*7;
  for(let i=0;i<6;i++){const a=time*2.4+i*1.05;ctx.fillStyle='rgba(255,255,255,.95)';circ(Math.cos(a)*42,Math.sin(a)*30,2.6);}
  ctx.restore();}
 
-/* ---------------- desenho da história de abertura (15s) ---------------- */
+/* ---------------- desenho da história de abertura (30s) ---------------- */
+/* quebra o texto em linhas que cabem na largura (fonte já definida) */
+function wrapIntroText(text,maxW){
+ const words=text.split(' '),lines=[];let line='';
+ for(const w of words){const test=line?line+' '+w:w;
+  if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}
+  else line=test;}
+ if(line)lines.push(line);
+ return lines.length?lines:[text];}
 function drawIntro(W){
- const scene=Math.min(4,Math.floor(introT/3)),sceneT=introT-scene*3;
+ const scene=Math.min(4,Math.floor(introT/INTRO_SCENE_T)),sceneT=introT-scene*INTRO_SCENE_T;
  const groundY=Math.min(VIEW.h-118,566);
  drawBackground(W);
  const gg=ctx.createLinearGradient(0,groundY,0,VIEW.h);
@@ -3499,7 +4006,7 @@ function drawIntro(W){
  ctx.fillStyle=tg;ctx.fillRect(-30,groundY-4,VIEW.w+60,27);
  ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(-30,groundY-2,VIEW.w+60,6);
  for(let i=0;i<6;i++){
-  const px=(((i*223-introT*120)%(VIEW.w+240))+(VIEW.w+240))%(VIEW.w+240)-120;
+  const px=(((i*223-introT*60)%(VIEW.w+240))+(VIEW.w+240))%(VIEW.w+240)-120;
   if(scene===3)drawTree(px,groundY+16,.9);
   else if(scene!==1)drawPalm(px,groundY+14,.82);}
  /* farol (cenas 1, 3 e 5) */
@@ -3514,7 +4021,7 @@ function drawIntro(W){
    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-VIEW.w*.60,-50);ctx.lineTo(-VIEW.w*.60,50);ctx.closePath();
    ctx.fillStyle='rgba(255,240,160,.20)';ctx.fill();ctx.restore();}
   /* maré: alta na cena 1, recuando na 3, voltando a subir na 5 */
-  const tide=scene===0?64:scene===2?Math.max(10,64-sceneT*20):26+sceneT*14;
+  const tide=scene===0?64:scene===2?Math.max(10,64-sceneT*11):26+sceneT*7;
   ctx.fillStyle='rgba(21,147,201,.78)';ctx.fillRect(-30,VIEW.h-tide,VIEW.w+60,tide+30);
   ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;ctx.beginPath();
   for(let x=-30;x<=VIEW.w+30;x+=16){const y=VIEW.h-tide+Math.sin(x*.05+time*3.4)*3.4;
@@ -3525,8 +4032,8 @@ function drawIntro(W){
   ctx.scale(.42,.42);drawCrystal({x:0,y:0,ph:time*3+i});ctx.restore();}
  /* Vórtex roubando os Cristais (cena 2) */
  if(scene===1){
-  const bx=VIEW.w*(.72-sceneT*.05),by=groundY-VIEW.h*.52+Math.sin(time*2.2)*12;
-  for(let i=0;i<8;i++){const k=(sceneT*.55+i/8)%1;
+  const bx=VIEW.w*(.72-sceneT*.025),by=groundY-VIEW.h*.52+Math.sin(time*2.2)*12;
+  for(let i=0;i<8;i++){const k=(sceneT*.28+i/8)%1;
    const cx=lerp(VIEW.w*.18,bx+52,k),cy=lerp(groundY-70,by+52,k)-Math.sin(k*Math.PI)*90;
    ctx.save();ctx.translate(cx,cy);ctx.rotate(k*7);ctx.scale(.4,.4);
    drawCrystal({x:0,y:0,ph:time*4+i});ctx.restore();}
@@ -3538,26 +4045,38 @@ function drawIntro(W){
   ctx.translate(VIEW.w*.78,groundY-92+Math.sin(time*3)*8);ctx.scale(.8,.8);
   drawCrystal({x:0,y:0,ph:time*3});ctx.restore();}
  /* Luma em cena */
- const hop=scene===4?Math.abs(Math.sin(introT*4.4))*34:scene===1?Math.abs(Math.sin(introT*7))*10:0;
- player.x=VIEW.w*(scene===4?.16+.13*Math.min(1,sceneT/2.4):.30)-player.w/2;
+ const hop=scene===4?Math.abs(Math.sin(introT*3.2))*34:scene===1?Math.abs(Math.sin(introT*5))*10:0;
+ player.x=VIEW.w*(scene===4?.16+.13*Math.min(1,sceneT/4.8):.30)-player.w/2;
  player.y=groundY-player.h-hop;player.face=1;
  drawLuma();
  for(const pt of particles){ctx.globalAlpha=1-pt.t/pt.life;ctx.fillStyle=pt.color;circ(pt.x,pt.y,pt.r);}
  ctx.globalAlpha=1;
- /* legenda da cena */
- const cap=INTRO[scene],fade=Math.min(1,sceneT/.4,(3-sceneT)/.4);
- const bw=Math.min(VIEW.w-32,660),bx=(VIEW.w-bw)/2;
+ /* legenda da cena: textos GRANDES, com quebra de linha */
+ const cap=INTRO[scene],fade=Math.min(1,sceneT/.7,(INTRO_SCENE_T-sceneT)/.7);
+ const bw=Math.min(VIEW.w-24,860),bx=(VIEW.w-bw)/2;
+ const titleSize=Math.min(44,Math.max(30,VIEW.w*.075));
+ const capSize=Math.min(28,Math.max(22,VIEW.w*.05));
+ const labelSize=Math.min(20,Math.max(17,VIEW.w*.036));
+ const titleLH=titleSize*1.15,capLH=capSize*1.25;
+ ctx.font='900 '+titleSize+'px "Trebuchet MS",sans-serif';
+ const titleLines=wrapIntroText(cap.title,bw-44);
+ ctx.font='700 '+capSize+'px "Trebuchet MS",sans-serif';
+ const capLines=wrapIntroText(cap.cap,bw-44);
+ const bh=22+titleLines.length*titleLH+10+capLines.length*capLH+12+labelSize+18;
  const sf=scaleF(),capY=clamp((16-(VH-VIEW.h*sf)/2)/sf,-190,24);
  ctx.globalAlpha=Math.max(0,fade);
- ctx.fillStyle='rgba(8,40,60,.62)';rr(bx,capY,bw,104,20);ctx.fill();
- ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;rr(bx,capY,bw,104,20);ctx.stroke();
- ctx.textAlign='center';ctx.fillStyle='#ffd94d';
- ctx.font='900 '+Math.min(30,VIEW.w*.052)+'px "Trebuchet MS",sans-serif';
- ctx.fillText(cap.title,VIEW.w/2,capY+38);
- ctx.fillStyle='#fff';ctx.font='700 '+Math.min(17,VIEW.w*.031)+'px "Trebuchet MS",sans-serif';
- ctx.fillText(cap.cap,VIEW.w/2,capY+66);
- ctx.fillStyle='#aee9ff';ctx.font='900 15px "Trebuchet MS",sans-serif';
- ctx.fillText('🎬 A história · cena '+(scene+1)+' de 5',VIEW.w/2,capY+90);
+ ctx.fillStyle='rgba(8,40,60,.68)';rr(bx,capY,bw,bh,20);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;rr(bx,capY,bw,bh,20);ctx.stroke();
+ ctx.textAlign='center';
+ let ty=capY+22+titleSize*.85;
+ ctx.fillStyle='#ffd94d';ctx.font='900 '+titleSize+'px "Trebuchet MS",sans-serif';
+ for(const line of titleLines){ctx.fillText(line,VIEW.w/2,ty);ty+=titleLH;}
+ ty+=10-titleLH+capSize*.85;
+ ctx.fillStyle='#fff';ctx.font='700 '+capSize+'px "Trebuchet MS",sans-serif';
+ for(const line of capLines){ctx.fillText(line,VIEW.w/2,ty);ty+=capLH;}
+ ty+=12-capLH+labelSize*.85;
+ ctx.fillStyle='#aee9ff';ctx.font='900 '+labelSize+'px "Trebuchet MS",sans-serif';
+ ctx.fillText('🎬 A história · cena '+(scene+1)+' de 5',VIEW.w/2,ty);
  ctx.globalAlpha=1;
 }
 
@@ -4077,6 +4596,7 @@ function drawEnemies(){
   ctx.save();ctx.translate(e.x+e.w/2,e.y+e.h/2);
   const dir=e.vx>=0?1:-1;ctx.scale(dir,1);
   const hop=e.fly?Math.sin(e.ph)*2:Math.abs(Math.sin(e.ph*1.4))*2.4;ctx.translate(0,-hop);
+  if(e.flash>0){ctx.shadowColor='#fff';ctx.shadowBlur=22;}
   drawCreature(e.type,1,e.ph);
   ctx.restore();}
 }
@@ -4163,6 +4683,127 @@ function drawCreature(type,s,ph){
   ctx.fillStyle='#fff';circ(-5,-10,1.3);circ(8,-10,1.3);
   ctx.fillStyle='#33255c';ell(1,2,4,5.4);
   ctx.fillStyle='rgba(255,140,180,.6)';ell(-12,-1,4.4,3);ell(14,-1,4.4,3);
+ }else if(type==='clam'){
+  const open=.35+Math.abs(Math.sin(ph*2.2))*.75;
+  ctx.fillStyle='#8a5fd6';ell(0,13,22,9);
+  const g=ctx.createLinearGradient(0,-22,0,14);g.addColorStop(0,'#ffb3ec');g.addColorStop(1,'#c77dff');
+  ctx.save();ctx.translate(-16,10);ctx.rotate(-open);ctx.fillStyle=g;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(16,-26,38,-8);ctx.quadraticCurveTo(20,4,0,0);ctx.fill();ctx.restore();
+  ctx.fillStyle='#fff';circ(4,2,7);ctx.fillStyle='rgba(255,255,255,.75)';circ(1,-1,2.6);
+  eyes(6,-8,6,4.6,true);
+ }else if(type==='seagull'){
+  const flap=Math.sin(ph*8)*11;
+  ctx.fillStyle='#dfe9f2';
+  for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(sd*4,-6);
+   ctx.quadraticCurveTo(sd*26,-20-flap,sd*38,-8-flap);
+   ctx.quadraticCurveTo(sd*22,-2,sd*8,3);ctx.closePath();ctx.fill();}
+  const g=ctx.createLinearGradient(0,-14,0,16);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#b8cfe0');
+  ctx.fillStyle=g;ell(0,1,21,13);
+  ctx.fillStyle='#c8d8e8';ell(-18,4,10,6);
+  circ(16,-8,10);ctx.fillStyle='#f5a623';
+  ctx.beginPath();ctx.moveTo(24,-10);ctx.lineTo(40,-5);ctx.lineTo(24,-2);ctx.closePath();ctx.fill();
+  eyes(17,-11,4.4,4.2,true);
+ }else if(type==='snail'){
+  ctx.fillStyle='#9fe8b0';ell(2,12,24,9);circ(20,2,9);
+  ctx.strokeStyle='#57c84e';ctx.lineWidth=3.4;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(16,-4);ctx.lineTo(12,-17);ctx.moveTo(24,-4);ctx.lineTo(27,-17);ctx.stroke();
+  ctx.fillStyle='#12351f';circ(12,-18,3.2);circ(27,-18,3.2);
+  const g=ctx.createRadialGradient(-8,-14,4,-4,-2,26);g.addColorStop(0,'#ffb03c');g.addColorStop(1,'#d66a2e');
+  ctx.fillStyle=g;circ(-6,-2,20);
+  ctx.strokeStyle='#8a3d12';ctx.lineWidth=3.4;
+  ctx.beginPath();ctx.arc(-6,-2,13,.4,5.6);ctx.stroke();
+  ctx.beginPath();ctx.arc(-6,-2,6.5,2.2,8.2);ctx.stroke();
+  eyes(20,0,4,3.6,true);
+ }else if(type==='snake'){
+  ctx.strokeStyle='#2e9e6b';ctx.lineWidth=13;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-26,13);
+  ctx.quadraticCurveTo(-12,13+Math.sin(ph*5)*6,-2,8);
+  ctx.quadraticCurveTo(8,3+Math.cos(ph*5)*5,16,-4);ctx.stroke();
+  ctx.strokeStyle='#ffd94d';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(-18,10);ctx.lineTo(-14,15);ctx.moveTo(-4,6);ctx.lineTo(0,11);ctx.stroke();
+  ctx.fillStyle='#35b673';ell(20,-7,12,9);
+  ctx.strokeStyle='#e84a6e';ctx.lineWidth=2.6;
+  ctx.beginPath();ctx.moveTo(31,-6);ctx.lineTo(40,-8);ctx.moveTo(40,-8);ctx.lineTo(44,-12);
+  ctx.moveTo(40,-8);ctx.lineTo(45,-5);ctx.stroke();
+  eyes(21,-10,4.6,4.4,true);
+ }else if(type==='monkey'){
+  ctx.strokeStyle='#8a5a30';ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-13,8);ctx.quadraticCurveTo(-30,2,-28,-14+Math.sin(ph*3)*5);ctx.stroke();
+  ctx.fillStyle='#a9744f';ell(0,6,16,15);
+  ctx.fillStyle='#ffe0bd';ell(0,9,10,10);
+  ctx.strokeStyle='#8a5a30';ctx.lineWidth=6;
+  ctx.beginPath();ctx.moveTo(-13,0);ctx.lineTo(-23,12);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(13,-2);ctx.lineTo(24,-14+Math.sin(ph*4)*4);ctx.stroke();
+  ctx.fillStyle='#a9744f';circ(-15,-15,7);circ(15,-15,7);circ(0,-14,14);
+  ctx.fillStyle='#ffe0bd';ell(0,-11,10,9);
+  ctx.fillStyle='#ffd94d';ctx.beginPath();ctx.arc(24,-17+Math.sin(ph*4)*4,7,.4,2.7);ctx.lineWidth=4.4;ctx.stroke();
+  eyes(0,-15,5,4.4,true);
+  ctx.strokeStyle='#7a3a08';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(1,-6,4.4,.3,2.8);ctx.stroke();
+ }else if(type==='skeleton'){
+  ctx.strokeStyle='#e8e4d8';ctx.lineWidth=5;ctx.lineCap='round';
+  const sw=Math.sin(ph*3)*7;
+  ctx.beginPath();ctx.moveTo(-5,8);ctx.lineTo(-8+sw,19);ctx.moveTo(6,8);ctx.lineTo(9-sw,19);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-11,-4);ctx.lineTo(-19,7-sw);ctx.moveTo(11,-4);ctx.lineTo(19,7+sw);ctx.stroke();
+  ctx.strokeStyle='#f4f0e2';ctx.lineWidth=3.6;
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(0,-4+i*6,11-i*1.6,.25,2.9);ctx.stroke();}
+  ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(0,9);ctx.stroke();
+  ctx.fillStyle='#fbf7ea';circ(0,-17,13);rr(-7,-9,15,8,3);ctx.fill();
+  ctx.fillStyle='#26221f';ell(-5,-18,3.8,4.8);ell(6,-18,3.8,4.8);
+  ctx.fillStyle='#ff5a5a';circ(-5,-18,1.6);circ(6,-18,1.6);
+  ctx.strokeStyle='#26221f';ctx.lineWidth=1.8;
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-5+i*3.6,-8);ctx.lineTo(-5+i*3.6,-3);ctx.stroke();}
+ }else if(type==='rock'){
+  ctx.save();ctx.rotate(ph*1.7);
+  const g=ctx.createRadialGradient(-7,-9,4,0,0,24);g.addColorStop(0,'#b8a8d8');g.addColorStop(1,'#5d47a8');
+  ctx.fillStyle=g;ctx.beginPath();
+  for(let i=0;i<9;i++){const a=i/9*6.28,r=19+(i%2)*4;
+   const x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle='#4de8ff';circ(-7,-6,4);circ(8,7,3.2);
+  ctx.restore();
+  eyes(0,-3,6,5,true);
+  ctx.strokeStyle='#2c2145';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(1,6,5,3.6,5.8);ctx.stroke();
+ }else if(type==='candle'){
+  const fl=Math.sin(ph*9)*3;
+  ctx.fillStyle='rgba(255,190,60,.35)';circ(0,-22,17+fl);
+  ctx.fillStyle='#ffb03c';ctx.beginPath();ctx.moveTo(0,-36-fl);
+  ctx.quadraticCurveTo(8,-24,4,-15);ctx.quadraticCurveTo(0,-11,-4,-15);
+  ctx.quadraticCurveTo(-8,-24,0,-36-fl);ctx.fill();
+  ctx.fillStyle='#fff3a6';ell(0,-19,3.6,6);
+  const g=ctx.createLinearGradient(0,-14,0,18);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#d9c8e8');
+  ctx.fillStyle=g;rr(-11,-13,22,31,7);ctx.fill();
+  ctx.fillStyle='#efe6f7';ell(-8,-9,5,8);ell(8,-7,4.4,6.4);
+  ctx.fillStyle='#c77dff';rr(-13,14,26,6,3);ctx.fill();
+  eyes(0,0,5.4,4.6,true);
+ }else if(type==='armor'){
+  ctx.fillStyle='#6e7fa8';rr(-15,8,11,11,4);ctx.fill();rr(5,8,11,11,4);ctx.fill();
+  const g=ctx.createLinearGradient(0,-24,0,16);g.addColorStop(0,'#d7e2f2');g.addColorStop(1,'#7d90b8');
+  ctx.fillStyle=g;rr(-16,-12,32,26,9);ctx.fill();
+  ctx.fillStyle='#ff5a7a';circ(0,0,6);ctx.fillStyle='#ffd94d';circ(0,0,2.8);
+  ctx.fillStyle=g;rr(-14,-30,28,22,10);ctx.fill();
+  ctx.fillStyle='#2c2145';rr(-10,-21,21,6,3);ctx.fill();
+  ctx.fillStyle='#ff5a7a';ell(-4,-18,3.2,2.2);ell(6,-18,3.2,2.2);
+  ctx.fillStyle='#e84a6e';ctx.beginPath();ctx.moveTo(0,-30);
+  ctx.quadraticCurveTo(-22,-40,-26,-24);ctx.quadraticCurveTo(-12,-27,-3,-24);ctx.closePath();ctx.fill();
+  ctx.save();ctx.translate(20,-2);ctx.rotate(-.55+Math.sin(ph*3)*.16);
+  ctx.fillStyle='#eef4fb';ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(0,-30);ctx.lineTo(3.4,0);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffd94d';rr(-7,0,14,4.6,2);ctx.fill();ctx.restore();
+  ctx.fillStyle='#8a9cc4';rr(-27,-8,13,23,6);ctx.fill();
+  ctx.strokeStyle='#ffd94d';ctx.lineWidth=2.4;rr(-27,-8,13,23,6);ctx.stroke();
+ }else if(type==='book'){
+  const flap=Math.sin(ph*7)*.34;
+  ctx.save();ctx.rotate(flap*.35);
+  ctx.fillStyle='#7a3a8f';rr(-24,-15,48,30,5);ctx.fill();
+  ctx.fillStyle='#fff7e8';
+  ctx.save();ctx.translate(0,-13);ctx.rotate(-flap);rr(-22,0,22,26,4);ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(0,-13);ctx.rotate(flap);rr(0,0,22,26,4);ctx.fill();ctx.restore();
+  ctx.strokeStyle='#c9b8a8';ctx.lineWidth=2;
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-17,-6+i*7);ctx.lineTo(-5,-6+i*7);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(5,-6+i*7);ctx.lineTo(17,-6+i*7);ctx.stroke();}
+  ctx.strokeStyle='#5d2a6e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(0,14);ctx.stroke();
+  ctx.fillStyle='#ffd94d';circ(0,11,4.4);
+  ctx.restore();
+  eyes(0,-4,6,4.8,true);
  }else if(type==='urchin'){
   ctx.strokeStyle='#26221f';ctx.lineWidth=4;ctx.lineCap='round';
   for(let i=0;i<14;i++){const a=i/14*6.28+Math.sin(ph*2)*.05;
@@ -4317,7 +4958,7 @@ L=genLevel(0);buildMenu();$('btnSound').textContent=muted?'🔇':'🔊';
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
 window.__LUMA__={get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get view(){return VIEW;},get cam(){return cam;},
- get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
+ get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,gainEnergy,get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;}};
 </script>

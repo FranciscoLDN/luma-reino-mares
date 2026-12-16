@@ -1,4 +1,22 @@
-# Luma e o Reino das Marés — Versão 20 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 24 (2D) · JWJ Produções
+
+## Novidades da Versão 24
+- 💬 **Conversas sempre diferentes** — cada um dos 8 amigos agora tem **várias saudações, histórias, dicas e despedidas**, e a conversa muda a cada capítulo/fase (a Luma também responde de jeitos diferentes). Nada de falas sempre iguais!
+- ✨ **8 poderes no bônus, em rodízio** — além de escudo/bolhas, ímã de conchas, pulo duplo e botas rápidas, entraram: **🌟 Estrela Cadente invencível** (9s, mata inimigo no toque), **🪶 Pena Leve** (cai devagarinho e pula mais alto), **🐚 conchas em dobro** e **⚡ Energia Turbinada** (barra do especial enche bem mais rápido). Cada bônus traz um poder diferente do anterior.
+- 👾 **18 tipos de inimigos, cada um de um jeito** — novos: **ostra** e **vela assombrada** pulando, **gaivota** e **livro voador** mergulhando em onda, **cobra** que acelera de repente, **macaco** que joga banana, **esqueleto** que para e anda, **pedra rolante** rápida e **lesma/armadura duras** que precisam de **2 pulos** na cabeça. Cada mundo tem seus inimigos, espalhados pela fase inteira e mudando a cada capítulo.
+- ✨ **Novidade em cada fase** — cada uma das 100 fases tem uma **novidade própria** (10 tipos em rodízio, anunciada ao entrar na fase e mostrada no mapa): **chuva de conchas**, **estrelas de energia**, **jardim de molas**, **fonte de bolhas** (escudo), **caminho de corações**, **blocos surpresa**, **plataformas douradas**, **turbo no chão**, **cristais de energia** e **conchas da realeza** (valem 10). Vale também nas fases especiais.
+- 📦 **Caixa do topo não cobre a personagem** — a caixa de itens do topo (vidas/corações/conchas), a barra de energia, os botões, os avisos e o relógio do bônus ficam **transparentes** quando a Luma passa atrás deles.
+
+## Novidades da Versão 23
+- 🪨 **Pedras dos trilhos bem maiores** — as pedras da fase de carrinho eram pequenas e quase não dava para ver; agora são **grandes, claras, com contorno escuro e faixa laranja de aviso** na base. Os obstáculos das outras fases especiais (barco, avião, balão, submarino, foguete) também cresceram.
+- 🔴 **Halo de perigo em todo obstáculo** — um anel vermelho pulsante atrás de cada obstáculo das fases especiais, para ninguém confundir obstáculo com cenário ou concha. A área de colisão ficou um pouco menor que o desenho (mais justa).
+- 💥 **Pular em cima do inimigo mata o inimigo** — nas fases especiais, cair em cima do inimigo (ex.: o carrinho caindo no morcego dos trilhos) **derrota o inimigo e quica**, igual às fases normais. Cair em cima da pedra grande também quebra a pedra. Bater de lado continua machucando.
+
+## Novidades da Versão 22
+- 🎬 **História do começo mais lenta e com textos grandes** — a animação da história agora dura **30 segundos** (5 cenas de **6 segundos** cada, o dobro do tempo de antes, com os movimentos acompanhando o ritmo calmo) e os **textos ficaram bem maiores**, com quebra de linha, para dar tempo de ler cada cena com calma. Continua passando só na primeira vez (dá para pular após 1,5s e rever pelo botão **🎬 História** no menu).
+
+## Novidades da Versão 21
+- 🦊 **Tela inicial só com a sinopse** — o texto de abertura agora conta apenas a história da aventura: a Luma, guardiã do farol, parte para recuperar os Cristais da Maré roubados pelo Lorde Vórtex e **faz amizades pelo caminho**. Saiu a lista de recursos do texto inicial e **todo o texto longo do final da tela**.
 
 ## Novidades da Versão 20
 - 🛩️⛵🎈 **Luma dentro dos veículos, não em cima** — nas fases especiais ela vai **dentro** do veículo: na **cabine do avião** (com para-brisa), **dentro do casco do barco**, **dentro do cesto do balão** e **dentro do carrinho dos trilhos**, com a frente do veículo cobrindo as pernas dela. No **submarino** e no **foguete**, o **rosto dela aparece atrás do vidro da janelinha**, com aro e brilho no vidro.
@@ -94,5 +112,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma energia especial onda da mare` → **Push origin**.
-3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 16** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
+2. No GitHub Desktop: commit `Luma variedade conversas poderes inimigos` → **Push origin**.
+3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira o selo **JWJ Produções** e fale com a Dona Marina: a conversa já vem diferente (se abrir a versão antiga, feche a aba e abra de novo uma vez).
