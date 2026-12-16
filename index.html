@@ -18,6 +18,7 @@
   .iconBtn{width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:rgba(8,40,60,.55);color:#fff;font-size:20px;cursor:pointer}
   .iconBtn:active{transform:scale(.94)}
   #stageLabel{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;z-index:5;pointer-events:none;text-shadow:0 2px 5px rgba(0,0,0,.65);width:min(560px,72vw)}
+  #stageName{display:none!important} /* sem texto de capítulo/fase no topo (pedido do Francisco) */
   #stageLabel .nm{font-weight:900;font-size:clamp(13px,2.6vw,20px);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #bossBarWrap{margin:6px auto 0;width:min(420px,70vw);background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:3px}
   #bossBar{height:12px;border-radius:999px;background:linear-gradient(90deg,#ff5a3c,#ffb03c);transition:width .25s}
@@ -160,7 +161,7 @@
     <div class="worldTag">🗺️ MAPA DOS 20 CAPÍTULOS</div>
     <div id="levels" class="mapWrap"></div>
     <button class="diffBtn" id="btnResetSave" style="font-size:12px;opacity:.85">🗑️ Apagar salvamento</button>
-    <p class="foot">20 capítulos · 60 fases · mapa 🗺️ · dificuldade 🎚️ · salvamento automático 💾 · abaixar ▼ · balões bônus 🎈 · tela vertical 📱 · história de 15s 🎬 · capítulo 10s 🏆 · vidas 🦊 · Versão 12</p>
+    <p class="foot">20 capítulos · 60 fases · mapa 🗺️ · dificuldade 🎚️ · salvamento automático 💾 · abaixar ▼ · balões bônus 🎈 · tela vertical 📱 · história de 15s 🎬 · capítulo 10s 🏆 · vidas 🦊 · Versão 13</p>
   </div>
 </div>
 
@@ -170,7 +171,7 @@
     <p class="how">
       🏃 <b>Setas ou A/D</b> andam · <b>Shift</b> corre<br>
       ⬇️ <b>Seta para baixo ou S</b> (botão <b>▼</b> no celular) <b>abaixa</b> — passa por baixo de inimigos voadores e tiros; no ar, desce rápido<br>
-      🎈 <b>Balões flutuantes no céu:</b> pule e <b>estoure um balão</b> para entrar numa <b>fase bônus de 25 segundos</b> — <b>cada bônus é diferente</b> (12 cenários: escada do céu, torre de nuvens, caracol, castelo de balões…), com <b>música própria, mais agitada e acelerada</b> 🎵. Pegue os <b>corações amarelos 💛</b> (recuperam coração) — ao pegar <b>todos</b>, você <b>volta automaticamente</b> para a fase normal. Às vezes aparece um <b>poder diferente</b>: escudo com bolhas, ímã de conchas, pulo duplo ou botas rápidas!<br>
+      🎈 <b>Um balão flutuante no céu por fase:</b> pule e <b>estoure o balão</b> para entrar numa <b>fase bônus de 25 segundos</b> — <b>cada bônus é diferente</b> (12 cenários: escada do céu, torre de nuvens, caracol, castelo de balões…), com <b>música própria, mais agitada e acelerada</b> 🎵. Pegue os <b>corações amarelos 💛</b> (recuperam coração) — ao pegar <b>todos</b>, você <b>volta automaticamente</b> para a fase normal. Às vezes aparece um <b>poder diferente</b>: escudo com bolhas, ímã de conchas, pulo duplo ou botas rápidas!<br>
       🦊 <b>Sistema de vidas:</b> você começa com <b>5 vidas</b> e <b>3 corações ❤️</b>. Perder todos os corações custa <b>1 vida</b> e você volta com os corações cheios. A cada <b>100 corações amarelos 💛</b> coletados na aventura, ganha <b>+1 vida</b>; ao <b>vencer o chefe de um capítulo</b>, ganha <b>+1 coração de vida</b> (o total de corações aumenta!)<br>
       🦘 <b>Espaço / Z</b> pula (segure para pular mais alto)<br>
       💥 <b>Pule na cabeça</b> dos inimigos e dos chefes para derrotá-los<br>
@@ -184,7 +185,7 @@
       🎬 Na <b>primeira vez</b> que você jogar, rola a <b>animação da história (15 segundos)</b> — depois ela não repete; para rever, toque em <b>🎬 História</b> no menu<br>
       🎉 Ao concluir <b>cada fase</b> rola uma <b>animação de vitória diferente, de 7 segundos</b>; ao vencer o <b>chefe e fechar um capítulo</b>, rola uma <b>animação mágica de 10 segundos</b>: a cena da vitória sobre o chefe (diferente em cada capítulo) e a Luma seguindo o caminho encantado até o próximo capítulo (dá para pular depois de 1,5s)<br>
       🌀 <b>Cada fase é diferente e sobe e desce</b> como uma trilha viva: jangadas e elevadores que se movem, plataformas que somem e voltam, portais de espelho e até vento na Torre do Vórtex!<br>
-      📱 No celular: botões na tela — escolha em <b>📱 TELA</b> no menu: <b>Vertical</b> (vista alta, celular em pé), <b>Deitada</b> (vista larga) ou <b>Automática</b> (segue o celular). Durante o jogo, o botão <b>📱</b> no canto da tela troca na hora
+      📱 No celular: botões na tela — <b>com o celular em pé, a tela fica vertical e acompanha o aparelho</b>; deitado, a vista fica larga. Em <b>📱 TELA</b> no menu dá para escolher <b>Vertical</b>, <b>Deitada</b> ou <b>Automática</b> (segue o celular). Durante o jogo, o botão <b>📱</b> no canto da tela troca na hora
     </p>
     <button class="btn blue" id="btnBack">Voltar</button>
   </div>
@@ -218,25 +219,52 @@
    12 trilhas bonitas (acordes + melodia macia com eco) · pulo na fase bônus · tela vertical explícita 📱
    v12: som de pulo suave · 12 fases bônus diferentes c/ música agitada · volta ao pegar todos os 💛 ·
    sistema de vidas: 5 vidas + 3 corações · 100 💛 = +1 vida · chefe vencido = +1 coração
+   v13: 1 balão bônus por fase (antes 3) · sem texto de capítulo/fase no topo ·
+   tela vertical acompanha o celular em pé (rotação detectada de verdade)
    ============================================================ */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 let VW=960,VH=540,DPR=1;
 let VIEW={w:960,h:540};
 let viewMode='auto'; /* 'auto' | 'vertical' | 'horizontal' — opção explícita 📱 */
 try{const vm=localStorage.getItem('luma2d-view');if(vm==='vertical'||vm==='horizontal'||vm==='auto')viewMode=vm;}catch(e){}
-function resize(){DPR=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;VW=innerWidth;VH=innerHeight;
+let devicePortrait=false,effectiveVertical=false;
+function resize(){
+ /* usa a área visível real (visualViewport): no celular, innerWidth/Height
+    podem vir defasados no instante em que ele gira */
+ const vv=window.visualViewport;
+ VW=Math.round(vv&&vv.width?vv.width:innerWidth);
+ VH=Math.round(vv&&vv.height?vv.height:innerHeight);
+ DPR=Math.min(devicePixelRatio||1,2);cv.width=VW*DPR;cv.height=VH*DPR;
  const aspect=VW/Math.max(1,VH);
- const vertical=viewMode==='vertical'||(viewMode==='auto'&&aspect<1.2);
- document.body.classList.toggle('force-vertical',vertical);
- if(vertical){VIEW.w=520;VIEW.h=740;}
- else{VIEW.h=540;VIEW.w=Math.max(960,Math.min(1200,540*Math.max(aspect,1.78)));}}
-addEventListener('resize',resize);resize();
+ devicePortrait=aspect<1; /* celular em pé */
+ /* o celular em pé MANDA: tela vertical acompanha o aparelho mesmo se a
+    escolha salva era "deitada" (era isso que prendia a vista deitada) */
+ effectiveVertical=devicePortrait||viewMode==='vertical'||(viewMode==='auto'&&aspect<1.2);
+ document.body.classList.toggle('force-vertical',effectiveVertical);
+ document.body.classList.toggle('device-portrait',devicePortrait);
+ if(effectiveVertical){VIEW.w=520;VIEW.h=Math.round(Math.min(960,Math.max(740,520/Math.max(aspect,.42))));}
+ else{VIEW.h=540;VIEW.w=Math.max(960,Math.min(1200,540*Math.max(aspect,1.78)));}
+ const bv=document.getElementById('btnView');
+ if(bv)bv.textContent=effectiveVertical?'📱':(viewMode==='horizontal'?'📺':'🔄');}
+/* girar o celular nem sempre dispara um resize limpo: escuta tudo e
+   reconfere depois que a rotação assenta */
+function resizeSoon(){resize();requestAnimationFrame(resize);
+ setTimeout(resize,120);setTimeout(resize,400);}
+addEventListener('resize',resizeSoon);
+addEventListener('orientationchange',resizeSoon);
+if(window.visualViewport)visualViewport.addEventListener('resize',resizeSoon);
+try{const mq=matchMedia('(orientation: portrait)');
+ if(mq.addEventListener)mq.addEventListener('change',resizeSoon);
+ else if(mq.addListener)mq.addListener(resizeSoon);}catch(e){}
+resize();
 function setViewMode(mode,announce){viewMode=mode;
  try{localStorage.setItem('luma2d-view',mode);}catch(e){}
  resize();
  document.querySelectorAll('#viewRow .diffBtn').forEach(b=>b.classList.toggle('sel',b.dataset.view===mode));
- const bv=$('btnView');if(bv)bv.textContent=mode==='vertical'?'📱':(mode==='horizontal'?'📺':'🔄');
- if(announce)toast(mode==='vertical'?'📱 Tela VERTICAL (celular em pé)':mode==='horizontal'?'📺 Tela DEITADA (vista larga)':'🔄 Tela automática (segue o celular)');}
+ const bv=$('btnView');if(bv)bv.textContent=effectiveVertical?'📱':(mode==='horizontal'?'📺':'🔄');
+ if(announce)toast(mode==='vertical'?(devicePortrait?'📱 Tela VERTICAL — acompanha o celular em pé':'📱 Tela VERTICAL — vire o celular em pé para acompanhar')
+  :mode==='horizontal'?(devicePortrait?'📺 Deitada escolhida — vire o celular deitado; em pé, a tela fica vertical':'📺 Tela DEITADA (vista larga)')
+  :'🔄 Tela automática (segue o celular)');}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 const $=id=>document.getElementById(id);
@@ -679,11 +707,11 @@ function genLevel(idx){
   if(pl){e.y=pl.y-e.h;e.baseY=e.y;}}
  for(const pr of props)if(pr.y>200){const pl=platUnder(pr.x,pr.y);
   if(pl&&Math.abs(pl.y+2-pr.y)<70)pr.y=pl.y+2;}
- /* balões bônus flutuando no céu ao longo da fase (3 por fase):
-    pular e estourar um leva à fase bônus dos corações amarelos */
+ /* balão bônus flutuando no céu (1 por fase — antes eram 3):
+    pular e estourar leva à fase bônus dos corações amarelos */
  const balloonCols=['#ff5a7a','#35b6ff','#c77dff','#ffb03c'];
  const usedPlat=new Set();
- [.20,.47,.74].forEach((fr,i)=>{
+ [[.38,.52,.64][idx%3]].forEach((fr,i)=>{
   /* ancora o balão sobre uma plataforma real da fase: sempre alcançável pulando dela */
   const target=arenaX*fr;
   const cand=plats.filter(pl=>!pl.arena&&pl.x>260&&pl.x<arenaX-160&&!usedPlat.has(pl))
@@ -721,7 +749,6 @@ function startLevel(idx){
  $('menu').classList.add('hidden');$('how').classList.add('hidden');$('endOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
  $('hud').classList.remove('hidden');$('stageLabel').classList.remove('hidden');
  document.body.classList.add('playing');$('finaleUi').classList.add('hidden');
- $('stageName').textContent='Capítulo '+(Math.floor(idx/3)+1)+'/20 · Fase '+(idx+1)+'/60 · '+LEVELS[idx].icon+' '+LEVELS[idx].name+' · '+diff().label;
  $('bossBarWrap').classList.add('hidden');$('bossName').textContent='';
  updateHud();startMusic(idx);
  toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe do capítulo no fim: '+LEVELS[idx].boss+'!':' — chegue ao Cristal 💎'));
@@ -1611,17 +1638,16 @@ function startBonus(){
   variant,music:variant%BONUS_TRACKS.length,
   power:hasPower?{x:topPlat.x+topPlat.w/2,y:topPlat.y-64,kind:kinds[Math.floor(Math.random()*kinds.length)],taken:false}:null,
   plats:[{x:-80,y:460,w:1280,h:200},...lay.plats],
-  ret:{x:p.x,y:p.y,face:p.face,camX:cam.x,camY:cam.y,stage:$('stageName').textContent}};
+  ret:{x:p.x,y:p.y,face:p.face,camX:cam.x,camY:cam.y}};
  Object.assign(p,{x:70,y:400,vx:0,vy:0,face:1,invuln:0,groundPlat:null});
  state='bonus';musicIntensity=1;sfx('pop');startMusic(bonus.music,true);
- $('stageName').textContent=info.icon+' BÔNUS: '+info.name+' — pegue todos os 💛 ('+bonus.total+')'+(hasPower?' e o poder!':'!');
  toast(info.icon+' Fase bônus: '+info.name+'! Música agitada 🎵 — pegue todos os 💛 para voltar');
  burst(p.x+18,p.y+20,'#ffd94d',30,240);}
 function endBonus(){
  const p=player,r=bonus.ret,got=bonus.got,total=bonus.total;bonus=null;
  Object.assign(p,{x:r.x,y:r.y,vx:0,vy:0,face:r.face,invuln:1.2,groundPlat:null});
  cam.x=r.camX;cam.y=r.camY;state='play';
- $('stageName').textContent=r.stage;startMusic(levelIdx);
+ startMusic(levelIdx);
  toast('🎈 Bônus acabou: '+got+'/'+total+' 💛 · 🦊×'+save.lives+' vidas · 💛 '+(save.yellowHearts%100)+'/100 p/ +1 vida — de volta à fase!');
  sfx('checkpoint');updateHud();}
 function updateBonus(dt){
@@ -3116,7 +3142,7 @@ requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
 window.__LUMA__={get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,
- warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,setViewMode,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},get viewMode(){return viewMode;},get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
+ warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,setViewMode,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},get viewMode(){return viewMode;},get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}}};
 </script>
 </body>

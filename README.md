@@ -1,6 +1,11 @@
-# Luma e o Reino das Marés — Versão 12 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 13 (2D) · JWJ Produções
 
 Jogo de plataforma **2D com gráficos bonitos e vivos** (Canvas, sem bibliotecas externas), original, em português, jogável no celular (**vertical ou deitado**) e no computador.
+
+## Novidades da Versão 13
+- 🎈 **Menos bônus por fase** — agora é **1 balão bônus por fase** (antes eram 3), em posição variada da fase.
+- 🚫 **Sem texto no topo** — saiu o texto "Capítulo X/20 · Fase Y/60…" que ficava acima da tela durante o jogo (a barra do chefe continua aparecendo na luta).
+- 📱 **Tela vertical acompanha o celular** — com o celular **em pé**, a tela fica vertical de verdade e preenche o aparelho, mesmo se a escolha salva era "deitada" (era isso que prendia a vista deitada). Girar o celular troca a vista na hora (rotação detectada por vários sinais e reconferida depois que ela assenta); deitado, a vista fica larga.
 
 ## Novidades da Versão 12
 - 🔇 **Som de pulo amenizado** — saiu a onda quadrada aguda; agora é um sopro macio em seno/triângulo, bem mais baixo (o da mola também suavizou).
@@ -50,5 +55,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma pulo suave bonus diferentes vidas` → **Push origin**.
-3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 12** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
+2. No GitHub Desktop: commit `Luma 1 bonus sem texto topo vertical acompanha` → **Push origin**.
+3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 13** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
