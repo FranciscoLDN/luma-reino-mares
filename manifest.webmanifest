@@ -1,7 +1,7 @@
 {
   "name": "Luma e o Reino das Marés",
   "short_name": "Luma Marés",
-  "description": "Plataforma 2D original: 12 fases, 4 mundos, chefe no fim de cada fase, uma trilha diferente por fase e animação final de 20 segundos.",
+  "description": "Plataforma 2D original: 20 capítulos, 60 fases, mapa, dificuldade, salvamento automático, balões bônus e chefe no fim de cada capítulo.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
