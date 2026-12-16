@@ -1,4 +1,4 @@
-const CACHE='luma-reino-mares-v27-chefes-mapa-conchas-secretas-gamepad';
+const CACHE='luma-reino-mares-v31-conversa-nome-da-fase';
 const FILES=['./','index.html','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

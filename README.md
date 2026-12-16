@@ -1,4 +1,16 @@
-# Luma e o Reino das Marés — Versão 27 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 31 (2D) · JWJ Produções
+
+## Novidades da Versão 31
+- 💬 **Conversa com o nome da fase** — ao falar com os personagens amigos, a Luma agora diz que está **atravessando a fase** e fala o **nome da fase** em que está (antes ela falava o capítulo). Inclui também a **Versão 30** (música das fases especiais acelerada e empolgante) — publica uma vez só.
+
+## Novidades da Versão 30
+- 🎵 **Música das fases especiais acelerada e empolgante** — trilhos, avião, barco, balão, submarino e foguete ganharam **temas próprios bem mais rápidos** (150–174 BPM, um para cada veículo), com melodia heroica, bateria de corrida, baixo pulsante e arpejo rápido. Não é mais a música calma das fases normais. Inclui também a **Versão 29** (sem círculo em nenhum obstáculo/inimigo e Como jogar curto) — publica uma vez só.
+
+## Novidades da Versão 29
+- ⭕ **Sem círculo em nenhum obstáculo ou inimigo** — o halo vermelho tracejado saiu de **todos** os obstáculos e inimigos das fases especiais (pedra, nuvem de tempestade, mina, asteroide, satélite e inimigos), igual às fases normais. Inclui também o **Como jogar curto e claro** da Versão 28 — publica uma vez só.
+
+## Novidades da Versão 28
+- 📖 **Como jogar curto e claro** — o texto enorme e confuso saiu. Agora são só as informações essenciais, em frases curtas: objetivo, controles do celular/computador/controle, planar, inimigos, especial, amigos, bônus, fases especiais, vidas e checkpoint. A letra também ficou maior e alinhada à esquerda para ler fácil.
 
 ## Novidades da Versão 27
 - ⚔️ **Um chefe diferente em cada capítulo** — acabaram os 4 chefes repetidos: agora são **20 chefes** (Capitão Tubarão, Guardião da Copa, Aranha do Abismo, Lorde Vórtex, **Polvo do Amanhecer, Rei Cogumelo Luminoso, Morcego Sussurrante, Cavaleiro do Eclipse, Caranguejo de Prata, Vespa Rainha do Jardim, Golem de Âmbar, Rainha das Bandeiras, Gaivota Capitã dos Faróis, Macaco Ancião da Raiz, Esqueleto do Rio Escuro, Livro Vivo da Biblioteca, Fantasma dos Ventos, Cobra dos Ecos, Armadura de Vidro** e o **Lorde Vórtex Supremo**), cada um com **desenho e ataques próprios** — e os chefes dos capítulos finais são maiores.

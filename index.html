@@ -80,7 +80,7 @@
   .mapPhases{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
   @media (orientation:portrait){.mapChapter:nth-child(even){margin-left:12px}.mapChapter:nth-child(odd){margin-right:12px}
    .mapPhases{grid-template-columns:repeat(5,1fr);gap:5px}.lv{font-size:14px}.lv small{font-size:8.5px}}
-  .how{font-size:13.5px;line-height:1.65;opacity:.96}
+  .how{font-size:15.5px;line-height:1.8;opacity:.98;text-align:left;max-width:620px;margin:14px auto}
   .foot{font-size:11.5px;opacity:.75;margin-top:12px}
   #touch{position:fixed;inset:auto 0 0 0;z-index:6;display:none;justify-content:space-between;align-items:flex-end;padding:0 14px calc(14px + env(safe-area-inset-bottom));pointer-events:none}
   body.playing #touch{display:flex}
@@ -214,31 +214,18 @@
   <div class="panel">
     <h1 style="font-size:clamp(24px,5vw,38px)">Como jogar</h1>
     <p class="how">
-      🏃 <b>Setas ou A/D</b> andam · <b>Shift</b> corre<br>
-      💬 <b>Personagens amigos:</b> chegue perto de um personagem e toque em <b>FALAR</b> (no computador, tecla <b>E</b> ou <b>Enter</b>). A conversa aparece <b>legendada em português</b> na parte de baixo da tela — toque na legenda ou em <b>Continuar ▶</b> para avançar. Na primeira conversa com cada personagem, você ganha um presentinho (coração ou conchas)! As <b>conversas mudam a cada capítulo</b>: cada amigo tem várias histórias, dicas e despedidas diferentes.<br>
-      🛤️ <b>Fase especial de trilhos:</b> a Luma corre de carrinho pela caverna, subindo e descendo — <b>descendo ela pega mais velocidade</b>! Quando o trilho <b>acaba</b>, aperte <b>PULAR</b> para voar até o próximo trilho. ◀ freia · ▶ acelera. As <b>pedras são grandes</b> (pule por cima) e <b>pular em cima do morcego mata o inimigo</b> 💥 — vale também para os inimigos das outras fases especiais!<br>
-      ✈️ <b>Fase de avião:</b> <b>segure PULAR</b> para subir e solte para descer, desviando das <b>nuvens de tempestade</b> e dos <b>inimigos voadores</b><br>
-      ⛵🎈🐠🚀 As especiais se alternam entre os capítulos — <b>só 2 por capítulo, intercaladas</b> com as fases normais: <b>barco nas ondas</b> (pule as pedras e minas), <b>balão</b> e <b>submarino</b> (segure PULAR para subir) ou <b>foguete</b> desviando de asteroides<br>
-      🎈 <b>Um balão flutuante no céu por fase:</b> pule e <b>estoure o balão</b> para entrar numa <b>fase bônus de 25 segundos</b> — <b>cada bônus é diferente</b> (12 cenários: escada do céu, torre de nuvens, caracol, castelo de balões…), com <b>música própria, mais agitada e acelerada</b> 🎵. Pegue os <b>corações amarelos 💛</b> (recuperam coração) — ao pegar <b>todos</b>, você <b>volta automaticamente</b> para a fase normal. Quase sempre aparece um <b>poder diferente</b> (são <b>8 poderes</b> em rodízio): escudo com bolhas, ímã de conchas, pulo duplo, botas rápidas, <b>🌟 Estrela Cadente invencível</b>, <b>🪶 Pena Leve</b> (cai devagar e pula mais alto), <b>🐚 conchas em dobro</b> e <b>⚡ Energia Turbinada</b>!<br>
-      🦊 <b>Sistema de vidas:</b> você começa com <b>5 vidas</b> e <b>3 corações ❤️</b>. Perder todos os corações custa <b>1 vida</b> e você volta com os corações cheios. A cada <b>100 corações amarelos 💛</b> coletados na aventura, ganha <b>+1 vida</b>; ao <b>vencer o chefe de um capítulo</b>, ganha <b>+1 coração de vida</b> (o total de corações aumenta!)<br>
-      🦘 <b>Espaço / Z</b> pula (segure para pular mais alto)<br>
-      🧣 <b>Planar com o echarpe:</b> no ar, <b>segure PULAR</b> (no computador, segurar <b>Espaço</b> ou a tecla <b>F</b>) e a Luma abre o <b>echarpe como uma asa</b> e plana, descendo bem devagar — use ◀ ▶ para guiar o voo e solte para cair. Ótimo para atravessar vãos grandes!<br>
-      💥 <b>Pule na cabeça</b> dos inimigos e dos chefes para derrotá-los — são <b>18 tipos de inimigos</b>, cada um de um jeito: ostra e vela pulando, gaivota e livro mergulhando, cobra que acelera de repente, macaco que <b>joga banana</b>, esqueleto que para e anda, pedra rolante rápida e <b>lesma/armadura duras</b>, que precisam de <b>2 pulos</b> na cabeça!<br>
-      ✨ <b>Barra de energia (pequena, no topo):</b> ela <b>enche sozinha</b> com o tempo — derrotar inimigos e pegar conchas enche mais rápido. Quando estiver <b>cheia e brilhando</b>, toque em <b>✨ ESPECIAL</b> (no computador, tecla <b>C</b>): a <b>Onda da Maré</b> toma a tela inteira e <b>mata todos os inimigos que estão na tela</b>! No chefe, ela limpa os ajudantes/tiros e tira vida dele<br>
-      ⚠️ Encostar de lado machuca — e o <b>Ouriço Espinhoso</b> não pode ser pisado!<br>
-      🐚 Pegue conchas douradas e bata nos <b>blocos dourados</b> por baixo — <b>a cada 100 conchas no total da aventura, você ganha +1 vida 🦊</b> (o total fica salvo no aparelho)<br>
-      🔮 <b>Fases secretas:</b> são <b>4 fases escondidas</b> no fim do mapa — cada uma abre ao <b>vencer o chefe dos capítulos 5, 10, 15 e 20</b>. Completar uma fase secreta pela primeira vez rende <b>+1 vida</b>!<br>
-      🎮 <b>Controle de videogame (gamepad):</b> conecte por Bluetooth ou cabo e aperte um botão — <b>analógico ou setinhas</b> andam, <b>A / ✕</b> pula (segure no ar para planar 🧣), <b>X / □</b> corre, <b>B / ○</b> atira bolha, <b>Y / △</b> usa o especial (ou conversa, perto de um amigo), <b>LB</b> conversa, <b>Start</b> pausa/confirma e o controle <b>vibra</b> ao machucar. No menu, <b>A</b> começa a jogar!<br>
-      ⭐ A <b>Fruta-Estrela</b> dá escudo e bolhas (tecla <b>X</b>)<br>
-      🔔 O sino no <b>meio da fase</b> é o <b>checkpoint</b> · pegue o <b>Cristal da Maré</b> no fim da fase<br>
-      ⚔️ <b>Chefe só no fim de cada capítulo</b> — são <b>20 capítulos (100 fases, 5 por capítulo)</b> e <b>cada capítulo tem um chefe diferente</b> (polvo, rei cogumelo, morcego, cavaleiro, vespa rainha, golem, rainha, fantasma…), cada um com ataques próprios e mais difícil que o anterior<br>
-      🗺️ No <b>mapa</b> da tela inicial você escolhe capítulo e fase já desbloqueados · 🎚️ a <b>dificuldade</b> (Fácil/Médio/Difícil) muda a velocidade dos inimigos e a vida do chefe — as <b>5 vidas e os 3 corações</b> são os mesmos em todas<br>
-      💾 O progresso é <b>salvo automaticamente</b> neste aparelho — feche e volte quando quiser, o botão Continuar te leva de volta; para apagar tudo e voltar ao capítulo 1, toque em <b>🔄 Recomeçar do zero</b> no menu (pede confirmação)<br>
-      🎬 Na <b>primeira vez</b> que você jogar, rola a <b>animação da história (30 segundos, bem devagar, com textos grandes)</b> — depois ela não repete; para rever, toque em <b>🎬 História</b> no menu<br>
-      🎉 Ao concluir <b>cada fase</b> rola uma <b>animação de vitória diferente, de 7 segundos</b>; ao vencer o <b>chefe e fechar um capítulo</b>, rola uma <b>animação mágica de 10 segundos</b>: a cena da vitória sobre o chefe (diferente em cada capítulo) e a Luma seguindo o caminho encantado até o próximo capítulo (dá para pular depois de 1,5s)<br>
-      ✨ <b>Novidade em cada fase:</b> toda fase tem uma novidade própria (chuva de conchas, estrelas de energia, jardim de molas, fonte de bolhas, caminho de corações, blocos surpresa, plataformas douradas, turbo no chão, cristais de energia ou conchas da realeza) — ela é anunciada ao entrar na fase e aparece no mapa!<br>
-      🌀 <b>Cada fase é diferente e sobe e desce</b> como uma trilha viva: jangadas e elevadores que se movem, plataformas que somem e voltam, portais de espelho e até vento na Torre do Vórtex!<br>
-      📱 No celular: botões na tela ◀ ▶ à esquerda, ✨ ESPECIAL/BOLHA/CORRER/PULAR à direita (segurar PULAR no ar = planar com o echarpe 🧣) e <b>💬 FALAR</b> quando estiver perto de um personagem. A tela <b>acompanha o celular automaticamente</b>: em pé ela fica em pé, deitado ela fica larga — sem precisar escolher nada
+      🎯 <b>Objetivo:</b> chegue ao <b>Cristal da Maré</b> no fim da fase. No fim de cada capítulo, vença o chefe.<br>
+      📱 <b>Celular:</b> <b>◀ ▶</b> andam · <b>PULAR</b> pula · <b>CORRER</b> corre · <b>BOLHA</b> atira · <b>✨ ESPECIAL</b> usa a Onda da Maré.<br>
+      🧣 <b>Planar:</b> no ar, <b>segure PULAR</b> para abrir o echarpe e descer devagar. Use ◀ ▶ para guiar.<br>
+      💥 <b>Inimigos:</b> pule na cabeça deles. Encostar de lado machuca. <b>Não pise no Ouriço Espinhoso.</b><br>
+      ✨ <b>Especial:</b> a barrinha no topo enche sozinha. Quando brilhar, toque em <b>✨ ESPECIAL</b> para derrotar os inimigos da tela.<br>
+      💬 <b>Amigos:</b> chegue perto e toque em <b>FALAR</b> para conversar e receber dicas.<br>
+      🎈 <b>Bônus:</b> estoure o balão no céu para pegar corações amarelos e poderes.<br>
+      🛤️ <b>Fases especiais:</b> nos trilhos e no barco, pule os obstáculos. No avião, balão e submarino, <b>segure PULAR para subir</b> e solte para descer.<br>
+      🐚 <b>Vidas:</b> 100 conchas = <b>+1 vida</b> · 100 corações amarelos = <b>+1 vida</b> · vencer o chefe = <b>+1 coração</b>.<br>
+      ⌨️ <b>Computador:</b> setas ou <b>A/D</b> andam · <b>Espaço</b> pula/plana · <b>Shift</b> corre · <b>X</b> bolha · <b>C</b> especial · <b>E</b> conversa.<br>
+      🎮 <b>Controle:</b> analógico anda · <b>A</b> pula/plana · <b>X</b> corre · <b>B</b> bolha · <b>Y</b> especial.<br>
+      🔔 O sino no meio da fase é o <b>checkpoint</b>. O progresso é salvo automaticamente.
     </p>
     <button class="btn blue" id="btnBack">Voltar</button>
   </div>
@@ -335,6 +322,13 @@
    (gamepad): analógico/setinhas, A pula/plana, X corre, B bolha,
    Y especial/conversa, LB conversa, Start pausa/confirma,
    vibração ao machucar
+   v28: COMO JOGAR curto e claro, só o essencial
+   v29: SEM círculo/halo em nenhum obstáculo/inimigo das especiais
+   v30: fases especiais com música própria, bem mais acelerada e
+   empolgante (6 temas, um por veículo, 150–174 BPM, bateria e
+   baixo marcantes) — inclui a v29, publica uma vez só
+   v31: na conversa com os amigos, a Luma diz que está
+   atravessando a FASE (com o nome da fase), não o capítulo
    ============================================================ */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 let VW=960,VH=540,DPR=1;
@@ -554,7 +548,26 @@ const BONUS_TRACKS=[
  {name:'Turbo de Conchas',bpm:156,root:60,chords:[[0,1],[7,1],[5,1],[7,1]],wave:'triangle',
   mel:[24,21,19,21,24,21,19,16,19,16,12,16,19,21,19,16,24,21,19,21,26,24,21,19,16,19,21,19,16,12,14,null]},
 ];
-let musicList=null; /* TRACKS (fase) ou BONUS_TRACKS (bônus) */
+/* trilhas das fases especiais (v30): música própria, bem mais
+   acelerada e empolgante que a das fases normais — um tema para
+   cada veículo (150–174 BPM), melodia densa e heroica, com bateria
+   de corrida, baixo pulsante e arpejo rápido no scheduleStep */
+const SPECIAL_TRACKS=[
+ {name:'Descida nos Trilhos',bpm:168,root:62,chords:[[0,0],[8,1],[3,1],[10,1]],wave:'triangle',
+  mel:[12,15,19,15,22,19,15,12,17,20,24,20,22,19,17,15,15,19,22,19,24,22,19,17,19,17,15,14,12,15,19,null]},
+ {name:'Voo Acelerado',bpm:162,root:67,chords:[[0,1],[7,1],[9,0],[5,1]],wave:'triangle',
+  mel:[12,16,19,24,21,19,16,19,14,17,21,19,16,14,12,14,16,19,21,24,26,24,21,19,17,19,21,19,16,14,12,null]},
+ {name:'Ondas em Festa',bpm:156,root:60,chords:[[0,1],[9,0],[5,1],[7,1]],wave:'triangle',
+  mel:[12,16,19,16,21,19,16,12,16,21,24,21,19,16,14,12,17,21,24,21,19,17,16,14,14,17,19,21,19,16,12,null]},
+ {name:'Balão Veloz',bpm:150,root:65,chords:[[0,1],[7,1],[9,0],[5,1]],wave:'triangle',
+  mel:[12,14,16,19,21,19,16,14,14,16,19,21,24,21,19,16,16,19,21,24,26,24,21,19,17,16,14,16,19,16,12,null]},
+ {name:'Correnteza Turbo',bpm:158,root:57,chords:[[0,0],[8,1],[3,1],[10,1]],wave:'triangle',
+  mel:[12,15,19,22,19,15,12,15,20,24,20,17,15,17,20,22,19,22,24,27,24,22,19,17,15,17,19,17,15,12,10,null]},
+ {name:'Foguete da Maré',bpm:174,root:64,chords:[[0,0],[8,1],[3,1],[10,1]],wave:'triangle',
+  mel:[12,19,15,19,24,22,19,15,20,24,27,24,22,19,17,19,24,27,31,27,24,22,19,22,19,17,15,17,19,15,12,null]},
+];
+const SPECIAL_TRACK_INDEX={rails:0,plane:1,boat:2,balloon:3,sub:4,rocket:5};
+let musicList=null; /* TRACKS (fase), BONUS_TRACKS (bônus) ou SPECIAL_TRACKS (especial) */
 
 /* ---------------- áudio ---------------- */
 let AC=null,master=null,muted=false,musicTimer=null,step=0,nextNote=0,curTrack=-1,bossMusic=false;
@@ -611,8 +624,8 @@ function sfx(name){if(!AC||muted)return;const t=AC.currentTime;
  else if(name==='energyFull'){tone(1046,t,.14,'sine',.14);tone(1568,t+.1,.24,'sine',.14);}
  else if(name==='die'){[392,330,262,196].forEach((f,i)=>tone(f,t+i*.16,.22,'triangle',.16));}
 }
-function startMusic(trackIdx,isBonus){audio();if(!AC)return;if(AC.state==='suspended')AC.resume();
- musicList=isBonus?BONUS_TRACKS:TRACKS;
+function startMusic(trackIdx,mode){audio();if(!AC)return;if(AC.state==='suspended')AC.resume();
+ musicList=(mode===true||mode==='bonus')?BONUS_TRACKS:mode==='special'?SPECIAL_TRACKS:TRACKS;
  curTrack=((trackIdx%musicList.length)+musicList.length)%musicList.length;step=0;nextNote=AC.currentTime+.06;
  if(musicTimer)clearInterval(musicTimer);
  musicTimer=setInterval(()=>{if(!AC||muted)return;const tr=(musicList||TRACKS)[curTrack];if(!tr)return;
@@ -620,32 +633,47 @@ function startMusic(trackIdx,isBonus){audio();if(!AC)return;if(AC.state==='suspe
   while(nextNote<AC.currentTime+.18){scheduleStep(tr,step,nextNote,spb);step=(step+1)%32;nextNote+=spb;}
  },40);}
 function scheduleStep(tr,s,t,spb){
- const inten=bossMusic?1:musicIntensity;
+ const isBonus=musicList===BONUS_TRACKS,isSpecial=musicList===SPECIAL_TRACKS;
+ const inten=(bossMusic||isSpecial)?1:musicIntensity;
  const bar=Math.floor(s/8)%4,[chRoot,chMajor]=tr.chords[bar];
  const chordNotes=[0,chMajor?4:3,7].map(i=>tr.root+chRoot+i);
  /* pad macio do acorde, um por compasso */
  if(s%8===0)for(const n of chordNotes)softTone(mf(n-12),t,spb*8.4,.020+inten*.012,'triangle');
- /* baixo na raiz e na quinta do acorde */
- if(s%8===0)softTone(mf(tr.root+chRoot-24),t,spb*3.4,.075+inten*.03,'sine');
- if(s%8===4)softTone(mf(tr.root+chRoot-17),t,spb*2.6,.05+inten*.02,'sine');
+ /* baixo na raiz e na quinta do acorde (na especial, o baixo
+    pulsante próprio abaixo substitui este) */
+ if(!isSpecial&&s%8===0)softTone(mf(tr.root+chRoot-24),t,spb*3.4,.075+inten*.03,'sine');
+ if(!isSpecial&&s%8===4)softTone(mf(tr.root+chRoot-17),t,spb*2.6,.05+inten*.02,'sine');
  /* dedilhado/arpejo bem baixinho nos tempos pares */
  if(s%2===0){const arp=[0,1,2,1][(s/2)%4];
   softTone(mf(chordNotes[arp]+12),t,spb*1.6,.012+inten*.016,'sine');}
- /* percussão suave: bumbo macio + chocalho quase sussurro */
- if(s%8===0||s%8===4)tone(110,t,.14,'sine',.045+inten*.04,48);
- if(inten>.45&&s%2===1)noise(t,.03,.006+inten*.010,6500);
+ /* especial: arpejo rápido em semicolcheias, empurrando a corrida */
+ if(isSpecial){const arp=[0,1,2,1,2,1,0,1][s%8];
+  softTone(mf(chordNotes[arp]+24),t+spb/2,spb*.72,.016,'sine');}
+ /* percussão suave: bumbo macio + chocalho quase sussurro
+    (na especial, a bateria de corrida abaixo substitui esta) */
+ if(!isSpecial&&(s%8===0||s%8===4))tone(110,t,.14,'sine',.045+inten*.04,48);
+ if(!isSpecial&&inten>.45&&s%2===1)noise(t,.03,.006+inten*.010,6500);
  /* bônus: bateria agitada — bumbo em todo tempo, palma e chimbal rápido */
- if(musicList===BONUS_TRACKS){
+ if(isBonus){
   if(s%4===0)tone(120,t,.16,'sine',.11,44);
   if(s%8===4)noise(t,.09,.055,1800);
   noise(t,.025,s%2?.020:.012,8000);
   if(s%8===0)softTone(mf(tr.root+chRoot-24),t,spb*1.8,.10,'triangle');
   if(s%8===2||s%8===6)softTone(mf(tr.root+chRoot-17),t,spb*1.4,.075,'triangle');}
+ /* especial (v30): bateria de corrida — bumbo em TODOS os tempos,
+    caixa nos tempos 2 e 4, chimbal em toda colcheia e baixo
+    pulsante em colcheias (raiz/oitava/quinta) */
+ if(isSpecial){
+  if(s%2===0)tone(132,t,.17,'sine',.135,42);
+  if(s%8===2||s%8===6){noise(t,.10,.075,1900);tone(196,t,.07,'triangle',.035,150);}
+  noise(t,.028,s%2?.030:.016,8500);
+  const bassLine=[0,0,12,0,7,0,12,10][s%8];
+  softTone(mf(tr.root+chRoot-24+bassLine),t,spb*.92,.072,'triangle');}
  if(bossMusic&&s%8===6)softTone(mf(tr.root+chRoot-24),t,spb*1.4,.06,'triangle');
  /* melodia cantável + brilho de oitava bem baixinho */
  const m=tr.mel[s];
  if(m!==null&&m!==undefined){
-  softTone(mf(tr.root+m),t,spb*1.9,musicList===BONUS_TRACKS?.078:(bossMusic?.062:.070),tr.wave);
+  softTone(mf(tr.root+m),t,spb*1.9,isSpecial?.092:isBonus?.078:(bossMusic?.062:.070),tr.wave);
   softTone(mf(tr.root+m+12),t,spb*1.3,.012,'sine');
   if(tr.echo){softTone(mf(tr.root+m),t+spb*2,spb*1.8,.026,'sine');
    softTone(mf(tr.root+m),t+spb*4,spb*1.8,.013,'sine');}
@@ -1015,7 +1043,7 @@ function npcLines(npc){
  const bye=pick([def.bye,...chat.bye],npc.slot+3);
  if(npc.slot===0){
   lines.push(npcLine(greet));
-  lines.push(lumaLine(pick(LUMA_CHAT,ch)+' Estou atravessando '+(lv.secret?'uma fase secreta escondida':(ch===0?'o primeiro capítulo':('o capítulo '+(ch+1)))+' — '+CHAPTER_NAMES[ch])+' para recuperar os Cristais da Maré que o Lorde Vórtex roubou.'));
+  lines.push(lumaLine(pick(LUMA_CHAT,ch)+' Estou atravessando '+(lv.secret?'a fase secreta':'a fase')+' '+lv.name+' para recuperar os Cristais da Maré que o Lorde Vórtex roubou.'));
   if(story)lines.push(npcLine(story));
   lines.push(npcLine(LAYOUT_HINTS[lv.layout%12]+' '+tip));
   lines.push(lumaLine(pick(LUMA_CHAT2,ch+1)));
@@ -1225,7 +1253,7 @@ function updateSpecial(dt){
  const hold=keys[' ']||keys['z']||keys['arrowup']||keys['w'];
  const run=keys['shift'];
  p.face=1;p.invuln=Math.max(0,p.invuln-dt);p.jbuf-=dt;
- musicIntensity=.75;
+ musicIntensity=1; /* v30: música da especial sempre empolgante */
  const base={rails:385,plane:395,boat:345,balloon:295,sub:335,rocket:465}[sp.type]
   +Math.min(90,L.chapter*4.5);
  if(!sp.speed)sp.speed=base;
@@ -1436,16 +1464,9 @@ function drawSpecial(W){
   if(o.dead)continue; /* v23: inimigo pisado some de vez */
   ctx.save();ctx.translate(o.x,oy);
   if(o.hit)ctx.globalAlpha=.35;
-  /* v26: SEM halo nos inimigos (pedido do Francisco: não precisa
-     destacar inimigo — igual às fases normais). O halo de perigo
-     fica só nos obstáculos parados: pedra, nuvem de tempestade,
-     mina, asteroide e satélite. */
-  const isEnemy=['bat','bird','bee','fish','jelly'].includes(o.kind);
-  if(!o.hit&&!isEnemy){const hr=(o.kind==='cloud'?78:o.r*1.5)+Math.sin(time*5+o.ph)*4;
-   ctx.strokeStyle='rgba(255,84,84,.85)';ctx.lineWidth=4;
-   ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(0,0,hr,0,6.29);ctx.stroke();
-   ctx.setLineDash([]);
-   ctx.fillStyle='rgba(255,84,84,.13)';circ(0,0,hr);}
+  /* v29: SEM círculo/halo em NENHUM obstáculo ou inimigo das
+     fases especiais (pedido do Francisco) — igual às fases
+     normais, sem destaque em volta. */
   if(o.kind==='cloud'){
    ctx.fillStyle='#5d6a7a';ell(0,0,62,30);ell(-34,9,40,22);ell(36,9,44,23);ell(0,-17,42,24);
    ctx.fillStyle='#48545f';ell(8,12,46,18);
@@ -2083,7 +2104,8 @@ function startLevel(idx){
  $('hud').classList.remove('hidden');$('stageLabel').classList.remove('hidden');
  document.body.classList.add('playing');$('finaleUi').classList.add('hidden');
  $('bossBarWrap').classList.add('hidden');$('bossName').textContent='';
- updateHud();startMusic(L.special?(idx*2+3)%12:idx);
+ updateHud();if(L.special){musicIntensity=1;startMusic(SPECIAL_TRACK_INDEX[L.special.type]??0,'special');}
+ else startMusic(idx);
  toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe do capítulo no fim: '+LEVELS[idx].boss+'!':L.special?' — chegue ao fim do percurso! 🏁':' — chegue ao Cristal 💎')
   +(L.novelty?' · ✨ Novidade da fase: '+L.novelty.icon+' '+L.novelty.name+' — '+L.novelty.desc+'!':''));
 }
@@ -2844,7 +2866,9 @@ $('dialogue').addEventListener('pointerdown',e=>{e.preventDefault();advanceDialo
 $('dlgNext').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();advanceDialogue();});
 function toggleSound(){muted=!muted;try{localStorage.setItem('luma2d-muted',muted?'1':'0');}catch(e){}
  if(master)master.gain.value=muted?0:.9;$('btnSound').textContent=muted?'🔇':'🔊';
- if(!muted&&state==='play')startMusic(levelIdx);if(!muted&&state==='bonus'&&bonus)startMusic(bonus.music,true);}
+ if(!muted&&state==='play'){if(L&&L.special)startMusic(SPECIAL_TRACK_INDEX[L.special.type]??0,'special');
+  else startMusic(levelIdx);}
+ if(!muted&&state==='bonus'&&bonus)startMusic(bonus.music,true);}
 function togglePause(){if(state==='play'){state='pause';$('pauseOv').classList.remove('hidden');}
  else if(state==='pause'){state='play';$('pauseOv').classList.add('hidden');}}
 $('btnSound').onclick=()=>{audio();toggleSound();};
@@ -5133,7 +5157,7 @@ requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
 window.__LUMA__={get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
- warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
+ warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,BOSS_KINDS,CHAPTER_BOSSES,get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;}};
 </script>
 </body>
