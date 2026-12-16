@@ -1354,7 +1354,6 @@ function updateSpecial(dt){
    updateHud();}}
  cam.x=lerp(cam.x,clamp(p.x-VIEW.w*.32,0,Math.max(0,sp.goal+500-VIEW.w)),1-Math.pow(.0015,dt));
  cam.y=lerp(cam.y,clamp(p.y-VIEW.h*.58,540-VIEW.h-170,130),1-Math.pow(.01,dt));
- shake=Math.max(0,shake-dt*26);
  if(p.x>=sp.goal&&!sp.done){sp.done=true;
   burst(p.x+30,p.y+20,'#ffd94d',42,280);burst(p.x+30,p.y+20,'#4de8ff',34,240);
   levelComplete();}
@@ -2096,7 +2095,7 @@ function mkBoss(idx){
 function startLevel(idx){
  levelIdx=idx;L=genLevel(idx);save.lastLevel=idx;persist();
  Object.assign(player,{x:L.special?90:80,y:L.special?L.special.startY:L.plats[0].y-64,w:36,h:50,slowT:0,vx:0,vy:0,face:1,hearts:save.maxHearts,shells:0,invuln:0,springT:0,jbuf:0,coyote:0,shield:false,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false,gliding:false,glideT:0,seated:false});bonus=null;
- particles=[];floaters=[];bubbles=[];shots=[];bossMusic=false;dialogue=null;nearNpc=null;
+ particles=[];floaters=[];bubbles=[];shots=[];bossMusic=false;dialogue=null;nearNpc=null;shake=0;
  energy=0;specialFxT=0;specialKills=0;updateEnergyBar();
  document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');
  cam.x=0;cam.y=0;state='play';lumaPose='none';lumaRot=0;
@@ -2109,7 +2108,7 @@ function startLevel(idx){
  toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe do capítulo no fim: '+LEVELS[idx].boss+'!':L.special?' — chegue ao fim do percurso! 🏁':' — chegue ao Cristal 💎')
   +(L.novelty?' · ✨ Novidade da fase: '+L.novelty.icon+' '+L.novelty.name+' — '+L.novelty.desc+'!':''));
 }
-function toMenu(){state='menu';dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
+function toMenu(){shake=0;state='menu';dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
  $('hud').classList.add('hidden');$('stageLabel').classList.add('hidden');
  $('pauseOv').classList.add('hidden');$('endOv').classList.add('hidden');$('how').classList.add('hidden');
  buildMenu();$('menu').classList.remove('hidden');
@@ -2135,6 +2134,7 @@ function endScreen(title,text,btns){state='end';document.body.classList.remove('
  $('endOv').classList.remove('hidden');}
 let secretReward=false;
 function levelComplete(){
+ shake=0; /* v32: sem tremor na animação de vitória/capítulo */
  sfx('crystal');stopMusic();padRumble(220,.6,.9);
  secretReward=levelIdx>=TOTAL_LEVELS&&!save.done.includes(levelIdx);
  if(secretReward){save.lives++;} /* fase secreta 1ª vez = +1 vida */
@@ -2166,7 +2166,7 @@ let introT=0,introStart=0,introScene=-1,introNext=null; /* história de abertura
 let introSeen=false;try{introSeen=localStorage.getItem('luma2d-intro-seen')==='1';}catch(e){}
 function startVictory(){
  const v=VICTORY[levelIdx%12];
- state='victory';victoryT=0;victoryStart=performance.now();
+ shake=0;state='victory';victoryT=0;victoryStart=performance.now();
  particles=[];floaters=[];shots=[];bubbles=[];toastT=0;$('toast').classList.add('hidden');
  document.body.classList.remove('playing');
  for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
@@ -2517,7 +2517,7 @@ const CHAPTER_END=[
  {title:'👑 Lorde Vórtex Supremo vencido!',cap:'O trono caiu e o Reino das Marés está livre!',pose:'hold',fx:'👑',path:'stones',pathName:'caminho do farol'}];
 let chapterT=0,chapterStart=0,chapterPathStarted=false;
 function startChapterEnd(){
- state='chapter';chapterT=0;chapterStart=performance.now();chapterPathStarted=false;
+ shake=0;state='chapter';chapterT=0;chapterStart=performance.now();chapterPathStarted=false;
  particles=[];floaters=[];shots=[];bubbles=[];toastT=0;$('toast').classList.add('hidden');
  document.body.classList.remove('playing');
  for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
@@ -2751,7 +2751,7 @@ function drawChapter(W){
 
 /* animação final: 20 segundos recapitulando a aventura pelos 4 mundos */
 function startFinale(){
- state='finale';finaleT=0;finaleScene=-1;finaleCollected=0;finaleStart=performance.now();particles=[];floaters=[];toastT=0;$('toast').classList.add('hidden');
+ shake=0;state='finale';finaleT=0;finaleScene=-1;finaleCollected=0;finaleStart=performance.now();particles=[];floaters=[];toastT=0;$('toast').classList.add('hidden');
  document.body.classList.remove('playing');
  for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');
@@ -3296,6 +3296,7 @@ function updatePlatforms(dt){
 }
 function update(dt){
  time+=dt;
+ shake=Math.max(0,shake-dt*26); /* v32: tremor sempre diminui, em qualquer tela — antes só diminuía jogando e congelava na animação do capítulo (tela tremendo sem parar ao vencer o chefe) */
  updateHudDim(); /* caixa do topo transparente atrás da Luma */
  /* energia enche AUTOMATICAMENTE (~14s do zero ao cheio) */
  if((state==='play'||state==='bonus')&&energy<100)gainEnergy(dt*(100/14));
@@ -3490,7 +3491,6 @@ function update(dt){
   targetX=clamp(p.x+p.w/2-VIEW.w/2,aMin,aMax);}
  cam.x=lerp(cam.x,clamp(targetX,0,Math.max(0,L.length-VIEW.w)),1-Math.pow(.0015,dt));
  cam.y=lerp(cam.y,clamp(p.y-VIEW.h*.58,L.minY-190,L.maxY-VIEW.h+270),1-Math.pow(.01,dt));
- shake=Math.max(0,shake-dt*26);
 }
 function updateBossBar(){if(L.boss)$('bossBar').style.width=Math.max(0,L.boss.hp/L.boss.maxHp*100)+'%';}
 function damageBoss(n){const b=L.boss;if(!b||b.dead||b.invuln>0)return;
@@ -5158,7 +5158,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}
 window.__LUMA__={get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
- hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,BOSS_KINDS,CHAPTER_BOSSES,get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;}};
+ hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;}};
 </script>
 </body>
 </html>

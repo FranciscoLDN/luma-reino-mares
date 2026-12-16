@@ -1,4 +1,7 @@
-# Luma e o Reino das Marés — Versão 31 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 32 (2D) · JWJ Produções
+
+## Novidades da Versão 32
+- 🐛 **Bug da tela tremendo ao vencer o chefe corrigido** — o tremor da tela do golpe final só diminuía durante o jogo; ao pegar o Cristal e entrar na animação de fim de capítulo, ele ficava congelado e a tela tremia sem parar (notado jogando no PC). Agora o tremor diminui em qualquer tela e zera ao entrar nas animações de vitória/capítulo/final e no menu. O tremor curto dos golpes durante a luta continua igual.
 
 ## Novidades da Versão 31
 - 💬 **Conversa com o nome da fase** — ao falar com os personagens amigos, a Luma agora diz que está **atravessando a fase** e fala o **nome da fase** em que está (antes ela falava o capítulo). Inclui também a **Versão 30** (música das fases especiais acelerada e empolgante) — publica uma vez só.
@@ -137,5 +140,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma variedade conversas poderes inimigos` → **Push origin**.
+2. No GitHub Desktop: commit `Luma bug tela tremendo chefe` → **Push origin**.
 3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira o selo **JWJ Produções** e fale com a Dona Marina: a conversa já vem diferente (se abrir a versão antiga, feche a aba e abra de novo uma vez).
