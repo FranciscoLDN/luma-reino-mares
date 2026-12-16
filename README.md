@@ -1,4 +1,11 @@
-# Luma e o Reino das Marés — Versão 26 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 27 (2D) · JWJ Produções
+
+## Novidades da Versão 27
+- ⚔️ **Um chefe diferente em cada capítulo** — acabaram os 4 chefes repetidos: agora são **20 chefes** (Capitão Tubarão, Guardião da Copa, Aranha do Abismo, Lorde Vórtex, **Polvo do Amanhecer, Rei Cogumelo Luminoso, Morcego Sussurrante, Cavaleiro do Eclipse, Caranguejo de Prata, Vespa Rainha do Jardim, Golem de Âmbar, Rainha das Bandeiras, Gaivota Capitã dos Faróis, Macaco Ancião da Raiz, Esqueleto do Rio Escuro, Livro Vivo da Biblioteca, Fantasma dos Ventos, Cobra dos Ecos, Armadura de Vidro** e o **Lorde Vórtex Supremo**), cada um com **desenho e ataques próprios** — e os chefes dos capítulos finais são maiores.
+- 🗺️ **Mapa mais bonito** — cada capítulo com a **cor do seu mundo** (praia, floresta, caverna, castelo), **caminho tracejado** ligando os capítulos, nome do **chefe no título** do capítulo e botão da fase do chefe **dourado**.
+- 🐚 **Recompensa por conchas** — o **total de conchas da aventura fica salvo** (aparece no HUD e no menu) e **a cada 100 conchas a Luma ganha +1 vida**.
+- 🔮 **4 fases secretas** — no fim do mapa: **Gruta das Conchas Douradas, Jardim Escondido da Lua, Câmara do Eco Perdido e Salão Secreto do Farol**. Cada uma abre ao **vencer o chefe dos capítulos 5, 10, 15 e 20**; são fases cheias de conchas (e de inimigos) e completar pela primeira vez rende **+1 vida**.
+- 🎮 **Controle de videogame (gamepad)** — conecte por Bluetooth ou cabo e aperte um botão: **analógico esquerdo ou setinhas** andam, **A/✕** pula (segurar no ar = planar com o echarpe), **X/□** corre, **B/○** atira bolha, **Y/△** usa o especial (perto de um amigo, conversa), **LB** conversa, **Start** pausa/confirma, **Back** volta ao menu. No menu, **A** começa a jogar; nas animações, **A** pula. O controle **vibra** ao machucar, ao ganhar vida e ao concluir a fase.
 
 ## Novidades da Versão 26
 - ⭕ **Sem círculo nos inimigos das fases especiais** — o halo vermelho pulsante saiu dos inimigos (morcego, pássaro, abelha, peixe e água-viva), igual às fases normais: não precisa destacar inimigo. O halo ficou só nos obstáculos parados (pedra, nuvem de tempestade, mina, asteroide e satélite).
