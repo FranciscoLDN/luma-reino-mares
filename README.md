@@ -1,6 +1,15 @@
-# Luma e o Reino das Marés — Versão 11 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 12 (2D) · JWJ Produções
 
 Jogo de plataforma **2D com gráficos bonitos e vivos** (Canvas, sem bibliotecas externas), original, em português, jogável no celular (**vertical ou deitado**) e no computador.
+
+## Novidades da Versão 12
+- 🔇 **Som de pulo amenizado** — saiu a onda quadrada aguda; agora é um sopro macio em seno/triângulo, bem mais baixo (o da mola também suavizou).
+- 🎈 **Fases bônus todas diferentes** — são **12 cenários em rodízio**, nunca repetindo o anterior: Arco-Íris de Corações, Escada do Céu, Zig-Zag das Nuvens, Torre de Nuvens, Ponte de Estrelas, Ilhas Flutuantes, Caracol Dourado, Chuva de Corações, Montanha-Russa, Castelo de Balões, Rio de Nuvens e Labirinto de Nuvens — cada um com percurso, cores e decoração próprios.
+- 🎵 **Música do bônus própria, agitada e acelerada** — 4 temas novos (144–160 BPM, melodia densa e bateria marcada) que rodam conforme o cenário, sempre diferentes da música calma da fase; ao voltar, a música da fase retoma.
+- 💛 **Pegou todos os corações, volta sozinho** — ao coletar o último coração amarelo, a fase bônus termina e a Luma retorna automaticamente para a fase normal (sem esperar o relógio).
+- 🦊 **Sistema de vidas** — começa com **5 vidas** e **3 corações ❤️** (em todas as dificuldades). Perder todos os corações custa **1 vida** e volta com os corações cheios; sem vidas, game over e a nova tentativa recomeça com 5 vidas.
+- 💛➡️🦊 **A cada 100 corações amarelos** coletados na aventura, **+1 vida** (o HUD mostra o progresso 💛 x/100).
+- 🏆❤️ **Chefe vencido = +1 coração de vida** — o total de corações aumenta de verdade (uma vez por capítulo; quem já tinha vencido chefes antes da v12 já entra com os corações correspondentes).
 
 ## Novidades da Versão 11
 - 🏆 **Animação de fim de capítulo (10 segundos)** — ao vencer o chefe e fechar **cada capítulo**: 5s da **cena da vitória sobre o chefe** (coreografia, efeito e pose **diferentes nos 20 capítulos** — respingos, penas, teia, pétalas, lanternas, páginas encantadas…) + 5s da Luma **seguindo o caminho encantado** (ponte de conchas, trilha das lanternas, ponte de vidro…) da placa do capítulo atual até o **portal luminoso do próximo capítulo**, com o nome dele. No capítulo 20, o caminho leva ao farol e depois vem a animação final de 20s. Dá para pular depois de 1,5s.
@@ -41,5 +50,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma capitulo 10s magico recomecar zero JWJ` → **Push origin**.
-3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 11** e o selo **JWJ Produções** na tela inicial da tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
+2. No GitHub Desktop: commit `Luma pulo suave bonus diferentes vidas` → **Push origin**.
+3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 12** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
