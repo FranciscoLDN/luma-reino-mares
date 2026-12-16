@@ -1,4 +1,15 @@
-# Luma e o Reino das Marés — Versão 18 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 20 (2D) · JWJ Produções
+
+## Novidades da Versão 20
+- 🛩️⛵🎈 **Luma dentro dos veículos, não em cima** — nas fases especiais ela vai **dentro** do veículo: na **cabine do avião** (com para-brisa), **dentro do casco do barco**, **dentro do cesto do balão** e **dentro do carrinho dos trilhos**, com a frente do veículo cobrindo as pernas dela. No **submarino** e no **foguete**, o **rosto dela aparece atrás do vidro da janelinha**, com aro e brilho no vidro.
+
+## Novidades da Versão 19
+- 🗺️ **Só 2 fases especiais por capítulo, intercaladas** — a ordem de cada capítulo agora é **normal · especial · normal · especial · chefe**. Os 6 veículos (trilhos, avião, barco, balão, submarino e foguete) se alternam entre os capítulos em pares, então todos continuam aparecendo ao longo da aventura.
+- ⛵ **Luma sentada no barco** — ela não anda mais dentro do barco: vai sentadinha, com as perninhas dobradas, segurando na borda e balançando com as ondas. Pular continua saltando as pedras e minas.
+- 🔔 **Fases mais longas, checkpoint no meio** — fases normais/de chefe ganharam um trecho extra de caminho e as especiais ficaram mais longas; o sino do checkpoint fica no **meio da fase** (nas especiais, o checkpoint também é no meio do percurso).
+- 💬 **Personagens distribuídos pela fase** — os 2 personagens de cada fase normal/de chefe ficam espalhados pelo caminho (cerca de 30% e 72%), não mais no começo. Com a nova ordem são **120 conversas** no total.
+- 🗨️ **Conversa menor, só legenda** — a caixa de conversa ficou menor e o botão de ouvir as falas saiu (as vozes não ficaram boas); a legenda em português continua.
+- 📌 **Avisos fora do centro** — as informações rápidas aparecem pequenas no canto da tela e a barra de progresso das especiais foi para o topo, sem atrapalhar o jogador no centro.
 
 ## Novidades da Versão 18
 - ◀ ▶ **Botões de setas maiores** — os botões de direção do celular ficaram um pouco maiores (e com a seta maior dentro), em pé, deitado e em tela larga, para acertar o toque com mais facilidade. Os demais botões (✨ ESPECIAL/BOLHA/CORRER/PULAR) não mudaram.
