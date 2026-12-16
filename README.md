@@ -189,3 +189,8 @@ O repositório `luma-reino-mares` já existe e já está no ar em https://luma-r
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
 2. No GitHub Desktop: commit `Luma fases dificeis capitulos fortes personagem nova` → **Push origin**.
 3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira o selo **JWJ Produções** e fale com a Dona Marina: a conversa já vem diferente (se abrir a versão antiga, feche a aba e abra de novo uma vez).
+
+## Versão 38 — escalada precisa, fases do zero
+- 10 capítulos × 5 fases, **só 1 fase especial por capítulo** (normal · normal · especial · normal · chefe).
+- Fases normais refeitas do zero em salas curtas de escalada: dash em 8 direções (um por vez no ar), cristais azuis de recarga, escalar parede com fôlego (AGARRAR/G/RB), espinhos com respawn rápido no último chão seguro, molas, plataformas móveis/que somem, inimigos e chefes originais.
+- Luma com jaqueta e mochila de escalada originais; cauda/echarpe azuis indicam dash gasto.
