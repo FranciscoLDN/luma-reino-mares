@@ -1,6 +1,24 @@
-# Luma e o Reino das Marés — Versão 14 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 18 (2D) · JWJ Produções
+
+## Novidades da Versão 18
+- ◀ ▶ **Botões de setas maiores** — os botões de direção do celular ficaram um pouco maiores (e com a seta maior dentro), em pé, deitado e em tela larga, para acertar o toque com mais facilidade. Os demais botões (✨ ESPECIAL/BOLHA/CORRER/PULAR) não mudaram.
 
 Jogo de plataforma **2D com gráficos bonitos e vivos** (Canvas, sem bibliotecas externas), original, em português, jogável no celular (**a tela acompanha o aparelho automaticamente**) e no computador.
+
+## Novidades da Versão 17
+- 🧣 **Planar com o echarpe** — no ar, **segure PULAR** (no computador, segurar **Espaço** ou a tecla **F**) e a Luma abre o **echarpe como uma asa larga**, segurada pelas patinhas, e **plana descendo bem devagar**, com vento e franjas ondulando. Use **◀ ▶** para guiar o voo (ela vira para o lado que você mandar) e **solte para cair**. Funciona nas **fases normais, de chefe e na fase bônus** — perfeito para atravessar vãos grandes e pousar onde quiser. (Nas fases especiais de trilhos/avião/barco/balão/submarino/foguete, o comando continua sendo o do veículo.)
+
+## Novidades da Versão 16
+- ✨ **Barra de energia do especial** — barra **pequena** no topo da tela, embaixo das vidas/corações. Ela **enche automaticamente** com o tempo (cerca de 14 segundos do zero ao cheio); derrotar inimigos, pegar conchas, corações amarelos e passar no checkpoint enche mais rápido.
+- 🌊 **Especial Onda da Maré** — com a barra **cheia e brilhando**, toque em **✨ ESPECIAL** (no computador, tecla **C**): uma **animação mágica toma a tela inteira** (aurora, anéis de onda, raios de luz, cristais e estrelas, com câmera lenta) e **mata todos os inimigos que estão na tela** — inclusive o Ouriço Espinhoso. A barra zera e volta a encher sozinha.
+- ⚔️ **No chefe**, o especial limpa os ajudantes e os tiros da tela e tira **3 de vida** do chefe (não mata de uma vez, para não pular a luta do capítulo). Nas **fases especiais** (trilhos/avião/barco/balão/submarino/foguete), ele destrói os obstáculos que estão na tela.
+
+## Novidades da Versão 15
+- 💬 **Personagens amigos novos** — 8 personagens que voltam ao longo da aventura: **Dona Marina** (tartaruga pescadora) e **Bento** (caranguejo colecionador) na praia, **Lila** (coruja bibliotecária) e **Theo** (sapo músico) na floresta, **Nilo** (morcego cartógrafo) e **Luzia** (vaga-lume guia) na caverna, **Nina** (gárgula guardiã) e **Caio** (corvo relojoeiro) no castelo.
+- 🗨️ **Interação com legenda em português** — nas fases normais e de chefe há **2 personagens por fase** (80 conversas no total): um no começo e outro no meio do caminho. Chegue perto e toque em **💬 FALAR** (tecla **E** ou **Enter** no computador); a conversa aparece **legendada em português** na parte de baixo da tela, com nome e retrato de quem está falando, e a Luma responde. Toque na legenda ou em **Continuar ▶** para avançar.
+- 💡 **Dicas e história** — cada conversa traz uma dica da fase/mecânica, um pedaço da história do Reino das Marés e, nas fases de chefe, o aviso de como o chefe ataca.
+- 🎁 **Presentinho na primeira conversa** — conversar pela primeira vez com cada personagem rende **+1 coração** (se estiver machucado) ou **+10 conchas**; o menu mostra o progresso **💬 x/80 conversas**. Repetir a conversa rende uma falinha curta, sem presente de novo.
+- 🔊 **Voz opcional** — o botão **Ouvir** na legenda lê as falas em português (a legenda continua sempre na tela); a escolha fica salva no aparelho.
 
 ## Novidades da Versão 14
 - ⬇️ **Sem seta para baixo** — o botão ▼ e o comando de abaixar saíram do jogo.
@@ -53,8 +71,9 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Como jogar
 - **Setas ou A/D** — andar · **Shift** — correr · **Espaço/Z** — pular (segure para pular mais alto)
 - **Fases especiais:** trilhos/barco — **PULAR** salta (◀ freia, ▶ acelera); avião/balão/submarino/foguete — **segure PULAR** para subir, solte para descer
-- **X** — bolhas (com a Fruta-Estrela) · **P/Esc** — pausa · **M** — som
-- No celular: ◀ ▶ à esquerda, BOLHA/CORRER/PULAR à direita. A tela acompanha o celular automaticamente (em pé/deitado), sem opção para escolher.
+- **E/Enter** — falar com personagem perto / avançar a conversa legendada
+- **C** — especial Onda da Maré (barra de energia cheia) · **X** — bolhas (com a Fruta-Estrela) · **P/Esc** — pausa · **M** — som
+- No celular: ◀ ▶ à esquerda, ✨ ESPECIAL/BOLHA/CORRER/PULAR à direita e **💬 FALAR** perto de um personagem. A tela acompanha o celular automaticamente (em pé/deitado), sem opção para escolher.
 
 ## Arquivos
 - `index.html` — o jogo inteiro (HTML, CSS, Canvas 2D e WebAudio procedural)
@@ -64,5 +83,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma 5 fases trilhos aviao sem seta sem opcao tela` → **Push origin**.
-3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 14** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
+2. No GitHub Desktop: commit `Luma energia especial onda da mare` → **Push origin**.
+3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 16** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
