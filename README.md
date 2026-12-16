@@ -1,9 +1,23 @@
-# Luma e o Reino das Marés — Versão 41 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 45 (2D) · JWJ Produções
+
+## Novidades da Versão 45 — sem alavanca nas fases
+- 🚫 **Alavanca removida** — nenhuma alavanca/manivela é gerada ou desenhada nas fases (a lista de alavancas fica vazia e não há desenho dela), junto com o farol de descanso da Versão 44 e os círculos verdes da 43 — publica uma vez só.
+
+## Novidades da Versão 44 — sem farol de descanso nas fases
+- 🏮 **Farol de descanso removido de todas as fases** — saiu o objeto com poste, lâmpada amarela e texto “DESCANSO/FAROL” (início e meio da fase), junto com o poste/lâmpada do checkpoint. Inclui a Versão 43 (sem círculos verdes) e a 42 (história limpa) — publica uma vez só.
+- ❤️ O **checkpoint do meio continua funcionando invisível**: ao passar por ele, os corações enchem e o retorno fica marcado ali, sem nenhum objeto desenhado na tela. Menu e “Como jogar” atualizados (sem mencionar descanso nos faróis).
+
+## Novidades da Versão 43 — sem círculos verdes nas fases
+- ⭕ **Círculos verdes removidos de todas as fases** — era o portal de atalho (oval verde com “🧭 ATALHO”); saiu o desenho e também o teleporte, para não ficar um teleporte invisível no caminho. Inclui a Versão 42 (história de abertura sem contador de cena e frase da aventura trocada) — publica uma vez só.
+
+## Novidades da Versão 42 — história de abertura limpa
+- 🎬 **Sem contador de cena** — saiu o texto “A história · cena X de 5” da animação inicial; ficam só o título e a legenda de cada cena, e a caixa de texto encolheu junto.
+- 🦊 **Frase da aventura trocada** — a Luma não fala mais em “atravessar 10 capítulos fortes”; agora a história diz que ela **cruzaria praias, florestas, cavernas e castelos para recuperar cada Cristal**.
 
 ## Novidades da Versão 41 — fases diferentes, bolhas, espinhos visíveis, chefes imponentes
 - 🗺️ **Cada fase do capítulo diferente desde o início** — altura de largada, sobe-e-desce das salas, largura das entradas, conchas, cenário e abertura próprios por fase (antes o começo era igual até a metade).
 - 🫧 **Bolhas funcionando** — é poder da Luma, sempre disponível (botão BOLHA / tecla X / LT no controle); antes exigia escudo ativo e parecia quebrada. No chefe, só acerta quando ele cansar.
-- 🚫 **Sem manivelas nem portões** — o atalho fica aberto direto.
+- 🚫 **Sem manivelas nem portões**.
 - ⚠️ **Espinhos bem visíveis** — maiores, sólidos, contorno escuro, ponta vermelha e base de alerta; nada de transparente.
 - 👹 **Chefes maiores e imponentes** (138–172px, desenho acompanha) e **ataque-assinatura diferente para cada um**: muralha de maré, tempestade de penas, chuva de teias, véu de névoa, nuvem de tinta, esporos saltitantes, eco duplo, onda da espada, chuva de pedras e chuva do tornado.
 - 🦊 **Luma menor**, em proporção com a fase (escala 0,92; sentada nos veículos 0,84).

@@ -194,7 +194,7 @@
   <div class="panel">
     <span class="badge">JWJ Produções</span>
     <h1>🦊 Luma e o<br>Reino das <span class="gold">Marés</span></h1>
-    <p class="sub">Luma, a guardiã do farol, vê o mar recuar quando o <b>Lorde Vórtex</b> rouba os <b>Cristais da Maré</b>. Atravesse <b>10 capítulos</b> de praias, florestas, cavernas e castelos com <b>🦊 5 vidas</b> e <b>❤️ 5 corações</b>: toque o <b>🔔 Sino da Maré</b> para fazer o mar subir e descer, <b>nade</b> na maré alta, plane com o <b>echarpe</b>, descanse nos <b>faróis</b>, vença o chefe de cada capítulo e <b>faça amizades pelo caminho</b> — cada novo amigo ajuda a revelar um pedaço da história e a seguir viagem. Uma aventura de coragem, amizade e magia para recuperar os Cristais e salvar o <b>Reino das Marés</b>.</p>
+    <p class="sub">Luma, a guardiã do farol, vê o mar recuar quando o <b>Lorde Vórtex</b> rouba os <b>Cristais da Maré</b>. Atravesse <b>10 capítulos</b> de praias, florestas, cavernas e castelos com <b>🦊 5 vidas</b> e <b>❤️ 5 corações</b>: toque o <b>🔔 Sino da Maré</b> para fazer o mar subir e descer, <b>nade</b> na maré alta, plane com o <b>echarpe</b>, vença o chefe de cada capítulo e <b>faça amizades pelo caminho</b> — cada novo amigo ajuda a revelar um pedaço da história e a seguir viagem. Uma aventura de coragem, amizade e magia para recuperar os Cristais e salvar o <b>Reino das Marés</b>.</p>
     <button class="btn" id="btnPlay">▶ Jogar</button>
     <button class="btn alt" id="btnHow">Como jogar</button>
     <button class="btn blue" id="btnRestartZero">🔄 Recomeçar do zero</button>
@@ -218,13 +218,13 @@
     <h1 style="font-size:clamp(24px,5vw,38px)">Como jogar</h1>
     <p class="how">
       🎯 <b>Aventura:</b> 10 capítulos fortes × 5 fases (só <b>1 especial</b> de veículo por capítulo). Recupere os Cristais e vença o chefe de cada capítulo.<br>
-      🦊❤️ <b>Vidas e corações:</b> <b>5 vidas</b> e <b>5 corações</b>. Dano, espinho e queda tiram <b>1 coração</b>; perder todos custa <b>1 vida</b> e volta ao farol/checkpoint. Chefe vencido = <b>+1 coração</b> · 100 💛 ou 100 🐚 = <b>+1 vida</b>.<br>
+      🦊❤️ <b>Vidas e corações:</b> <b>5 vidas</b> e <b>5 corações</b>. Dano, espinho e queda tiram <b>1 coração</b>; perder todos custa <b>1 vida</b> e volta ao checkpoint do meio da fase. Chefe vencido = <b>+1 coração</b> · 100 💛 ou 100 🐚 = <b>+1 vida</b>.<br>
       🔔 <b>Maré Viva (o poder da Luma):</b> toque <b>MARÉ</b> (tecla <b>F</b>) e o mar <b>sobe ou desce</b>. Na <b>maré alta</b>, as jangadas flutuam para cima e dá para <b>nadar</b> sobre os espinhos — segure <b>PULAR</b> para nadar para cima e cuidado com o fôlego! Na <b>maré baixa</b>, o caminho de baixo aparece.<br>
       🧣 <b>Planar:</b> no ar, segure <b>PULAR</b> para abrir o echarpe e planar guiando com ◀ ▶.<br>
       👊 <b>Soco:</b> derruba inimigo de frente (até o espinhoso) e quebra parede de cristal. No chefe, soco e pulo na cabeça só funcionam quando ele <b>cansar</b> (estrelinhas girando).<br>
       🫧 <b>Bolhas:</b> toque <b>BOLHA</b> (tecla <b>X</b>) a qualquer momento — a bolha voa na frente da Luma e derruba inimigo de longe (no chefe, só quando ele cansar).<br>
       ✨ <b>Especial Onda da Maré:</b> a barrinha enche sozinha; cheia, toque <b>ESPECIAL</b> para varrer os inimigos da tela.<br>
-      🏮 <b>Faróis:</b> enchem os corações e marcam o retorno. 🎈 Balão leva ao bônus. Progresso salvo sozinho.<br>
+      🎈 <b>Bônus:</b> o balão leva à fase bônus. O checkpoint do meio da fase marca o retorno e enche os corações, sem objeto na tela. Progresso salvo sozinho.<br>
       📱 <b>Celular:</b> ◀ ▶ · PULAR · SOCO · BOLHA · MARÉ · CORRER · ESPECIAL.<br>
       ⌨️ <b>PC:</b> setas/A,D · Espaço pula/plana/nada · <b>J</b> soco · <b>X</b> bolha · <b>F</b> maré · Shift corre · <b>C</b> especial · E conversa.<br>
       🎮 <b>Controle:</b> analógico/setinhas · A pula · X soco · <b>LT bolha</b> · B corre · <b>RB maré</b> · Y especial · LB conversa.
@@ -2022,11 +2022,11 @@ function genLevel(idx){
  plats[plats.length-1].arena=1;
  if(secret)for(let i=0;i<6;i++){arc(500+i*850,300,6,220,60);foe(i,700+i*850,460);}
  const breakables=[{x:roomW*5+620,y:heights[5]-168,w:36,h:168,hp:3,dead:false}];
- const gates=[],levers=[]; /* v41: sem manivelas nem portões — o atalho fica aberto */
- const shortcut={x:roomW*6+540,y:heights[6],tx:checkpoint.x,ty:checkpoint.y,ph:0};
+ const gates=[],levers=[]; /* v45: sem alavanca, manivelas nem portões nas fases */
+ const shortcut=null; /* v43: sem círculos verdes de atalho nas fases */
  const relic=(!secret&&idx%5===3&&!save.relics.includes(chapter))
   ?{x:roomW*3+585,y:Math.min(heights[3],heights[4])-215,chapter,name:RELICS[chapter],taken:false,ph:0}:null;
- const benches=[{x:180,y:startY,on:true,start:true},{x:checkpoint.x,y:checkpoint.y,on:false,checkpoint:true}];
+ const benches=[]; /* v44: sem farol de descanso nas fases */
  const eco=save.eco&&save.eco.level===idx?Object.assign({},save.eco):null;
  const minY=Math.min(...plats.map(p=>p.y)),maxY=460;
  return{idx,world,chapter:chapter+1,bossPhase,elevAt:()=>0,minY,maxY,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,
@@ -2187,7 +2187,7 @@ function finishVictory(){
 /* ---------------- animação da história (30s, só na primeira vez) ----------------
    5 cenas de 6s (bem devagar, para dar tempo de ler os textos grandes):
    o Reino e o farol → Vórtex rouba os Cristais → a maré recua → Luma
-   decide atravessar os 10 capítulos fortes → a aventura começa.
+   decide partir em busca dos Cristais → a aventura começa.
    Passa sozinha na 1ª vez que aperta Jogar; depois, só pelo botão
    🎬 História do menu. Dá para pular depois de 1,5s. */
 const INTRO_SCENE_T=6,INTRO_TOTAL_T=INTRO_SCENE_T*5;
@@ -2195,7 +2195,7 @@ const INTRO=[
  {world:0,track:0,title:'🌊 Era uma vez o Reino das Marés',cap:'os Cristais guardavam a maré, e a Luma cuidava do farol'},
  {world:3,track:11,title:'🌪️ Numa noite de tempestade…',cap:'o Lorde Vórtex roubou todos os Cristais da Maré!'},
  {world:0,track:1,title:'🏖️ Sem os Cristais, o mar recuou',cap:'a praia, a floresta e a caverna ficaram em perigo'},
- {world:1,track:3,title:'🦊 Mas a Luma não desistiu!',cap:'ela atravessaria 10 capítulos fortes para recuperar cada Cristal'},
+ {world:1,track:3,title:'🦊 Mas a Luma não desistiu!',cap:'ela cruzaria praias, florestas, cavernas e castelos para recuperar cada Cristal'},
  {world:0,track:2,title:'✨ A aventura começa agora!',cap:'pule, explore e derrote o chefe de cada capítulo!'}];
 function startIntro(next){
  introNext=next;state='intro';introT=0;introStart=performance.now();introScene=-1;
@@ -3507,14 +3507,11 @@ function update(dt){
     floater(it.x,it.y-34,'💎 +energia do especial','#7fd4ff');burst(it.x,it.y,'#7fd4ff',20,200);}}
   else if(Math.abs(it.x-(p.x+18))<46&&Math.abs(it.y-(p.y+24))<56)noveltyCollect(it);}
  const cp=L.checkpoint;
- if(!cp.on&&Math.abs(p.x+18-cp.x)<70&&Math.abs(p.y+p.h-cp.y)<110){cp.on=true;if(L.benches&&L.benches[1])L.benches[1].on=true;p.hearts=save.maxHearts;sfx('checkpoint');toast('🏮 Farol de descanso: corações cheios e retorno marcado aqui');burst(cp.x,cp.y-70,'#7dffb0',26);updateHud();}
+ if(!cp.on&&Math.abs(p.x+18-cp.x)<70&&Math.abs(p.y+p.h-cp.y)<110){cp.on=true;p.hearts=save.maxHearts;sfx('checkpoint');toast('❤️ Corações cheios · retorno marcado aqui');burst(cp.x,cp.y-70,'#7dffb0',26);updateHud();}
  for(const hz of L.hazards){if(tide.level>.45&&p.y+p.h>tideSurfaceY())break; /* espinho submerso não machuca */if(p.x+p.w>hz.x+6&&p.x<hz.x+hz.w-6&&p.y+p.h>hz.y-16&&p.y+p.h<hz.y+26){
    if(p.punchT>0&&p.attackDir==='down'){p.vy=-790;p.airDash=false;p.doubleJump=false;gainEnergy(4);sfx('stomp');}
    else hazardHit();}}
- /* v41: sem manivelas — atalho aberto direto */
- if(L.shortcut&&p.portalT<=0&&Math.abs(p.x+18-L.shortcut.x)<52&&Math.abs(p.y+p.h-L.shortcut.y)<100){
-  p.x=L.shortcut.tx-18;p.y=L.shortcut.ty-p.h;p.vx=0;p.vy=0;p.portalT=1.4;snapCamToPlayer();
-  sfx('power');toast('🧭 Atalho de volta ao farol de descanso');}
+ /* v43: círculos verdes de atalho removidos — sem teleporte invisível */
  if(p.portalT<=0)for(const po of L.portals){
   if(Math.abs(p.x+p.w/2-po.x)<44&&Math.abs(p.y+p.h-po.y)<86){
    burst(po.x,po.y-58,'#c8f7ff',26,210);p.x=po.tx-p.w/2;p.y=po.ty-p.h;p.vy=0;p.portalT=1.3;snapCamToPlayer();
@@ -3883,24 +3880,12 @@ function drawTideSea(){ /* v40: o mar da Maré Viva */
   circ(bx,sy+26+((i*47)%90),2+(i%3));}}
 function drawExploration(){
  if(!L||L.special)return;
- /* faróis de descanso */
- for(const bn of L.benches||[]){ctx.save();ctx.translate(bn.x,bn.y);
-  ctx.fillStyle='rgba(20,45,70,.92)';rr(-34,-12,68,12,5);ctx.fill();ctx.fillRect(-26,0,9,18);ctx.fillRect(17,0,9,18);
-  ctx.strokeStyle='#8a5a2b';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(28,0);ctx.lineTo(28,-78);ctx.stroke();
-  const glow=ctx.createRadialGradient(28,-88,2,28,-88,bn.on?72:42);
-  glow.addColorStop(0,bn.on?'rgba(255,225,130,.95)':'rgba(160,210,235,.55)');glow.addColorStop(1,'rgba(255,225,130,0)');
-  ctx.fillStyle=glow;ctx.fillRect(-50,-166,156,156);
-  ctx.fillStyle=bn.on?'#ffd94d':'#aee9ff';circ(28,-88,11);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(28,-88,14,0,6.29);ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='900 12px "Trebuchet MS",sans-serif';ctx.textAlign='center';ctx.fillText(bn.on?'🏮 DESCANSO':'🏮 FAROL',0,-112);ctx.restore();}
+ /* v44: sem farol de descanso desenhado nas fases */
  for(const bw of L.breakables||[]){if(bw.dead)continue;ctx.save();ctx.translate(bw.x,bw.y);
   const g=ctx.createLinearGradient(0,0,bw.w,bw.h);g.addColorStop(0,'#7fd8ef');g.addColorStop(1,'#315f8a');ctx.fillStyle=g;rr(0,0,bw.w,bw.h,8);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2;ctx.beginPath();
   ctx.moveTo(8,18);ctx.lineTo(20,58);ctx.lineTo(10,96);ctx.lineTo(24,140);ctx.moveTo(28,34);ctx.lineTo(15,76);ctx.lineTo(29,118);ctx.stroke();
   ctx.fillStyle='#fff';ctx.font='900 13px "Trebuchet MS",sans-serif';ctx.textAlign='center';ctx.fillText('💎',bw.w/2,-10);ctx.restore();}
- if(L.shortcut){const sc=L.shortcut;ctx.save();ctx.translate(sc.x,sc.y-58);
-  ctx.strokeStyle='rgba(125,255,176,.9)';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(0,0,34,52,0,0,6.29);ctx.stroke();
-  ctx.fillStyle='rgba(125,255,176,.18)';ctx.beginPath();ctx.ellipse(0,0,30,48,0,0,6.29);ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='900 12px "Trebuchet MS",sans-serif';ctx.textAlign='center';ctx.fillText('🧭 ATALHO',0,-66);ctx.restore();}
 }
 function drawForeground(W){
  const world=L?L.world:0,BW=VIEW.w,BH=VIEW.h;
@@ -4127,11 +4112,7 @@ function drawPlatforms(W){
     ctx.quadraticCurveTo(fx+44,p.y-118+Math.sin(time*5+fx)*5,fx+3,p.y-100);ctx.closePath();ctx.fill();
     ctx.fillStyle='#ffd94d';circ(fx,p.y-134,6);}}
  }
- const cp=L.checkpoint;
- ctx.fillStyle='#5d3d22';ctx.fillRect(cp.x-3,cp.y-104,6,104);
- ctx.fillStyle=cp.on?'#ffd94d':'#b8c4cc';circ(cp.x,cp.y-116,13);
- ctx.fillStyle=cp.on?'#f07f1e':'#8a979e';rr(cp.x-4,cp.y-104,8,10,3);ctx.fill();
- if(cp.on){ctx.fillStyle='rgba(255,217,77,.35)';circ(cp.x,cp.y-116,24+Math.sin(time*4)*4);}
+ /* v44: checkpoint do meio invisível — sem poste/lâmpada na fase */
 }
 function drawProps(W){
  for(const pr of L.props){if(pr.x<cam.x-260||pr.x>cam.x+VIEW.w+300)continue;
@@ -4457,13 +4438,12 @@ function drawIntro(W){
  const bw=Math.min(VIEW.w-24,860),bx=(VIEW.w-bw)/2;
  const titleSize=Math.min(44,Math.max(30,VIEW.w*.075));
  const capSize=Math.min(28,Math.max(22,VIEW.w*.05));
- const labelSize=Math.min(20,Math.max(17,VIEW.w*.036));
  const titleLH=titleSize*1.15,capLH=capSize*1.25;
  ctx.font='900 '+titleSize+'px "Trebuchet MS",sans-serif';
  const titleLines=wrapIntroText(cap.title,bw-44);
  ctx.font='700 '+capSize+'px "Trebuchet MS",sans-serif';
  const capLines=wrapIntroText(cap.cap,bw-44);
- const bh=22+titleLines.length*titleLH+10+capLines.length*capLH+12+labelSize+18;
+ const bh=22+titleLines.length*titleLH+10+capLines.length*capLH+18;
  const sf=scaleF(),capY=clamp((16-(VH-VIEW.h*sf)/2)/sf,-190,24);
  ctx.globalAlpha=Math.max(0,fade);
  ctx.fillStyle='rgba(8,40,60,.68)';rr(bx,capY,bw,bh,20);ctx.fill();
@@ -4475,9 +4455,6 @@ function drawIntro(W){
  ty+=10-titleLH+capSize*.85;
  ctx.fillStyle='#fff';ctx.font='700 '+capSize+'px "Trebuchet MS",sans-serif';
  for(const line of capLines){ctx.fillText(line,VIEW.w/2,ty);ty+=capLH;}
- ty+=12-capLH+labelSize*.85;
- ctx.fillStyle='#aee9ff';ctx.font='900 '+labelSize+'px "Trebuchet MS",sans-serif';
- ctx.fillText('🎬 A história · cena '+(scene+1)+' de 5',VIEW.w/2,ty);
  ctx.globalAlpha=1;
 }
 
