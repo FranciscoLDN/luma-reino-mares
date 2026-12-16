@@ -1,4 +1,20 @@
-# Luma e o Reino das Marés — Versão 37 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 40 (2D) · JWJ Produções
+
+## Novidades da Versão 40 — MARÉ VIVA: a identidade própria da Luma
+- 🔔 **Sugestão original, sem copiar outro jogo** — saiu tudo que veio das comparações (dash em 8 direções, escalar parede, lâmina direcional, essência/cura canalizada, eco, amuletos). O poder da Luma agora é o que só a guardiã do farol tem: **comandar o mar**.
+- 🌊 **Sino da Maré (botão MARÉ / tecla F / RB no controle)** — toque e o mar **sobe ou desce** na fase inteira, com ondas animadas. Na **maré alta**, as **jangadas flutuam para cima** (rota alta) e dá para **nadar sobre os espinhos submersos** (segure PULAR para nadar para cima, fôlego na tela, salto para fora da água na borda). Na **maré baixa**, o caminho de baixo aparece. Cada fase tem **dois caminhos**: por cima da água ou por baixo dela.
+- 🎭 **Maré com personalidade por capítulo (não repetitivo)** — Maré Calma (fôlego longo), Correnteza da Floresta (água empurra), Maré Luminosa (nadar enche o ESPECIAL), Maré Profunda (jangadas sobem mais) e Maré Dourada (conchas vêm até você), rodando pelos 10 capítulos fortes.
+- 👊 **Soco de volta** (J / botão SOCO / X) — derruba inimigo de frente, até o espinhoso, e quebra parede de cristal. No chefe, soco e pulo na cabeça só funcionam quando ele **cansar** (estrelinhas) — luta legível.
+- ✨ **Especial Onda da Maré original** — barrinha enche **sozinha**; cheia, varre os inimigos da tela, quebra paredes de cristal e tira 3 de vida do chefe.
+- 🏃 **CORRER de volta** (Shift / botão / B no controle), planar com o echarpe, **5 vidas e 5 corações**, 10 capítulos fortes × 5 fases (1 especial por capítulo), amigos, chefes e músicas diferentes por fase — tudo mantido.
+- 🔍 **Verificação** — simulação: 54 fases geram, 10 especiais (1/capítulo), 442 jangadas, zero plataforma sobre outra, maré sobe/desce, jangada sobe 53px, nadar sobre espinhos sem machucar, soco, especial e chefe cansado testados; desenho ok. Sem aparelho físico: validar tocando MARÉ e nadando.
+
+## Novidades da Versão 39 — identidade de volta, vidas e 5 corações
+- 🦊 **Identidade da Luma de volta** — saiu a escaladora (jaqueta, mochila de corda, cauda azul quando o dash gastava); voltou a **guardiã do farol da arte**: túnica creme com barra de ondas, echarpe turquesa, bolsa com cristal, botas marrons e cauda sempre laranja. **Planar com o echarpe** (segurar PULAR no ar) voltou; dash e escalar parede ficam só como **ajuda**, não como obrigação.
+- ❤️ **5 corações de base** (antes 3) +1 por chefe vencido, e **🦊 5 vidas** mostradas no topo da tela e no menu. Quem já jogava entra com no mínimo 5 vidas e corações recalculados, sem perder progresso.
+- 💔 **Sistema de vidas de verdade** — dano, espinho e queda tiram **1 coração** (na v38 espinho/queda era de graça e morrer não custava vida); perder todos os corações custa **1 vida** e volta ao farol/checkpoint com corações cheios; acabaram as vidas = recomeça a fase com 5 vidas. Sem castigo do eco (essência não cai mais).
+- 🎚️ **Dificuldade mais justa** — inimigos mais lentos em todas as dificuldades, chefes com menos vida e ataques mais devagar, invencibilidade após dano maior, fôlego de escalar bem maior (170) e drenando devagar, coyote time maior, brutamontes de 2 acertos e especiais com menos obstáculos extras.
+- 🔍 **Verificação** — sintaxe JS/service worker e manifest conferidos, zip íntegro. Sem aparelho físico nesta rodada: validar jogando — cair num espinho tira 1 coração, perder os 5 corações tira 1 vida, planar segurando PULAR.
 
 ## Novidades da Versão 37 — exploração e combate refeitos
 - 🧭 **Dinâmica nova, original da Luma** — inspirada no gênero de exploração/combate preciso: regiões interligadas, rotas altas e baixas, segredos e retorno por atalhos. Arte, nomes, fases, inimigos e chefes continuam próprios do Reino das Marés.
