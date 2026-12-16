@@ -1,4 +1,22 @@
-# Luma e o Reino das Marés — Versão 34 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 36 (2D) · JWJ Produções
+
+## Novidades da Versão 36 — 10 capítulos fortes, fases longas
+- 💪 **10 capítulos fortes no total** — 20 capítulos era muito; agora são **10 capítulos × 5 fases = 50 fases**, todas **longas e difíceis**, + 4 fases secretas. Selo **💪 CAPÍTULO FORTE** em todos os capítulos e no mapa.
+- 🗺️ **Capítulos e chefes**: 1 Praia das Conchas (Capitão Tubarão) · 2 Floresta Lumina (Guardião da Copa) · 3 Caverna do Eco (Aranha do Abismo) · 4 Castelo da Névoa (Rei da Névoa) · 5 Praia do Amanhecer (Polvo do Amanhecer) · 6 Bosque das Lanternas (Rei Cogumelo Luminoso) · 7 Gruta dos Sussurros (Morcego Sussurrante) · 8 Fortaleza do Eclipse (Cavaleiro do Eclipse) · 9 Câmara de Âmbar (Golem de Âmbar) · 10 Trono do Vórtex (**Lorde Vórtex Supremo**, só no capítulo final).
+- 📏 **Fases bem mais longas** — fases normais e de chefe ganharam um segundo trecho extra de percurso (inimigos, espinhos, mola e bloco, sempre com passagem); as especiais (trilhos, avião, barco, balão, submarino, foguete) ficaram bem mais longas também.
+- 👹 **Todos os capítulos fortes** — mais inimigos e espinhos, inimigos mais rápidos, com patrulha maior e vários com 2 acertos, subindo capítulo a capítulo; especiais com mais obstáculos e mais velocidade; **chefes com mais vida e ataques mais rápidos**. Na dificuldade Fácil tudo vem reduzido.
+- 🔮 **Fases secretas** agora abrem ao vencer os chefes dos capítulos **2, 5, 7 e 10** (+1 vida na 1ª conclusão).
+- 💾 **Progresso mantido** — quem já jogava continua de onde estava nos capítulos 1–10 (o Capítulo 4, por exemplo, continua o mesmo); fases secretas já concluídas continuam marcadas e os corações são recalculados (máximo 13).
+- 🎬 História, animações de fim de capítulo (10 cenas, uma por chefe), mapa, contadores e animação final ajustados para 10 capítulos / 50 Cristais.
+
+## Novidades da Versão 35 — fases difíceis e diferentes, Luma nova, 10 capítulos fortes
+- 🦊 **Luma redesenhada, maior e heroica como na arte** — corpo maior na tela, cabeça grande e expressiva com topete felpudo, cílios, bochecha rosada e olhos verde-azulados brilhantes, **cauda enorme e felpuda**, **echarpe longo e largo** fluindo com ondas brancas, **saia em camadas** azul-turquesa da guardiã, **ombreira dourada**, **pingente de cristal**, **luvas marrons** e bolsa com cristal. A colisão continua justa (o desenho cresceu, a caixa de colisão não).
+- ⚔️ **10 desafios diferentes rodando pelas fases** — Escadaria Relâmpago, Ponte Quebrada, Torres do Vento, Zigue-Zague Mortal, Corredor de Espinhos, Céu de Predadores, Relógio Quebrado, Salto Preciso, Labirinto Alto e Fúria da Maré. Cada fase anuncia o seu desafio ao entrar (e no mapa): plataformas que somem, móveis horizontais/verticais, estreitas, em dois andares, vento — combinados com capítulo, cores, espécie de inimigo e música próprios, **nenhuma fase joga igual à outra**.
+- 🚫 **Nenhuma plataforma sobre outra** — plataforma nova de desafio só entra onde **não existe outra plataforma flutuante no mesmo trecho** (com folga para as móveis), e as plataformas opcionais antigas que ficavam sobre outra foram removidas. Auditado nas 104 fases: **zero sobreposições**.
+- 👹 **Bem mais difícil** — inimigos existentes mais rápidos, com patrulha maior e vários precisando de 2 acertos; **inimigos extras** da espécie da fase e **espinhos no caminho** (largura pulável, nunca no checkpoint/amigo/início). Na simulação: fases normais com ~9 inimigos e ~5 trechos de espinhos.
+- 💪 **10 capítulos fortes (11 ao 20)** — selo **💪 CAPÍTULO FORTE** na fase: 50% mais inimigos/espinhos, inimigos ainda mais rápidos e duros, especiais com mais obstáculos e mais velocidade, e **chefes com +5 de vida e ataques 20% mais rápidos**. Os capítulos 1–10 também ficaram mais difíceis que antes, mas os 10 finais são outro nível. (Na dificuldade Fácil tudo isso vem reduzido.)
+- 🛤️ **Especiais mais difíceis** — velocidade base maior em todos os veículos e obstáculos extras espaçados (sempre com passagem, nunca parede fechada e nada colado na chegada).
+- 🔍 **Auditoria** — as **104 fases geram sem erro** em simulação, desenho da Luma nova conferido, sintaxe e manifest válidos.
 
 ## Novidades da Versão 34 — fases refeitas, nada se repete
 - 🌪️ **Capítulo 4 não é mais o fim** — o chefe dele agora é o **Rei da Névoa** (some na névoa, chama morcegos de sombra, gira a coroa de espinhos). O **Lorde Vórtex só aparece no capítulo 20**, como chefe final supremo.
@@ -156,5 +174,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma bug tela tremendo chefe` → **Push origin**.
+2. No GitHub Desktop: commit `Luma fases dificeis capitulos fortes personagem nova` → **Push origin**.
 3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira o selo **JWJ Produções** e fale com a Dona Marina: a conversa já vem diferente (se abrir a versão antiga, feche a aba e abra de novo uma vez).

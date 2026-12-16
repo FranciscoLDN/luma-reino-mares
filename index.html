@@ -205,7 +205,7 @@
       <button class="diffBtn" data-diff="dificil">🔥 Difícil</button>
     </div>
     <div id="saveInfo"></div>
-    <div class="worldTag">🗺️ MAPA DOS 20 CAPÍTULOS</div>
+    <div class="worldTag">🗺️ MAPA DOS 10 CAPÍTULOS FORTES 💪</div>
     <div id="levels" class="mapWrap"></div>
     <button class="diffBtn" id="btnResetSave" style="font-size:12px;opacity:.85">🗑️ Apagar salvamento</button>
   </div>
@@ -215,7 +215,7 @@
   <div class="panel">
     <h1 style="font-size:clamp(24px,5vw,38px)">Como jogar</h1>
     <p class="how">
-      🎯 <b>Objetivo:</b> chegue ao <b>Cristal da Maré</b> no fim da fase. No fim de cada capítulo, vença o chefe.<br>
+      🎯 <b>Objetivo:</b> são <b>10 capítulos fortes</b>, com fases <b>longas e difíceis</b>. Chegue ao <b>Cristal da Maré</b> no fim da fase e vença o chefe no fim de cada capítulo.<br>
       📱 <b>Celular:</b> <b>◀ ▶</b> andam · <b>PULAR</b> pula · <b>CORRER</b> corre · <b>👊 SOCO</b> bate · <b>BOLHA</b> atira · <b>✨ ESPECIAL</b> usa a Onda da Maré.<br>
       🧣 <b>Planar:</b> no ar, <b>segure PULAR</b> para abrir o echarpe e descer devagar. Use ◀ ▶ para guiar.<br>
       💥 <b>Inimigos:</b> pule na cabeça deles ou dê <b>👊 soco</b> de frente. Encostar de lado machuca. <b>Não pise no espinhoso — nele, use o soco.</b><br>
@@ -254,7 +254,7 @@
 "use strict";
 /* ============================================================
    LUMA E O REINO DAS MARÉS — plataforma 2D (Canvas, sem libs)
-   20 capítulos / 100 fases (5 por capítulo) que SOBEM E DESCEM · mapa · salvamento ·
+   10 capítulos fortes / 50 fases longas (5 por capítulo) que SOBEM E DESCEM · mapa · salvamento ·
    chefe SÓ no fim de cada capítulo, cada um com ataque próprio e mais difícil ·
    Luma realista (braços/pernas articulados) · vitória de 7s por fase · capítulo de 10s mágico (chefe + caminho) ·
    12 trilhas bonitas (acordes + melodia macia com eco) · pulo na fase bônus · tela vertical explícita 📱
@@ -353,6 +353,17 @@
    da especial e acerta o chefe quando ele está cansado ·
    auditoria: inimigo longe do checkpoint, obstáculo longe da
    chegada dos trilhos, nomes/tipos sem duplicar
+   v36: 10 CAPÍTULOS FORTES NO TOTAL (pedido do Francisco — 20 era
+   muito): 10 capítulos × 5 fases LONGAS e difíceis = 50 fases +
+   4 secretas. Chefes: Tubarão, Guardião da Copa, Aranha, Rei da
+   Névoa, Polvo, Rei Cogumelo, Morcego, Cavaleiro do Eclipse,
+   Golem de Âmbar e Lorde Vórtex Supremo (só no capítulo 10).
+   Fases normais/de chefe com trecho extra longo (+~1900px),
+   especiais bem mais longas, TODOS os capítulos fortes (mais
+   inimigos/espinhos, mais rápidos e duros, chefes com mais vida
+   e ataques mais rápidos, subindo capítulo a capítulo).
+   Save antigo migra: progresso dos capítulos 1-10 e secretas
+   mantidos; corações recalculados (máx. 13).
    ============================================================ */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 let VW=960,VH=540,DPR=1;
@@ -440,11 +451,15 @@ const CHAPTER_BOSSES=[
  {attackHint:'investe pesado, cai do alto e salta com a armadura'},
  {attackHint:'puxa com o tornado, atira em espiral e teleporta — a forma suprema!'},
 ];
+/* v36: 10 CAPÍTULOS FORTES no total (antes eram 20 — o Francisco
+   achou muito; melhor 10 fortes, com fases longas e difíceis).
+   CHAPTER_SRC aponta para os catálogos originais (nome do chefe,
+   tipo, ataque, substantivo) de cada capítulo escolhido. */
+const CHAPTER_SRC=[0,1,2,3,4,5,6,7,10,19];
+const CHAPTER_WORLDS=CHAPTER_SRC.map(src=>src%4);
 const CHAPTER_NAMES=['Praia das Conchas','Floresta Lumina','Caverna do Eco','Castelo da Névoa',
  'Praia do Amanhecer','Bosque das Lanternas','Gruta dos Sussurros','Fortaleza do Eclipse',
- 'Maré de Prata','Jardim Suspenso','Câmara de Âmbar','Salão das Bandeiras',
- 'Ilha dos Faróis','Raiz do Mundo','Rio Subterrâneo','Biblioteca da Névoa',
- 'Baía dos Ventos','Copa dos Ecos','Abismo de Vidro','Trono do Vórtex'];
+ 'Câmara de Âmbar','Trono do Vórtex'];
 const EXTRA_PHASES=[
  ['Areia do Amanhecer','Farol do Leste','Enseada Serena'],['Lanternas do Bosque','Rio das Luzes','Copa das Lanternas'],
  ['Sussurros da Gruta','Lago Calmo','Pilares do Eco'],['Muralha do Eclipse','Espelhos Negros','Torre do Eclipse'],
@@ -485,6 +500,18 @@ const SPECIAL_MODS=[
 const CHAPTER_NOUNS=['Conchas','Lanternas','Ecos','Névoa','Amanhecer','Raízes','Âmbar','Bandeiras','Faróis','Sementes','Correntezas','Páginas','Ventos','Copas','Vidros','Tronos','Marés','Estrelas','Corais','Cristais'];
 const PHASE_PLACES=['Praia','Trilha','Gruta','Torre','Enseada','Bosque','Câmara','Muralha','Ilha','Jardim','Rio','Salão','Baía','Copa','Abismo','Portão','Farol','Vale','Lago','Cume'];
 const PHASE_QUALS=['Dourada','Sussurrante','Escondida','Brilhante','Antiga','Perdida','Encantada','Silenciosa','Alegre','Misteriosa','Flutuante','Cantante','Adormecida','Veloz','Profunda','Luminosa','Secreta','Valente','Serena','Infinita'];
+const CHALLENGES=[
+ {name:'Escadaria Relâmpago',desc:'plataformas que somem subindo em escada, espinhos embaixo'},
+ {name:'Ponte Quebrada',desc:'plataformas móveis sobre espinhos, inimigos mais rápidos'},
+ {name:'Torres do Vento',desc:'elevadores verticais e vento empurrando'},
+ {name:'Zigue-Zague Mortal',desc:'plataformas alternando alto e baixo sem parar'},
+ {name:'Corredor de Espinhos',desc:'espinhos no caminho inteiro, pule com precisão'},
+ {name:'Céu de Predadores',desc:'inimigos voadores mergulhando por todo lado'},
+ {name:'Relógio Quebrado',desc:'plataformas que somem fora de ritmo'},
+ {name:'Salto Preciso',desc:'plataforminhas estreitas, um erro e cai'},
+ {name:'Labirinto Alto',desc:'dois andares de plataformas com inimigos nos dois'},
+ {name:'Fúria da Maré',desc:'tudo junto: espinhos, inimigos rápidos e vento'}];
+const challengeFor=idx=>CHALLENGES[(idx+Math.floor(idx/5))%10];
 const CHAPTER_TWISTS=['conchas escondidas no alto','molas e cogumelos pelo caminho','plataformas que somem e voltam','portais e espelhos mágicos','jangadas e elevadores','galhos altos e quedas longas','cristais que iluminam o escuro','espinhos e pilares estreitos','vento forte empurrando','amigos com dicas preciosas','balão bônus bem no céu','blocos surpresa dourados','turbo no chão para disparar','corações amarelos escondidos','estrelas de energia pelo caminho','conchas da realeza valendo 10','bolhas mágicas de escudo','plataformas douradas no alto','chuva de conchas em arcos','o Cristal final bem guardado'];
 const ENEMY_PRE=['Sombra','Garra','Olho','Dente','Espinho','Chifre','Asa','Cauda','Bico','Casco'];
 const ENEMY_SUF=['do Abismo','da Névoa','do Eco','da Maré Negra','do Farol Apagado','da Caverna','do Castelo','da Tempestade','do Fundo do Mar','da Meia-Noite'];
@@ -512,40 +539,41 @@ const CHAPTER_PALETTES=CHAPTER_NAMES.map((n,ch)=>{const h=(ch*47+195)%360;
   sun:'hsl('+((h+60)%360)+',95%,82%)',far:'hsl('+h+',48%,'+(ch%4===2?24:42)+'%)',mid:'hsl('+((h+24)%360)+',52%,34%)',
   dirt:'hsl('+((h+18)%360)+',42%,46%)',dirt2:'hsl('+((h+18)%360)+',45%,34%)',top:'hsl('+((h+44)%360)+',72%,62%)',
   top2:'hsl('+((h+44)%360)+',68%,50%)',accent:'hsl('+((h+150)%360)+',85%,62%)',water:'hsl('+h+',78%,46%)'};});
-/* 20 capítulos × 5 fases = 100: 1 normal · 2 especial · 3 normal ·
-   4 especial · 5 chefe — nome e mecânica únicos em cada uma */
+/* 10 capítulos fortes × 5 fases longas = 50: 1 normal · 2 especial ·
+   3 normal · 4 especial · 5 chefe — nome e mecânica únicos */
+const ALL_BOSSES=[...BASE_BOSSES,...EXTRA_BOSSES];
 const LEVELS=[];
-for(let ch=0;ch<20;ch++){
- const world=ch%4,pair=SPECIAL_PAIRS[ch%3];
- const bossName=ch<4?BASE_BOSSES[ch]:EXTRA_BOSSES[ch-4];
+for(let ch=0;ch<10;ch++){
+ const src=CHAPTER_SRC[ch],world=CHAPTER_WORLDS[ch],pair=SPECIAL_PAIRS[ch%3];
+ const bossName=ALL_BOSSES[src];
  const mkSpecial=(type,slot)=>{const idx=ch*5+slot,mod=SPECIAL_MODS[idx%8];
-  return{name:SPECIAL_INFO[type].label+' '+PHASE_QUALS[(ch*2+slot)%20]+' de '+CHAPTER_NOUNS[ch],
-   icon:SPECIAL_INFO[type].icon,mech:SPECIAL_INFO[type].mech+' · Nesta: '+mod.name+' · música acelerada só desta fase 🎵',
+  return{name:SPECIAL_INFO[type].label+' '+PHASE_QUALS[(ch*2+slot)%20]+' de '+CHAPTER_NOUNS[src],
+   icon:SPECIAL_INFO[type].icon,mech:SPECIAL_INFO[type].mech+' · Nesta: '+mod.name+' · 💪 CAPÍTULO FORTE · fase longa'+' · Desafio: '+challengeFor(idx).name+' — mais obstáculos e velocidade · música acelerada só desta fase 🎵',
    boss:null,kind:null,special:type,layout:world*3,variant:idx,mod:mod.kind};};
  const mkNormal=(slot,layoutOff)=>{const idx=ch*5+slot;
-  return{name:PHASE_PLACES[(ch+slot*7)%20]+' '+PHASE_QUALS[(ch*3+slot*5)%20]+' de '+CHAPTER_NOUNS[ch],
+  return{name:PHASE_PLACES[(ch+slot*7)%20]+' '+PHASE_QUALS[(ch*3+slot*5)%20]+' de '+CHAPTER_NOUNS[src],
    icon:BASE_LEVELS[layoutOff].icon,
-   mech:BASE_LEVELS[layoutOff].mech+' · '+CHAPTER_TWISTS[ch]+' · inimigo desta fase: '+speciesFor(idx).name+' · amigos novos no caminho',
+   mech:BASE_LEVELS[layoutOff].mech+' · 💪 CAPÍTULO FORTE · fase longa'+' · Desafio: '+challengeFor(idx).name+' ('+challengeFor(idx).desc+') · inimigo: '+speciesFor(idx).name,
    boss:null,kind:null,special:null,layout:layoutOff,variant:idx};};
  LEVELS.push(mkNormal(0,world*3));
  LEVELS.push(mkSpecial(pair[0],1));
  LEVELS.push(mkNormal(2,world*3+1));
  LEVELS.push(mkSpecial(pair[1],3));
  LEVELS.push({name:'Arena de '+bossName,icon:BASE_LEVELS[world*3+2].icon,
-  mech:'Chefe do capítulo: '+bossName+' — '+CHAPTER_BOSSES[ch].attackHint+' · soque ou pule nele quando cansar',
-  boss:bossName,kind:BOSS_KINDS[ch],special:null,layout:world*3+2,variant:ch*5+4});
+  mech:'Chefe do capítulo: '+bossName+' — '+CHAPTER_BOSSES[src].attackHint+' · 💪 CAPÍTULO FORTE · fase longa'+' · caminho até ele: '+challengeFor(ch*5+4).name+' · soque ou pule nele quando cansar',
+  boss:bossName,bossHint:CHAPTER_BOSSES[src].attackHint,kind:BOSS_KINDS[src],special:null,layout:world*3+2,variant:ch*5+4});
 }
-const TOTAL_LEVELS=LEVELS.length; /* 100 */
-/* v27: 4 FASES SECRETAS (índices 100-103, fora das 100 da aventura).
+const TOTAL_LEVELS=LEVELS.length; /* 50 */
+/* v27/v36: 4 FASES SECRETAS (índices 50-53, fora das 50 da aventura).
    Cada uma abre ao vencer o chefe do capítulo indicado; completar
    pela primeira vez rende +1 vida. */
 const SECRET_DEFS=[
- {name:'Gruta das Conchas Douradas',icon:'🔮',mech:'Fase secreta! Conchas por todo lado — e inimigos também',unlockChapter:4,world:0,layout:2},
- {name:'Jardim Escondido da Lua',icon:'🌙',mech:'Fase secreta! Um jardim que só aparece para quem venceu o capítulo 10',unlockChapter:9,world:1,layout:5},
- {name:'Câmara do Eco Perdido',icon:'🔔',mech:'Fase secreta! O eco guarda um tesouro de conchas',unlockChapter:14,world:2,layout:8},
- {name:'Salão Secreto do Farol',icon:'🗼',mech:'Fase secreta final! O salão escondido do farol',unlockChapter:19,world:3,layout:11}];
+ {name:'Gruta das Conchas Douradas',icon:'🔮',mech:'Fase secreta! Conchas por todo lado — e inimigos também',unlockChapter:1,world:0,layout:2},
+ {name:'Jardim Escondido da Lua',icon:'🌙',mech:'Fase secreta! Um jardim que só aparece para quem venceu o capítulo 5',unlockChapter:4,world:1,layout:5},
+ {name:'Câmara do Eco Perdido',icon:'🔔',mech:'Fase secreta! O eco guarda um tesouro de conchas',unlockChapter:6,world:2,layout:8},
+ {name:'Salão Secreto do Farol',icon:'🗼',mech:'Fase secreta final! O salão escondido do farol',unlockChapter:9,world:3,layout:11}];
 for(const sd of SECRET_DEFS)LEVELS.push({name:sd.name,icon:sd.icon,mech:sd.mech,
- boss:null,kind:null,special:null,layout:sd.layout,secret:true,unlockChapter:sd.unlockChapter,world:sd.world,variant:100+SECRET_DEFS.indexOf(sd)});
+ boss:null,kind:null,special:null,layout:sd.layout,secret:true,unlockChapter:sd.unlockChapter,world:sd.world,variant:50+SECRET_DEFS.indexOf(sd)});
 const secretUnlocked=i=>save.done.includes(SECRET_DEFS[i].unlockChapter*5+4);
 /* v24: variedade de inimigos — 18 tipos, cada mundo com os seus,
    com comportamentos diferentes (pula, acelera, tanque de 2 pulos,
@@ -640,8 +668,8 @@ function genTrack(id,bpmMin,bpmMax){
  const progs=[[[0,1],[7,1],[9,0],[5,1]],[[0,0],[8,1],[3,1],[10,1]],[[0,1],[5,1],[7,1],[9,0]],[[0,0],[10,1],[8,1],[7,1]]];
  return{name:'Tema '+(id+1),bpm:Math.round(bpmMin+R()*(bpmMax-bpmMin)),root:53+Math.floor(R()*14),
   chords:progs[id%4],wave:R()<.5?'triangle':'sine',mel,echo:id%5===0};}
-const PHASE_TRACKS=Array.from({length:104},(_,i)=>genTrack(i,124,150));
-const SPECIAL_TRACKS_ALL=Array.from({length:104},(_,i)=>genTrack(1000+i,156,182));
+const PHASE_TRACKS=Array.from({length:54},(_,i)=>genTrack(i,124,150));
+const SPECIAL_TRACKS_ALL=Array.from({length:54},(_,i)=>genTrack(1000+i,156,182));
 const BONUS_TRACKS_ALL=Array.from({length:24},(_,i)=>genTrack(2000+i,150,176));
 let musicList=null; /* TRACKS (fase), BONUS_TRACKS (bônus) ou SPECIAL_TRACKS (especial) */
 
@@ -759,7 +787,7 @@ function scheduleStep(tr,s,t,spb){
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;curTrack=-1;musicList=null;}
 
 /* ---------------- estado / save ---------------- */
-let save={unlocked:1,done:[],difficulty:'medio',lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:0,talked:[],totalShells:0};let persistSoon=false;
+let save={unlocked:1,done:[],difficulty:'medio',lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:0,v36:0,talked:[],totalShells:0};let persistSoon=false;
 try{const s=JSON.parse(localStorage.getItem('luma2d-save'));
  if(s&&s.unlocked)save=Object.assign(save,s);}catch(e){}
 if(!Array.isArray(save.done))save.done=[];
@@ -777,13 +805,26 @@ if(!save.v14){
  {const o=clamp(save.lastLevel||0,0,59);
   save.lastLevel=Math.floor(o/3)*5+(o%3===2?4:o%3);}
  save.v14=1;persistSoon=true;}
+/* migração v35 -> v36: eram 20 capítulos (100 fases), agora são 10
+   capítulos fortes (50 fases) + 4 secretas. Progresso dos capítulos
+   1-10 continua valendo no mesmo lugar; secretas antigas (100-103)
+   viram 50-53; corações recalculados pelos chefes dos 10 capítulos. */
+if(!save.v36){
+ save.done=[...new Set(save.done.filter(i=>i>=0&&(i<50||(i>=100&&i<104))).map(i=>i>=100?i-50:i))];
+ save.unlocked=clamp(save.unlocked||1,1,50);
+ save.lastLevel=clamp(save.lastLevel||0,0,49);
+ if(Array.isArray(save.bossHeartChapters)){
+  save.bossHeartChapters=[...new Set(save.bossHeartChapters.filter(c=>c>=0&&c<10))];
+  save.maxHearts=3+save.bossHeartChapters.length;}
+ save.talked=save.talked.filter(i=>typeof i==='string'?parseInt(i,10)<54:(i>=0&&i<100));
+ save.v36=1;persistSoon=true;}
 /* sistema de vidas (v12): 5 vidas + 3 corações; quem já venceu chefes
    antes da v12 já entra com +1 coração por capítulo concluído */
 if(!Array.isArray(save.bossHeartChapters)){
  save.bossHeartChapters=save.done.filter(i=>i%5===4).map(i=>Math.floor(i/5));
  save.maxHearts=3+save.bossHeartChapters.length;}
 save.lives=clamp(Math.floor(save.lives??5),0,99);
-save.maxHearts=clamp(Math.floor(save.maxHearts||3),3,23);
+save.maxHearts=clamp(Math.floor(save.maxHearts||3),3,13);
 save.yellowHearts=Math.max(0,Math.floor(save.yellowHearts||0));
 save.bonusCount=Math.max(0,Math.floor(save.bonusCount||0));
 save.totalShells=Math.max(0,Math.floor(save.totalShells||0)); /* v27: total de conchas da aventura */
@@ -1102,7 +1143,7 @@ const LAYOUT_HINTS=[
  'Na Torre do Vórtex o vento empurra! Corrija a direção no ar.'];
 let dialogue=null,nearNpc=null;
 function npcLines(npc){
- const def=npc.def,lv=LEVELS[levelIdx],ch=Math.min(19,Math.floor(levelIdx/5));
+ const def=npc.def,lv=LEVELS[levelIdx],ch=Math.min(9,Math.floor(levelIdx/5));
  const id=levelIdx+'-'+npc.slot;
  const chat=NPC_CHATS[def.kind]||{greet:[],story:[],tip:[],bye:[],repeat:[]};
  /* escolha determinística que muda a cada capítulo e fase:
@@ -1125,7 +1166,7 @@ function npcLines(npc){
   lines.push(npcLine(LAYOUT_HINTS[lv.layout%12]+' '+tip));
   lines.push(lumaLine(pick(LUMA_CHAT2,ch+1)));
  }else{
-  lines.push(npcLine(L.bossPhase?('Luma, espera! Logo ali na frente está o '+lv.boss+', o chefe deste capítulo. Ele '+CHAPTER_BOSSES[ch].attackHint+'.')
+  lines.push(npcLine(L.bossPhase?('Luma, espera! Logo ali na frente está o '+lv.boss+', o chefe deste capítulo. Ele '+(lv.bossHint||'ataca de surpresa')+'.')
     :(pick(['Você já veio até aqui, Luma!','Quase lá, guardiã!','Olha só quem chegou até aqui!','Falta pouco, Luma, eu sinto!'],ch)+' Falta pouco para o Cristal desta fase: '+lv.name+'.')));
   lines.push(lumaLine(L.bossPhase?pick(['Obrigada pelo aviso! Vou pular na cabeça dele quando ele ficar cansado.','Pode deixar: já enfrentei chefes antes e não vou recuar agora!','Entendi! Vou guardar energia para o especial e ficar de olho nos ataques.'],ch)
    :pick(['Obrigada! E o balão bônus, você viu por aí?','Que bom ouvir isso! Viu algum balão flutuando por aqui?','Ufa! E o bônus dos corações amarelos, fica para que lado?'],ch)));
@@ -1252,7 +1293,7 @@ function noveltyCollect(it){
 
 function genSpecial(idx,chapter,world,R){
  const type=LEVELS[idx].special;
- const goal=9200+chapter*190+(type==='rocket'?900:0); /* v19: fases mais longas */
+ const goal=12800+chapter*320+(type==='rocket'?1100:0); /* v36: especiais bem mais longas */
  const sp={type,goal:goal+(idx%5)*260,speed:0,startY:300,segs:[],obs:[],shells:[],rings:[],done:false,mod:LEVELS[idx].mod||'rings',hue:(idx*47)%360,species:speciesFor(idx)};
  const sh=(x,y)=>sp.shells.push({x,y,taken:false,ph:R()*6});
  if(type==='rails'){
@@ -1279,7 +1320,7 @@ function genSpecial(idx,chapter,world,R){
  }else{ /* avião, balão, submarino, foguete: voar desviando */
   const kinds={plane:['cloud','bird','bee'],balloon:['cloud','bird','bee'],
    sub:['jelly','mine','fish'],rocket:['asteroid','satellite','asteroid']}[type];
-  const step=((type==='rocket'?560:640)-Math.min(150,chapter*7))*(sp.mod==='dense'?.68:sp.mod==='zigzag'?.82:1);
+  const step=((type==='rocket'?540:620)-Math.min(170,chapter*12))*(sp.mod==='dense'?.68:sp.mod==='zigzag'?.82:1);
   for(let x=900;x<goal-300;x+=step+R()*260){
    const kind=kinds[Math.floor(R()*kinds.length)];
    sp.obs.push({kind,x,y:105+R()*330,r:kind==='cloud'?60:38,ph:R()*6,hit:false, /* v23: maior */
@@ -1301,6 +1342,18 @@ function genSpecial(idx,chapter,world,R){
    if(type==='rails'){const tr=trackAt(sp,x);y=(tr?tr.y:430)-105;}
    else if(type==='boat')y=292+((i*71)%70);
    noveltyItems.push({kind:itemKind,x,y,taken:false,ph:R()*6.28});}}
+ /* v35: especial mais difícil e diferente — obstáculos extras no
+    padrão do desafio desta fase (nunca parede fechada: sempre há
+    passagem), espaçados para dar tempo de reagir */
+ {const R2=rng(35000+idx*997),extra=10+chapter; /* v36: todos os capítulos fortes */
+  for(let i=0;i<extra;i++){const x=1500+(sp.goal-3000)*(i+.5)/extra+(R2()*2-1)*180;
+   if(sp.obs.some(o=>Math.abs(o.x-x)<300))continue;
+   if(type==='rails'){const tr=trackAt(sp,x);if(!tr||tr.seg.x2-x<340)continue;
+    sp.obs.push(R2()<.5?{kind:'rock',x,r:40+R2()*12,hit:false}:{kind:'bat',x,y:tr.y-150-R2()*60,r:36,ph:R2()*6,hit:false});}
+   else if(type==='boat')sp.obs.push({kind:R2()<.5?'mine':'rock',x,r:38+R2()*12,hit:false,ph:R2()*6});
+   else{const kinds2={plane:['bird','bee'],balloon:['bird','bee'],sub:['jelly','fish'],rocket:['asteroid','satellite']}[type];
+    sp.obs.push({kind:kinds2[Math.floor(R2()*kinds2.length)],x,y:120+R2()*300,r:38,ph:R2()*6,hit:false,vx:-(30+R2()*45)});}}
+  sp.obs.sort((a,b)=>a.x-b.x);}
  /* v34: modificador próprio desta especial + auditoria */
  sp.obs=sp.obs.filter(o=>o.x<sp.goal-280); /* nada colado na chegada */
  if(sp.mod==='rings'||sp.mod==='fast')for(let x=1100;x<sp.goal-500;x+=1150)
@@ -1336,8 +1389,8 @@ function updateSpecial(dt){
  const run=keys['shift'];
  p.face=1;p.invuln=Math.max(0,p.invuln-dt);p.jbuf-=dt;
  musicIntensity=1; /* v30: música da especial sempre empolgante */
- const base=({rails:385,plane:395,boat:345,balloon:295,sub:335,rocket:465}[sp.type]
-  +Math.min(90,L.chapter*4.5))*(sp.mod==='fast'?1.22:1);
+ const base=({rails:425,plane:440,boat:385,balloon:330,sub:375,rocket:520}[sp.type]
+  +Math.min(140,L.chapter*9)+42)*(sp.mod==='fast'?1.22:1); /* v36: especiais rápidas, todos fortes */
  if(!sp.speed)sp.speed=base;
  if(left)sp.speed=Math.max(215,sp.speed-330*dt);
  else if(right||run)sp.speed=Math.min(base+185,sp.speed+330*dt);
@@ -2024,6 +2077,21 @@ function genLevel(idx){
   line(ex+1350,296,5);en(pool[(idx+2)%pool.length],ex+1430,460,90);
   arc(ex+1080,400,6,130,62);
   arenaX=ex+1900;}
+ /* v36: SEGUNDO trecho extra — fases bem mais longas (10 capítulos
+    fortes pedem percurso de verdade). Terreno variado com inimigos,
+    espinhos, mola e bloco, sempre com passagem pulável. */
+ {const kind=['sand','leaf','cave','stone'][world];
+  const ex2=arenaX,pool=ENEMY_POOL[world];
+  g(ex2-90,455,540,kind);f(ex2+120,330,200,'wood');line(ex2+150,290,4);
+  en(pool[(idx+3)%pool.length],ex2+300,455,120);hz(ex2+430,455,110);
+  arc(ex2+470,398,5,110,58);
+  g(ex2+560,445,480,kind);mv(ex2+620,330,170,'y',48,.95,idx%3,'wood');
+  blk(ex2+820,318,idx%2?'shell':'star');en(pool[(idx+4)%pool.length],ex2+920,445,110);
+  line(ex2+660,288,4);
+  g(ex2+1150,460,520,kind);hz(ex2+1240,460,100);spr(ex2+1420,460);
+  f(ex2+1480,335,220,'wood');line(ex2+1510,295,5);
+  en(pool[(idx+5)%pool.length],ex2+1620,460,90);arc(ex2+1080,400,6,130,62);
+  arenaX=ex2+1900;}
  g(arenaX,460,1120,world===0?'sand':world===1?'leaf':world===2?'crystal':'stone');
  plats[plats.length-1].arena=1;
  /* ---- elevação contínua: a fase SOBE e DESCE como uma trilha viva ----
@@ -2173,6 +2241,66 @@ function genLevel(idx){
    const px=clamp(pl.x+pl.w/2-85+((idx+i*61)%120-60),pl.x+10,pl.x+pl.w-180);
    plats.push({x:px,y:pl.y-148-((idx+i*37)%44),w:170,h:24,float:1,oneWay:1,kind:['wood','leaf','crystal','mirror'][(idx+i)%4],solid:true,unique:1});
    for(let j=0;j<3;j++)shells.push({x:px+34+j*52,y:pl.y-196-((idx+i*37)%44),taken:false,ph:R()*6});}}
+ /* v35: fase mais difícil e com desafio próprio (10 padrões que
+    rodam combinados com capítulo/layout/espécie — nenhuma fase
+    joga igual à outra). REGRA DO FRANCISCO: nenhuma plataforma
+    sobre outra — plataforma nova só entra onde NÃO existe outra
+    plataforma no mesmo trecho horizontal (nem em cima nem
+    embaixo), e as opcionais antigas que ficavam sobre outra
+    plataforma são removidas. */
+ {const R2=rng(35000+idx*997),ch2=chapter,pat=(idx+ch2)%10;
+  const strong=true; /* v36: TODOS os 10 capítulos são fortes */
+  const dMul=(save.difficulty==='facil'?.55:save.difficulty==='dificil'?1.35:1)*(1.28+ch2*.045);
+  /* remove plataforma flutuante que esteja sobre outra plataforma */
+  for(let i=plats.length-1;i>=0;i--){const a=plats[i];if(!a.float||a.move||a.vanish)continue;
+   if(plats.some((b,j)=>j!==i&&b.float&&a.x<b.x+b.w-24&&a.x+a.w>b.x+24&&Math.abs(a.y-b.y)>10))plats.splice(i,1);}
+  const overlapsX=(x,w)=>plats.some(pl=>pl.float&&x<pl.x+pl.w+26&&x+w>pl.x-26); /* nunca sobre outra plataforma flutuante (com folga p/ as móveis) */
+  const grounds=plats.filter(pl=>pl.ground&&!pl.arena&&pl.w>=200&&pl.x>420&&pl.x<arenaX-160).sort((a,b)=>a.x-b.x);
+  const safeX=x=>x>620&&x<arenaX-160&&Math.abs(x-checkpoint.x)>240&&!npcs.some(n=>Math.abs(n.x-x)<240)
+   &&!springs.some(sp=>Math.abs(sp.x+20-x)<130)&&!portals.some(po=>Math.abs(po.x-x)<170);
+  const groundAt=x=>grounds.find(pl=>x>pl.x+60&&x<pl.x+pl.w-60);
+  /* inimigos existentes: mais rápidos, patrulha maior, alguns duros */
+  enemies.forEach((e,i)=>{e.vx*=(1.30+ch2*.02)*1.18;e.range+=80;if(i%2===0)e.hp=Math.max(e.hp||1,2);});
+  /* espinhos no caminho (largura pulável correndo ou andando) */
+  const hzCount=Math.round((6+Math.floor(ch2*.7)+(pat===4||pat===9?3:0))*dMul);
+  const findSpot=(x0,blocked)=>{for(const off of[0,-240,240,-480,480,-720,720,-960,960,-1200,1200]){
+    const x=x0+off,pl=groundAt(x);if(pl&&safeX(x)&&!blocked(x))return{x,pl};}return null;};
+  for(let i=0;i<hzCount;i++){const spot=findSpot(900+(arenaX-1700)*(i+.5)/Math.max(1,hzCount)+(R2()*2-1)*160,
+    x=>hazards.some(h=>Math.abs(h.x-x)<300));if(!spot)continue;
+   hazards.push({x:spot.x-55,y:spot.pl.y,w:110+Math.min(40,ch2*4)});}
+  /* inimigos extras da espécie da fase */
+  const exCount=Math.round((7+Math.floor(ch2*.8))*dMul),pool=ENEMY_POOL[world];
+  for(let i=0;i<exCount;i++){const spot=findSpot(1000+(arenaX-1900)*(i+.5)/Math.max(1,exCount)+(R2()*2-1)*200,
+    x=>enemies.some(e=>Math.abs(e.x-x)<185));if(!spot)continue;
+   const x=spot.x,pl=spot.pl;
+   const fly=pat===5||i%3===2;
+   const type=fly?pool.find(t=>ENEMY_FLY.has(t))||'bee':pool[(idx+i)%pool.length];
+   const e=mkEnemy(type,x,pl.y,Math.min(19,ch2+6),R2,150);
+   e.species=speciesFor(idx);e.variant=50+i;e.spiky=speciesFor(idx).spiky;
+   if(!e.fly&&speciesFor(idx).beh!=='swoop')e.beh=speciesFor(idx).beh;
+   e.hp=i%4===3?2:1;enemies.push(e);}
+  /* geometria do desafio: plataformas novas SEM ficar sobre outra */
+  const kinds=['wood','leaf','crystal','mirror','stone'];
+  const addPlat=(x,y,w,opts)=>{for(const off of[0,-210,210,-430,430,-660,660,-900,900]){
+    const cx=x+off;if(!safeX(cx+w/2)||overlapsX(cx,w))continue;
+    const o=Object.assign({},opts||{});
+    if(o.move){o.baseX=cx;o.baseY=y;}
+    plats.push(Object.assign({x:cx,y,w,h:24,float:1,oneWay:1,kind:kinds[(idx+plats.length)%5],solid:true,challenge:1},o));
+    for(let j=0;j<3;j++)shells.push({x:cx+30+j*(w-60)/2,y:y-42,taken:false,ph:R2()*6});
+    return true;}return false;};
+  const spots=[];for(let i=0;i<7;i++)spots.push(1100+(arenaX-2200)*i/6+(R2()*2-1)*120);
+  spots.forEach((x,i)=>{const pl=groundAt(x);if(!pl)return;const gy=pl.y;
+   if(pat===0)addPlat(x-75,gy-118-(i%4)*34,150,{vanish:{phase:i*.55}});
+   else if(pat===1)addPlat(x-80,gy-128,160,{move:{axis:'x',amp:95,speed:1.05+i*.08,phase:i*1.3},baseX:x-80,baseY:gy-128,dx:0,dy:0,mt:0});
+   else if(pat===2)addPlat(x-72,gy-150,144,{move:{axis:'y',amp:64,speed:1.1+i*.07,phase:i*1.1},baseX:x-72,baseY:gy-150,dx:0,dy:0,mt:0});
+   else if(pat===3)addPlat(x-70,gy-(i%2?196:112),140,{vanish:{phase:i*.7}});
+   else if(pat===6)addPlat(x-78,gy-132-(i%3)*30,156,{vanish:{phase:(i*1.37)%3.2}});
+   else if(pat===7)addPlat(x-46,gy-118-(i%3)*38,92,{});
+   else if(pat===8){if(i%2===0)addPlat(x-85,gy-116,170,{});else addPlat(x-70,gy-214,140,{});}
+   else if(pat===9)addPlat(x-72,gy-126-(i%2)*62,144,{move:{axis:i%2?'y':'x',amp:70,speed:1.15,phase:i},baseX:x-72,baseY:gy-126-(i%2)*62,dx:0,dy:0,mt:0});
+   else if(pat===4||pat===5)addPlat(x-80,gy-150,160,{});});
+  if(pat===2||pat===9)wind=Math.max(wind,.8); /* vento do desafio */
+ }
  const minY=Math.min(...plats.map(p=>p.y)),maxY=Math.max(...plats.map(p=>p.y));
  return{idx,world,chapter:chapter+1,bossPhase,elevAt,minY,maxY,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,wind:wind||(idx%9===4?.55:0),arenaX,checkpoint,novelty,noveltyItems,paletteIdx:chapter,phaseHue:(idx*47)%360,
   boss:null,bossActive:false,bossDead:false,
@@ -2190,8 +2318,8 @@ function mkEnemy(type,x,groundY,lvl,R,range){
 function mkBoss(idx){
  const lv=LEVELS[idx],chapter=Math.floor(idx/5);
  const hover=['owl','vortex','bat','wasp','seagull','book','ghost','queen','mistking'].includes(lv.kind);
- const hp=Math.max(3,[6,8,10,14][chapter%4]+Math.floor(chapter/4)+diff().bossHp);
- const bs=104+(chapter>=16?18:chapter>=8?9:0); /* chefes finais maiores */
+ const hp=Math.max(3,Math.round(9+chapter*1.3)+diff().bossHp); /* v36: chefe forte, subindo por capítulo */
+ const bs=104+(chapter>=8?18:chapter>=5?9:0); /* chefes finais maiores */
  return{kind:lv.kind,name:lv.boss,chapter,x:L.arenaX+720,y:hover?300:460-bs,w:bs,h:bs,vx:0,vy:0,
   hp,maxHp:hp,hover,state:'enter',timer:1.1,invuln:0,face:-1,ph:0,flash:0,dead:false,baseY:300,
   attack:'',atkIdx:0,enraged:false,teleName:''};
@@ -2329,7 +2457,7 @@ function finishVictory(){
 /* ---------------- animação da história (30s, só na primeira vez) ----------------
    5 cenas de 6s (bem devagar, para dar tempo de ler os textos grandes):
    o Reino e o farol → Vórtex rouba os Cristais → a maré recua → Luma
-   decide atravessar os 20 capítulos → a aventura começa.
+   decide atravessar os 10 capítulos fortes → a aventura começa.
    Passa sozinha na 1ª vez que aperta Jogar; depois, só pelo botão
    🎬 História do menu. Dá para pular depois de 1,5s. */
 const INTRO_SCENE_T=6,INTRO_TOTAL_T=INTRO_SCENE_T*5;
@@ -2337,7 +2465,7 @@ const INTRO=[
  {world:0,track:0,title:'🌊 Era uma vez o Reino das Marés',cap:'os Cristais guardavam a maré, e a Luma cuidava do farol'},
  {world:3,track:11,title:'🌪️ Numa noite de tempestade…',cap:'o Lorde Vórtex roubou todos os Cristais da Maré!'},
  {world:0,track:1,title:'🏖️ Sem os Cristais, o mar recuou',cap:'a praia, a floresta e a caverna ficaram em perigo'},
- {world:1,track:3,title:'🦊 Mas a Luma não desistiu!',cap:'ela atravessaria 20 capítulos para recuperar cada Cristal'},
+ {world:1,track:3,title:'🦊 Mas a Luma não desistiu!',cap:'ela atravessaria 10 capítulos fortes para recuperar cada Cristal'},
  {world:0,track:2,title:'✨ A aventura começa agora!',cap:'pule, explore e derrote o chefe de cada capítulo!'}];
 function startIntro(next){
  introNext=next;state='intro';introT=0;introStart=performance.now();introScene=-1;
@@ -2619,13 +2747,13 @@ function drawVictory(W){
  ctx.fillStyle='#fff';ctx.font='700 '+Math.min(18,VIEW.w*.032)+'px "Trebuchet MS",sans-serif';
  ctx.fillText(v.cap,VIEW.w/2,capY+66);
  ctx.fillStyle='#aee9ff';ctx.font='900 16px "Trebuchet MS",sans-serif';
- ctx.fillText((v.boss?'⚔️ Chefe do capítulo derrotado':'💎 Fase '+(levelIdx+1)+' concluída')+' · Cristal '+(levelIdx+1)+' de 60',VIEW.w/2,capY+90);
+ ctx.fillText((v.boss?'⚔️ Chefe do capítulo derrotado':'💎 Fase '+(levelIdx+1)+' concluída')+' · Cristal '+(levelIdx+1)+' de 50',VIEW.w/2,capY+90);
  ctx.globalAlpha=1;
 }
 
 /* ---------------- animação de fim de capítulo (10s, uma diferente por capítulo) ----------------
    Ao vencer o chefe de CADA capítulo: 5s da cena da vitória sobre o chefe
-   (coreografia, efeito e pose próprios de cada um dos 20 capítulos) +
+   (coreografia, efeito e pose próprios de cada um dos 10 capítulos) +
    5s da Luma seguindo o caminho encantado até o próximo capítulo,
    tudo numa atmosfera mágica envolvente (aurora, raios de luz, vagalumes,
    cristais flutuantes e rastro de brilhos). Dá para pular depois de 1,5s. */
@@ -2633,22 +2761,12 @@ const CHAPTER_END=[
  {title:'🦈 Tubarão nocauteado!',cap:'O Capitão Tubarão ficou tonto na fonte de respingos!',pose:'hold',fx:'💦',path:'shells',pathName:'ponte de conchas'},
  {title:'🦉 Guardião rendido!',cap:'Chuva de penas: o Guardião da Copa fez reverência!',pose:'bow',fx:'🪶',path:'leaves',pathName:'galhos floridos'},
  {title:'🕷️ Rede de balanço!',cap:'A Aranha do Abismo virou rede de descanso!',pose:'swing',fx:'🕸️',path:'crystals',pathName:'pedras do eco'},
- {title:'🌪️ O Vórtex se desfez!',cap:'O tornado virou pétalas e luz sobre o castelo!',pose:'hold',fx:'🌸',path:'flags',pathName:'portal da névoa'},
- {title:'🌅 Tubarão do Amanhecer vencido!',cap:'Ele mergulhou de volta no mar dourado do amanhecer!',pose:'wave',fx:'🌅',path:'shells',pathName:'areia dourada'},
- {title:'🏮 Coruja das Lanternas vencida!',cap:'As lanternas do bosque acenderam em festa!',pose:'dance',fx:'🏮',path:'lanterns',pathName:'trilha das lanternas'},
- {title:'🔊 Aranha Sussurrante vencida!',cap:'O eco da gruta cantou a vitória da Luma!',pose:'conduct',fx:'🎵',path:'crystals',pathName:'cristais cantantes'},
- {title:'🌑 Vórtex do Eclipse vencido!',cap:'A luz voltou e o eclipse se desfez em faíscas!',pose:'salute',fx:'✨',path:'stones',pathName:'escada do eclipse'},
- {title:'🫧 Tubarão de Prata vencido!',cap:'Bolhas prateadas subiram por toda a maré!',pose:'balance',fx:'🫧',path:'bridge',pathName:'jangada de prata'},
- {title:'🌺 Guardião Florido vencido!',cap:'Uma chuva de flores cobriu o jardim suspenso!',pose:'dance',fx:'🌺',path:'leaves',pathName:'caminho florido'},
- {title:'🧡 Aranha de Âmbar vencida!',cap:'Os cristais de âmbar brilharam como o sol!',pose:'hold',fx:'🔶',path:'crystals',pathName:'degraus de âmbar'},
- {title:'🚩 Vórtex Real vencido!',cap:'As bandeiras do salão tremularam para a Luma!',pose:'salute',fx:'🚩',path:'flags',pathName:'avenida das bandeiras'},
- {title:'🗼 Tubarão dos Faróis vencido!',cap:'Os faróis gêmeos acenderam o caminho no mar!',pose:'wave',fx:'🔦',path:'shells',pathName:'pedras dos faróis'},
- {title:'🌿 Coruja Anciã vencida!',cap:'As raízes antigas abriram passagem para a Luma!',pose:'bow',fx:'🍃',path:'roots',pathName:'raízes da árvore-mãe'},
- {title:'🌊 Aranha do Rio Escuro vencida!',cap:'A cachoeira do abismo voltou a correr cristalina!',pose:'balance',fx:'💧',path:'bridge',pathName:'ponte da cachoeira'},
- {title:'📚 Vórtex da Biblioteca vencido!',cap:'Páginas encantadas voaram como borboletas!',pose:'conduct',fx:'📄',path:'pages',pathName:'páginas flutuantes'},
- {title:'🌬️ Tubarão dos Ventos vencido!',cap:'O vento da baía soprou a favor da Luma!',pose:'balance',fx:'🍂',path:'leaves',pathName:'vento das folhas'},
- {title:'🎶 Coruja dos Ecos vencida!',cap:'Cada eco da copa repetiu o nome da Luma!',pose:'conduct',fx:'🎶',path:'lanterns',pathName:'ecos luminosos'},
- {title:'💎 Aranha de Vidro vencida!',cap:'O abismo de vidro virou um arco-íris de cristais!',pose:'dance',fx:'💎',path:'glass',pathName:'ponte de vidro'},
+ {title:'🌫️ Rei da Névoa derrotado!',cap:'A névoa se abriu e o castelo voltou a brilhar!',pose:'hold',fx:'🌸',path:'flags',pathName:'portal da névoa'},
+ {title:'🐙 Polvo do Amanhecer vencido!',cap:'Ele mergulhou de volta no mar dourado do amanhecer!',pose:'wave',fx:'🌅',path:'shells',pathName:'areia dourada'},
+ {title:'🍄 Rei Cogumelo vencido!',cap:'As lanternas do bosque acenderam em festa!',pose:'dance',fx:'🏮',path:'lanterns',pathName:'trilha das lanternas'},
+ {title:'🦇 Morcego Sussurrante vencido!',cap:'O eco da gruta cantou a vitória da Luma!',pose:'conduct',fx:'🎵',path:'crystals',pathName:'cristais cantantes'},
+ {title:'⚔️ Cavaleiro do Eclipse vencido!',cap:'A luz voltou e o eclipse se desfez em faíscas!',pose:'salute',fx:'✨',path:'stones',pathName:'escada do eclipse'},
+ {title:'🧡 Golem de Âmbar vencido!',cap:'Os cristais de âmbar brilharam como o sol!',pose:'hold',fx:'🔶',path:'crystals',pathName:'degraus de âmbar'},
  {title:'👑 Lorde Vórtex Supremo vencido!',cap:'O trono caiu e o Reino das Marés está livre!',pose:'hold',fx:'👑',path:'stones',pathName:'caminho do farol'}];
 let chapterT=0,chapterStart=0,chapterPathStarted=false;
 function startChapterEnd(){
@@ -2680,7 +2798,7 @@ function updateChapter(dt){
  lumaPose=t<.9?'run':t<4.6?e.pose:t<5?'hold':t<9.2?'run':'wave';
  if(t>=5&&!chapterPathStarted){chapterPathStarted=true;
   const chapter=Math.floor(levelIdx/5);
-  if(L&&chapter<19)L.world=(chapter+1)%4;
+  if(L&&chapter<9)L.world=CHAPTER_WORLDS[chapter+1];
   sfx('crystal');startMusic((levelIdx+1)%12);}
  if(Math.random()<dt*6)
   burst(VIEW.w*(.1+Math.random()*.8),50+Math.random()*VIEW.h*.45,
@@ -2900,7 +3018,7 @@ function finishFinale(){
  $('finaleUi').classList.add('hidden');stopMusic();bossMusic=false;
  if(L)L.world=3;
  endScreen('🏆 O Reino das Marés está salvo!',
-  'Luma derrotou o Lorde Vórtex Supremo, os 60 Cristais voltaram ao farol e a maré subiu de novo. Obrigado por jogar! 🦊🌊'+(player.shells?' 🐚 '+player.shells+' conchas coletadas na última fase.':''),
+  'Luma derrotou o Lorde Vórtex Supremo, os 50 Cristais voltaram ao farol e a maré subiu de novo. Obrigado por jogar! 🦊🌊'+(player.shells?' 🐚 '+player.shells+' conchas coletadas na última fase.':''),
   [['Jogar de novo','',()=>startLevel(0)],['🎬 Ver a animação de novo','alt',startFinale],['Menu','blue',toMenu]]);
 }
 function finaleCrystalPos(i){
@@ -3026,9 +3144,9 @@ function buildMenu(){
  $('btnPlay').textContent=save.done.length?'▶ Continuar · Cap. '+(Math.floor(cont/5)+1)+' Fase '+(cont%5+1)+' de 5':'▶ Jogar';
  document.querySelectorAll('#diffRow .diffBtn').forEach(b=>
   b.classList.toggle('sel',b.dataset.diff===save.difficulty));
- $('saveInfo').textContent='💾 Salvamento automático neste aparelho · '+save.done.filter(i=>i<TOTAL_LEVELS).length+'/100 fases concluídas · dificuldade '+diff().label+
-  ' · 🦊×'+save.lives+' vidas · ❤️×'+save.maxHearts+' corações · 💛 '+(save.yellowHearts%100)+'/100 para +1 vida · 🐚 '+save.totalShells+' conchas no total ('+(100-save.totalShells%100)+' para +1 vida) · 💬 '+save.talked.length+'/120 conversas · 🔮 '+save.done.filter(i=>i>=TOTAL_LEVELS).length+'/4 secretas';
- for(let ch=0;ch<20;ch++){
+ $('saveInfo').textContent='💾 Salvamento automático neste aparelho · '+save.done.filter(i=>i<TOTAL_LEVELS).length+'/50 fases concluídas · dificuldade '+diff().label+
+  ' · 🦊×'+save.lives+' vidas · ❤️×'+save.maxHearts+' corações · 💛 '+(save.yellowHearts%100)+'/100 para +1 vida · 🐚 '+save.totalShells+' conchas no total ('+(100-save.totalShells%100)+' para +1 vida) · 💬 '+save.talked.length+'/100 conversas · 🔮 '+save.done.filter(i=>i>=TOTAL_LEVELS).length+'/4 secretas';
+ for(let ch=0;ch<10;ch++){
   const first=ch*5,lockedCh=first+1>save.unlocked;
   const doneCh=[0,1,2,3,4].every(i=>save.done.includes(first+i));
   const card=document.createElement('div');
@@ -3037,9 +3155,9 @@ function buildMenu(){
   const node=document.createElement('div');node.className='mapNode';
   node.textContent=lockedCh?'🔒':(doneCh?'💎':ch+1);card.appendChild(node);
   const title=document.createElement('div');title.className='mapTitle';
-  title.innerHTML='Capítulo '+(ch+1)+' · '+CHAPTER_NAMES[ch]+
-   (CHAPTER_NAMES[ch]!==WORLDS[ch%4].name?' <small>('+WORLDS[ch%4].name+')</small>':'')+(doneCh?' <small>· concluído ✓</small>':'')+
-   '<br><small>⚔️ Chefe: '+LEVELS[first+4].boss+'</small>';
+  title.innerHTML='Capítulo '+(ch+1)+' · '+CHAPTER_NAMES[ch]+' 💪'+
+   (CHAPTER_NAMES[ch]!==WORLDS[CHAPTER_WORLDS[ch]].name?' <small>('+WORLDS[CHAPTER_WORLDS[ch]].name+')</small>':'')+(doneCh?' <small>· concluído ✓</small>':'')+
+   '<br><small>⚔️ Chefe: '+LEVELS[first+4].boss+' · fases longas e fortes</small>';
   card.appendChild(title);
   const grid=document.createElement('div');grid.className='mapPhases';
   for(let i=0;i<5;i++){const idx=first+i,b=document.createElement('button');
@@ -3054,7 +3172,7 @@ function buildMenu(){
  {const card=document.createElement('div');card.className='mapChapter mapSecret';
   const node=document.createElement('div');node.className='mapNode';node.textContent='🔮';card.appendChild(node);
   const title=document.createElement('div');title.className='mapTitle';
-  title.innerHTML='Fases Secretas <small>· vença os chefes dos capítulos 5, 10, 15 e 20 para abrir · +1 vida na 1ª conclusão</small>';
+  title.innerHTML='Fases Secretas <small>· vença os chefes dos capítulos 2, 5, 7 e 10 para abrir · +1 vida na 1ª conclusão</small>';
   card.appendChild(title);
   const grid=document.createElement('div');grid.className='mapSecretPhases';
   SECRET_DEFS.forEach((sd,i)=>{const idx=TOTAL_LEVELS+i,open=secretUnlocked(i);
@@ -3070,7 +3188,7 @@ document.querySelectorAll('#diffRow .diffBtn').forEach(b=>{
   toast('🎚️ Dificuldade: '+diff().label);};});
 function restartFromZero(){
  if(!confirm('Recomeçar do zero? Todo o progresso (capítulos e fases concluídas) será apagado e a aventura volta ao capítulo 1, com a animação da história.'))return;
- save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:1,talked:[],totalShells:0};
+ save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:1,v36:1,talked:[],totalShells:0};
  persist();introSeen=false;
  try{localStorage.removeItem('luma2d-intro-seen');}catch(e){}
  audio();buildMenu();startIntro(0);}
@@ -3078,7 +3196,7 @@ $('btnRestartZero').onclick=restartFromZero;
 $('btnRestartZeroPause').onclick=restartFromZero;
 $('btnResetSave').onclick=()=>{
  if(confirm('Apagar o salvamento? Você volta ao capítulo 1.')){
-  save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:1,talked:[],totalShells:0};
+  save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:1,v36:1,talked:[],totalShells:0};
   persist();buildMenu();toast('💾 Salvamento apagado');}};
 
 
@@ -3686,7 +3804,7 @@ function damageBoss(n){const b=L.boss;if(!b||b.dead||b.invuln>0)return;
   shots=[];L.crystal={x:b.x+b.w/2,y:388,ph:0};
   /* chefe vencido = +1 coração de vida (uma vez por capítulo) */
   if(!save.bossHeartChapters.includes(b.chapter)){
-   save.bossHeartChapters.push(b.chapter);save.maxHearts=clamp(save.maxHearts+1,3,23);
+   save.bossHeartChapters.push(b.chapter);save.maxHearts=clamp(save.maxHearts+1,3,13);
    player.hearts=Math.min(save.maxHearts,player.hearts+1);persist();
    floater(b.x+b.w/2,b.y-34,'❤️ +1 CORAÇÃO DE VIDA!','#ff8aa0');sfx('power');
    toast('🏆 Chefe vencido! +1 ❤️ — agora são '+save.maxHearts+' corações · 💎 pegue o Cristal!');}
@@ -3718,7 +3836,7 @@ const BOSS_ATTACKS={
 function bossShoot(b,vx,vy,kind,grav){shots.push({x:b.x+b.w/2+b.face*46,y:b.y+42,vx,vy,kind:kind||'shot',grav:grav||0,life:3});}
 function updateBoss(dt){const b=L.boss,p=player;b.ph+=dt*3;b.invuln=Math.max(0,b.invuln-dt);b.flash=Math.max(0,b.flash-dt);
  b.face=p.x<b.x?-1:1;b.timer-=dt;
- const ch=b.chapter%4+Math.floor(b.chapter/4)*.6,spdScale=(1+ch*.16)*(b.enraged?1.22:1)*diff().bossSpd;
+ const ch=b.chapter%4+Math.floor(b.chapter/4)*.6,spdScale=(1.10+b.chapter*.05)*(b.enraged?1.22:1)*diff().bossSpd; /* v36: ataques mais rápidos */
  const groundY=460-b.h,dist=p.x-b.x,dir=dist<0?-1:1;
  const tired=()=>{b.state='tired';b.timer=Math.max(.42,.98-ch*.13-(b.enraged?.16:0));b.vx=0;b.vy=0;};
  if(b.state==='enter'){b.x+=(L.arenaX+760-b.x)*dt*1.6;
@@ -4535,7 +4653,7 @@ function drawFinale(W){
   ['🌳 Floresta Lumina','Luma atravessou a floresta sem desistir'],
   ['💎 Caverna do Eco','Nem a escuridão apagou a coragem dela'],
   ['🏰 Castelo da Névoa','O Lorde Vórtex fugiu para longe'],
-  ['🏆 O Reino das Marés está salvo!','Os 60 Cristais voltaram ao farol — a maré subiu de novo!']][scene];
+  ['🏆 O Reino das Marés está salvo!','Os 50 Cristais voltaram ao farol — a maré subiu de novo!']][scene];
  const fade=Math.min(1,sceneT/.45,(4-sceneT)/.45);
  const bw=Math.min(VIEW.w-32,660),bx=(VIEW.w-bw)/2;
  const sf=scaleF(),capY=clamp((16-(VH-VIEW.h*sf)/2)/sf,-190,24);
@@ -4557,11 +4675,12 @@ function drawFinale(W){
    (ombro/cotovelo/patinha, quadril/joelho/patinha), lenço fluindo,
    orelhas com atraso de movimento e poses de vitória. */
 let lumaPose='none',lumaPoseT=0,lumaRot=0;
+function seatedScale(){const p=player;const seated=state==='play'&&(!!p.seated||!!(typeof L!=='undefined'&&L&&L.special&&['boat','balloon','rails','plane'].includes(L.special.type)));return seated?1.04:1.2;}
 function drawLuma(){
  const p=player;
  ctx.globalAlpha=1; /* v33: nunca herda transparência de outro desenho */
  if(p.invuln>0&&Math.floor(time*14)%2===0&&state==='play')ctx.globalAlpha=.55;
- ctx.save();ctx.translate(p.x+p.w/2,p.y+p.h/2);ctx.rotate(lumaRot||0);ctx.scale(p.face,1);
+ ctx.save();ctx.translate(p.x+p.w/2,p.y+p.h/2);ctx.rotate(lumaRot||0);const lumaScale=seatedScale();ctx.scale(p.face*lumaScale,lumaScale); /* v35: Luma maior e heroica, como na arte */
  if(p.crouch&&(state==='play'||state==='bonus')){ctx.translate(0,9);ctx.scale(1.1,.7);}
  const speed=Math.abs(p.vx);
  /* sentada dentro dos veículos abertos (barco/balão/trilhos/avião):
@@ -4584,9 +4703,9 @@ function drawLuma(){
  const tailCols=['#c85a0e','#e8741a','#f58a2a','#ffa03c','#fff3e0'];
  for(let i=0;i<5;i++){
   ctx.strokeStyle=tailCols[i];ctx.lineCap='round';
-  ctx.lineWidth=15-i*2.1;
+  ctx.lineWidth=19-i*2.6;
   ctx.beginPath();ctx.moveTo(0,0);
-  ctx.quadraticCurveTo(-20-i*2,-13+i*3.4,-40+i*1.5,-2+i*4.6+Math.sin(time*5+i)*2);
+  ctx.quadraticCurveTo(-26-i*2.4,-18+i*4,-54+i*1.8,-4+i*5.4+Math.sin(time*5+i)*2.4);
   ctx.stroke();}
  ctx.strokeStyle='rgba(160,70,10,.35)';ctx.lineWidth=1.6;
  for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(-8-i*5,-6+i*2.4);
@@ -4719,6 +4838,19 @@ function drawLuma(){
   ctx.fillStyle='#5d3410';rr(-21,10,17,6,3);ctx.fill();
   ctx.fillStyle='#2ee6d6';ctx.beginPath();ctx.moveTo(-12.5,13);ctx.lineTo(-8,19);ctx.lineTo(-12.5,25);ctx.lineTo(-17,19);ctx.closePath();ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.9)';circ(-14,17,1.6);}
+ /* v35: saia em camadas da guardiã + ombreira + pingente de cristal */
+ {ctx.fillStyle='#14507e';ctx.beginPath();ctx.moveTo(-16,16);
+  for(let i=0;i<5;i++)ctx.quadraticCurveTo(-13+i*7.5,24+(i%2)*4,-9+i*7.5,17);
+  ctx.lineTo(18,22);ctx.quadraticCurveTo(4,30,-8,27);ctx.quadraticCurveTo(-16,25,-16,16);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(46,196,182,.85)';ctx.beginPath();ctx.moveTo(-14,20);
+  for(let i=0;i<4;i++)ctx.quadraticCurveTo(-10+i*8,26,-6+i*8,21);
+  ctx.lineTo(16,24);ctx.quadraticCurveTo(2,30,-8,27);ctx.quadraticCurveTo(-14,25,-14,20);ctx.closePath();ctx.fill();
+  const pg=ctx.createLinearGradient(6,-16,16,-4);pg.addColorStop(0,'#c8a24a');pg.addColorStop(1,'#7a5a1e');
+  ctx.fillStyle=pg;ctx.beginPath();ctx.ellipse(11,-10,9,6.5,-.5,0,6.29);ctx.fill();
+  ctx.fillStyle='#2ee6d6';circ(13,-11,2.6);
+  ctx.strokeStyle='#7a4a26';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-2,-13);ctx.quadraticCurveTo(4,-6,8,-4);ctx.stroke();
+  ctx.fillStyle='#2ee6d6';ctx.beginPath();ctx.moveTo(8,-6);ctx.lineTo(11.5,0);ctx.lineTo(8,5);ctx.lineTo(4.5,0);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.95)';circ(6.8,-2,1.3);}
  /* ---------- echarpe: fluindo ou ABERTO como asa ao planar ---------- */
  if(gliding){
   /* o echarpe vira uma asa larga sobre a Luma, segurada pelas
@@ -4754,22 +4886,28 @@ function drawLuma(){
   ctx.quadraticCurveTo(0,-55, -44,-50-fl);ctx.closePath();ctx.fill();
  }else{
   const flow=run?1:air?.7:.35;
-  ctx.strokeStyle='#1595a3';ctx.lineCap='round';
-  let lx=-9,ly=-9;
-  for(let i=0;i<3;i++){
-   const nx=lx-6-flow*2.2,ny=ly+4.4+Math.sin(time*7-i*1.35)*(3+flow*3.6)+i*1.6;
-   ctx.lineWidth=7.6-i*1.6;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(nx,ny);ctx.stroke();
-   lx=nx;ly=ny;}
+  /* v35: echarpe longo e largo fluindo, com ondas como na arte */
+  let lx=-9,ly=-5;for(const pass of[0,1]){lx=-9;ly=-10+pass*5;
+   ctx.strokeStyle=pass?'#0d6e7e':'#1595a3';ctx.lineCap='round';
+   for(let i=0;i<4;i++){
+    const nx=lx-9-flow*3.4,ny=ly+5.2+Math.sin(time*7-i*1.35+pass)*(3.6+flow*4.2)+i*2;
+    ctx.lineWidth=10.5-i*1.9-pass*2;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(nx,ny);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.7;
+    ctx.beginPath();ctx.moveTo(lx-2,ly-2);ctx.quadraticCurveTo((lx+nx)/2,(ly+ny)/2-4,nx+2,ny-2);ctx.stroke();
+    ctx.strokeStyle=pass?'#0d6e7e':'#1595a3';lx=nx;ly=ny;}}
   ctx.fillStyle='#2ec4b6';ell(lx,ly,5.4,3.8);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(lx-4,ly);ctx.quadraticCurveTo(lx,ly-3,lx+4,ly);ctx.stroke();
  }
  /* braço da frente */
  limb(9,-2,(9+nearPaw[0])/2+5,(-2+nearPaw[1])/2+nearElbowLift,nearPaw[0],nearPaw[1],9.2,'#f58a2a','#fff3e0');
+ /* v35: luvas marrons de guardiã nas patinhas */
+ for(const pw of[farPaw,nearPaw]){ctx.fillStyle='#6e451f';ell(pw[0],pw[1],7.6,6.2);
+  ctx.fillStyle='#1595a3';ell(pw[0]-2,pw[1]-4,5.6,2.6);}
  if((p.punchT||0)>0){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;ctx.lineCap='round';
   for(let i=-1;i<2;i++){ctx.beginPath();ctx.moveTo(nearPaw[0]-16,nearPaw[1]+i*8);ctx.lineTo(nearPaw[0]-30,nearPaw[1]+i*10);ctx.stroke();}
   ctx.fillStyle='#fff3e0';circ(nearPaw[0]+4,nearPaw[1],8);}
  /* ---------- cabeça ---------- */
  const headTilt=(run?swing*.05:Math.sin(time*2.4)*.03)+(lumaPose==='bow'?.22:0);
- ctx.save();ctx.translate(1,-19);ctx.rotate(headTilt);
+ ctx.save();ctx.translate(1,-21);ctx.rotate(headTilt);ctx.scale(1.14,1.14); /* v35: cabeça maior, fofa e expressiva */
  /* orelhas com pelo interno e atraso */
  const earLag=Math.sin((run?ph:time*2.6)-.9)*(run?.13:.05)+(air?clamp(p.vy/900,-.16,.2):0);
  for(const sd of[-1,1]){
@@ -4819,7 +4957,12 @@ function drawLuma(){
  const smile=(lumaPose!=='none'||run)?.9:.55;
  ctx.beginPath();ctx.moveTo(15,8);ctx.quadraticCurveTo(13,11.4,9,11.8);
  ctx.quadraticCurveTo(6,11.9,4.6,10.4-smile);ctx.stroke();
- /* olho âmbar realista */
+ /* v35: topete felpudo, bochecha rosada e cílios */
+ ctx.fillStyle='#f58a2a';
+ for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-6+i*6,-16);
+  ctx.quadraticCurveTo(-3+i*6,-26-i*1.5,3+i*5,-17);ctx.quadraticCurveTo(-1+i*5,-14,-6+i*6,-16);ctx.closePath();ctx.fill();}
+ ctx.fillStyle='rgba(255,138,160,.55)';ell(-7,7,5.4,3.4);
+ /* olho verde-azulado grande e brilhante */
  const blink=(time%3.7)>3.58?.12:1;
  ctx.fillStyle='#fffdf6';ell(6,-6,6.6,7.4*blink);
  if(blink>.4){
@@ -4827,7 +4970,10 @@ function drawLuma(){
   ig.addColorStop(0,'#5ff2e0');ig.addColorStop(.62,'#1595a3');ig.addColorStop(1,'#0a4a5e'); /* olhos verde-azulados da arte */
   ctx.fillStyle=ig;ell(7.4,-6,3.9,4.9);
   ctx.fillStyle='#1c1208';ell(7.9,-6,2.1,3.4);
-  ctx.fillStyle='#fff';circ(9,-8.6,1.55);circ(6.2,-3.6,.8);}
+  ctx.fillStyle='#fff';circ(9,-8.6,1.55);circ(6.2,-3.6,.8);
+  ctx.strokeStyle='#5d3410';ctx.lineWidth=1.8;ctx.lineCap='round';
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(10.5,-11+i*2.6);ctx.lineTo(14.5,-13+i*3);ctx.stroke();}
+  ctx.beginPath();ctx.moveTo(1,-12.4);ctx.quadraticCurveTo(6,-15,11,-12.6);ctx.stroke();}
  ctx.strokeStyle='#7a3a08';ctx.lineWidth=2.1;
  ctx.beginPath();ctx.arc(6,-6.4,6.7,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
  ctx.beginPath();ctx.moveTo(11.8,-10.6);ctx.lineTo(14.6,-12.4);ctx.stroke();
