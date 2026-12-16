@@ -1171,11 +1171,11 @@ function updateSpecial(dt){
    /* descendo (slope>0) pega velocidade; subindo perde */
    sp.speed=clamp(sp.speed+tr.slope*1050*dt,335,690);
    p.y=tr.y-p.h;p.vy=0;
-   if(p.jbuf>0){p.vy=-1025;p.jbuf=0;p.onGround=false;sfx('jump');
+   if(p.jbuf>0){p.vy=-735 /* v25: pulo dos trilhos mais baixo (antes -1025) */;p.jbuf=0;p.onGround=false;sfx('jump');
     burst(p.x+18,p.y+p.h,'#ffd94d',10,120);}
   }else{
    p.coyote=(p.coyote||0)-dt;
-   if(p.jbuf>0&&p.coyote>0){p.vy=-1025;p.jbuf=0;p.coyote=0;sfx('jump');
+   if(p.jbuf>0&&p.coyote>0){p.vy=-735 /* v25: pulo dos trilhos mais baixo (antes -1025) */;p.jbuf=0;p.coyote=0;sfx('jump');
     burst(p.x+18,p.y+p.h,'#ffd94d',10,120);}
    p.vy=Math.min(p.vy+1650*dt,1020);p.y+=p.vy*dt;p.onGround=false;
    if(tr&&p.vy>=-320&&p.y+p.h>=tr.y-6&&p.y+p.h<tr.y+185){
@@ -1242,7 +1242,7 @@ function updateSpecial(dt){
    o.hit=true;o.dead=true;sfx('stomp');gainEnergy(16);
    burst(o.x,oy,o.kind==='rock'?'#c8cfd8':'#ffd94d',22,220);
    floater(o.x,oy-o.r-8,o.kind==='rock'?'💥 Pedra quebrada!':'💥 Inimigo derrotado!','#ffd94d');
-   p.vy=sp.type==='rails'||sp.type==='boat'?-640:-400;p.onGround=false;
+   p.vy=sp.type==='rails'?-520:sp.type==='boat'?-640:-400; /* v25: quique nos trilhos também mais baixo */p.onGround=false;
    continue;}
   if(dx*dx/(rr2*rr2*1.35)+dy*dy/(rr2*rr2)<1){
    o.hit=true;hurtPlayer(o.x);
