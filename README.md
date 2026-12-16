@@ -1,6 +1,15 @@
-# Luma e o Reino das Marés — Versão 13 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 14 (2D) · JWJ Produções
 
-Jogo de plataforma **2D com gráficos bonitos e vivos** (Canvas, sem bibliotecas externas), original, em português, jogável no celular (**vertical ou deitado**) e no computador.
+Jogo de plataforma **2D com gráficos bonitos e vivos** (Canvas, sem bibliotecas externas), original, em português, jogável no celular (**a tela acompanha o aparelho automaticamente**) e no computador.
+
+## Novidades da Versão 14
+- ⬇️ **Sem seta para baixo** — o botão ▼ e o comando de abaixar saíram do jogo.
+- 📱 **Sem opção de tela** — saiu o menu 📱 TELA (Vertical/Deitada/Automática) e o botão 📱: agora a tela **acompanha o celular automaticamente** pela rotação/bússola do aparelho — em pé fica em pé, deitado fica larga.
+- 🗺️ **5 fases por capítulo (100 fases)** — em cada capítulo: **1** fase normal · **2** especial de trilhos · **3** especial de avião · **4** especial surpresa · **5** chefe. O mapa mostra as 5 fases de cada capítulo. Quem já jogava mantém o progresso (fases normais e chefes vencidos continuam marcados; as especiais novas entram desbloqueadas onde ele já tinha passado).
+- 🛤️ **Corrida nos trilhos da caverna** — a Luma corre de carrinho subindo e descendo; **descendo pega mais velocidade**, subindo perde. Quando o **trilho acaba**, precisa **pular para o próximo trilho** (placa ↗ avisa o fim). ◀ freia, ▶ acelera; desvie das pedras e morcegos. Cair no vão perde 1 coração e volta ao checkpoint.
+- ✈️ **Fase de avião** — **segure PULAR** para subir e solte para descer, desviando das **nuvens de tempestade** e dos **inimigos voadores** (pássaros e abelhas).
+- ⛵🎈🐠🚀 **Fase surpresa em rodízio** — **barco nas ondas** (pule pedras e minas), **balão das Marés**, **submarino de cristal** (águas-vivas e minas) e **foguete de conchas** (asteroides), um em cada capítulo, rodando.
+- 🏁 Nas fases especiais, uma **barra mostra o % do percurso**; chegar ao fim conclui a fase com a animação de vitória de 7s.
 
 ## Novidades da Versão 13
 - 🎈 **Menos bônus por fase** — agora é **1 balão bônus por fase** (antes eram 3), em posição variada da fase.
@@ -43,9 +52,9 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 
 ## Como jogar
 - **Setas ou A/D** — andar · **Shift** — correr · **Espaço/Z** — pular (segure para pular mais alto)
-- **Seta para baixo ou S** — abaixar (no ar, desce rápido)
+- **Fases especiais:** trilhos/barco — **PULAR** salta (◀ freia, ▶ acelera); avião/balão/submarino/foguete — **segure PULAR** para subir, solte para descer
 - **X** — bolhas (com a Fruta-Estrela) · **P/Esc** — pausa · **M** — som
-- No celular: ◀ ▼ ▶ à esquerda, BOLHA/CORRER/PULAR à direita. Em **📱 TELA** no menu escolha **Vertical** (vista alta, todos os botões cabem), **Deitada** (botões maiores) ou **Automática**; o botão 📱 durante o jogo troca na hora.
+- No celular: ◀ ▶ à esquerda, BOLHA/CORRER/PULAR à direita. A tela acompanha o celular automaticamente (em pé/deitado), sem opção para escolher.
 
 ## Arquivos
 - `index.html` — o jogo inteiro (HTML, CSS, Canvas 2D e WebAudio procedural)
@@ -55,5 +64,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma 1 bonus sem texto topo vertical acompanha` → **Push origin**.
-3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 13** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
+2. No GitHub Desktop: commit `Luma 5 fases trilhos aviao sem seta sem opcao tela` → **Push origin**.
+3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 14** e o selo **JWJ Produções** na tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).

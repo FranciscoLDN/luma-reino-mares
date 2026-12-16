@@ -1,7 +1,7 @@
 {
   "name": "Luma e o Reino das Marés",
   "short_name": "Luma Marés",
-  "description": "JWJ Produções — plataforma 2D original: 20 capítulos, 60 fases, mapa, dificuldade, salvamento automático, balões bônus e chefe no fim de cada capítulo.",
+  "description": "JWJ Produções — plataforma 2D original: 20 capítulos, 100 fases (5 por capítulo: normal, trilhos da caverna, avião, surpresa e chefe), mapa, salvamento automático e balões bônus.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

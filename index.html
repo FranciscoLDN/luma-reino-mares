@@ -53,9 +53,9 @@
   .mapChapter.lockedCh .mapNode{background:linear-gradient(180deg,#8a979e,#5d6a72)}
   .mapTitle{font-weight:900;font-size:15px}
   .mapTitle small{opacity:.85;font-weight:700}
-  .mapPhases{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+  .mapPhases{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
   @media (orientation:portrait){.mapChapter:nth-child(even){margin-left:12px}.mapChapter:nth-child(odd){margin-right:12px}
-   .mapPhases{grid-template-columns:1fr 1fr 1fr}.lv{font-size:15px}.lv small{font-size:9.5px}}
+   .mapPhases{grid-template-columns:repeat(5,1fr);gap:5px}.lv{font-size:14px}.lv small{font-size:8.5px}}
   .how{font-size:13.5px;line-height:1.65;opacity:.96}
   .foot{font-size:11.5px;opacity:.75;margin-top:12px}
   #touch{position:fixed;inset:auto 0 0 0;z-index:6;display:none;justify-content:space-between;align-items:flex-end;padding:0 14px calc(14px + env(safe-area-inset-bottom));pointer-events:none}
@@ -75,7 +75,7 @@
     #stageLabel{top:calc(64px + env(safe-area-inset-top));width:94vw}
     #stageLabel .nm{font-size:13.5px}
     #hud .box{font-size:15px}
-    /* vertical: todos os botões (incl. ABAIXAR) cabem sem apertar */
+    /* celular em pé: botões cabem sem apertar */
     #touch{padding:0 8px calc(12px + env(safe-area-inset-bottom))}
     .tgroup{gap:6px}
     .tbtn{width:54px;height:54px;font-size:21px}
@@ -108,7 +108,6 @@
 <div id="hud" class="hidden">
   <div class="box" id="hudLeft">❤️❤️❤️ &nbsp;🐚 0</div>
   <div id="hudBtns">
-    <button class="iconBtn" id="btnView" title="Tela: vertical / deitada / automática">📱</button>
     <button class="iconBtn" id="btnSound" title="Som (M)">🔊</button>
     <button class="iconBtn" id="btnPause" title="Pausa (P)">⏸️</button>
   </div>
@@ -125,7 +124,6 @@
 <div id="touch">
   <div class="tgroup">
     <button class="tbtn" id="tLeft">◀</button>
-    <button class="tbtn" id="tDown" title="Abaixar">▼</button>
     <button class="tbtn" id="tRight">▶</button>
   </div>
   <div class="tgroup">
@@ -139,7 +137,7 @@
   <div class="panel">
     <span class="badge">JWJ Produções</span>
     <h1>🦊 Luma e o<br>Reino das <span class="gold">Marés</span></h1>
-    <p class="sub">O Lorde Vórtex roubou os <b>Cristais da Maré</b> e o mar começou a recuar. Atravesse <b>20 capítulos</b> (60 fases) — praia, floresta, caverna e castelo se alternando, cada vez mais difíceis — subindo e descendo pelas fases. <b>Um chefe guarda o fim de cada capítulo</b>, cada um com um ataque diferente!</p>
+    <p class="sub">O Lorde Vórtex roubou os <b>Cristais da Maré</b> e o mar começou a recuar. Atravesse <b>20 capítulos</b> (<b>100 fases — 5 por capítulo</b>) — praia, floresta, caverna e castelo se alternando, cada vez mais difíceis. Em cada capítulo tem <b>fase especial de corrida nos trilhos da caverna</b> 🛤️, <b>fase de avião entre as nuvens</b> ✈️ e outra surpresa (barco, balão, submarino ou foguete). <b>Um chefe guarda o fim de cada capítulo</b>, cada um com um ataque diferente!</p>
     <button class="btn" id="btnPlay">▶ Jogar</button>
     <button class="btn alt" id="btnHow">Como jogar</button>
     <button class="btn blue" id="btnRestartZero">🔄 Recomeçar do zero</button>
@@ -151,17 +149,11 @@
       <button class="diffBtn" data-diff="medio">🦊 Médio</button>
       <button class="diffBtn" data-diff="dificil">🔥 Difícil</button>
     </div>
-    <div class="worldTag">📱 TELA</div>
-    <div class="diffRow" id="viewRow">
-      <button class="diffBtn" data-view="auto">🔄 Automática</button>
-      <button class="diffBtn" data-view="vertical">📱 Vertical</button>
-      <button class="diffBtn" data-view="horizontal">📺 Deitada</button>
-    </div>
     <div id="saveInfo"></div>
     <div class="worldTag">🗺️ MAPA DOS 20 CAPÍTULOS</div>
     <div id="levels" class="mapWrap"></div>
     <button class="diffBtn" id="btnResetSave" style="font-size:12px;opacity:.85">🗑️ Apagar salvamento</button>
-    <p class="foot">20 capítulos · 60 fases · mapa 🗺️ · dificuldade 🎚️ · salvamento automático 💾 · abaixar ▼ · balões bônus 🎈 · tela vertical 📱 · história de 15s 🎬 · capítulo 10s 🏆 · vidas 🦊 · Versão 13</p>
+    <p class="foot">20 capítulos · 100 fases (5 por capítulo) · trilhos 🛤️ · avião ✈️ · barco/balão/submarino/foguete · mapa 🗺️ · balões bônus 🎈 · história de 15s 🎬 · capítulo 10s 🏆 · vidas 🦊 · Versão 14</p>
   </div>
 </div>
 
@@ -170,7 +162,9 @@
     <h1 style="font-size:clamp(24px,5vw,38px)">Como jogar</h1>
     <p class="how">
       🏃 <b>Setas ou A/D</b> andam · <b>Shift</b> corre<br>
-      ⬇️ <b>Seta para baixo ou S</b> (botão <b>▼</b> no celular) <b>abaixa</b> — passa por baixo de inimigos voadores e tiros; no ar, desce rápido<br>
+      🛤️ <b>Fase especial de trilhos:</b> a Luma corre de carrinho pela caverna, subindo e descendo — <b>descendo ela pega mais velocidade</b>! Quando o trilho <b>acaba</b>, aperte <b>PULAR</b> para voar até o próximo trilho. ◀ freia · ▶ acelera<br>
+      ✈️ <b>Fase de avião:</b> <b>segure PULAR</b> para subir e solte para descer, desviando das <b>nuvens de tempestade</b> e dos <b>inimigos voadores</b><br>
+      ⛵🎈🐠🚀 A outra fase especial de cada capítulo é surpresa: <b>barco nas ondas</b> (pule as pedras e minas), <b>balão</b> e <b>submarino</b> (segure PULAR para subir) ou <b>foguete</b> desviando de asteroides<br>
       🎈 <b>Um balão flutuante no céu por fase:</b> pule e <b>estoure o balão</b> para entrar numa <b>fase bônus de 25 segundos</b> — <b>cada bônus é diferente</b> (12 cenários: escada do céu, torre de nuvens, caracol, castelo de balões…), com <b>música própria, mais agitada e acelerada</b> 🎵. Pegue os <b>corações amarelos 💛</b> (recuperam coração) — ao pegar <b>todos</b>, você <b>volta automaticamente</b> para a fase normal. Às vezes aparece um <b>poder diferente</b>: escudo com bolhas, ímã de conchas, pulo duplo ou botas rápidas!<br>
       🦊 <b>Sistema de vidas:</b> você começa com <b>5 vidas</b> e <b>3 corações ❤️</b>. Perder todos os corações custa <b>1 vida</b> e você volta com os corações cheios. A cada <b>100 corações amarelos 💛</b> coletados na aventura, ganha <b>+1 vida</b>; ao <b>vencer o chefe de um capítulo</b>, ganha <b>+1 coração de vida</b> (o total de corações aumenta!)<br>
       🦘 <b>Espaço / Z</b> pula (segure para pular mais alto)<br>
@@ -179,13 +173,13 @@
       🐚 Pegue conchas douradas e bata nos <b>blocos dourados</b> por baixo<br>
       ⭐ A <b>Fruta-Estrela</b> dá escudo e bolhas (tecla <b>X</b>)<br>
       🔔 O sino é o <b>checkpoint</b> · pegue o <b>Cristal da Maré</b> no fim da fase<br>
-      ⚔️ <b>Chefe só no fim de cada capítulo</b> — são <b>20 capítulos (60 fases)</b>, cada chefe ataca de um jeito e fica mais difícil<br>
+      ⚔️ <b>Chefe só no fim de cada capítulo</b> — são <b>20 capítulos (100 fases, 5 por capítulo)</b>, cada chefe ataca de um jeito e fica mais difícil<br>
       🗺️ No <b>mapa</b> da tela inicial você escolhe capítulo e fase já desbloqueados · 🎚️ a <b>dificuldade</b> (Fácil/Médio/Difícil) muda a velocidade dos inimigos e a vida do chefe — as <b>5 vidas e os 3 corações</b> são os mesmos em todas<br>
       💾 O progresso é <b>salvo automaticamente</b> neste aparelho — feche e volte quando quiser, o botão Continuar te leva de volta; para apagar tudo e voltar ao capítulo 1, toque em <b>🔄 Recomeçar do zero</b> no menu (pede confirmação)<br>
       🎬 Na <b>primeira vez</b> que você jogar, rola a <b>animação da história (15 segundos)</b> — depois ela não repete; para rever, toque em <b>🎬 História</b> no menu<br>
       🎉 Ao concluir <b>cada fase</b> rola uma <b>animação de vitória diferente, de 7 segundos</b>; ao vencer o <b>chefe e fechar um capítulo</b>, rola uma <b>animação mágica de 10 segundos</b>: a cena da vitória sobre o chefe (diferente em cada capítulo) e a Luma seguindo o caminho encantado até o próximo capítulo (dá para pular depois de 1,5s)<br>
       🌀 <b>Cada fase é diferente e sobe e desce</b> como uma trilha viva: jangadas e elevadores que se movem, plataformas que somem e voltam, portais de espelho e até vento na Torre do Vórtex!<br>
-      📱 No celular: botões na tela — <b>com o celular em pé, a tela fica vertical e acompanha o aparelho</b>; deitado, a vista fica larga. Em <b>📱 TELA</b> no menu dá para escolher <b>Vertical</b>, <b>Deitada</b> ou <b>Automática</b> (segue o celular). Durante o jogo, o botão <b>📱</b> no canto da tela troca na hora
+      📱 No celular: botões na tela ◀ ▶ à esquerda, BOLHA/CORRER/PULAR à direita. A tela <b>acompanha o celular automaticamente</b>: em pé ela fica em pé, deitado ela fica larga — sem precisar escolher nada
     </p>
     <button class="btn blue" id="btnBack">Voltar</button>
   </div>
@@ -213,41 +207,39 @@
 "use strict";
 /* ============================================================
    LUMA E O REINO DAS MARÉS — plataforma 2D (Canvas, sem libs)
-   20 capítulos / 60 fases que SOBEM E DESCEM · mapa · dificuldade · salvamento ·
+   20 capítulos / 100 fases (5 por capítulo) que SOBEM E DESCEM · mapa · salvamento ·
    chefe SÓ no fim de cada capítulo, cada um com ataque próprio e mais difícil ·
    Luma realista (braços/pernas articulados) · vitória de 7s por fase · capítulo de 10s mágico (chefe + caminho) ·
    12 trilhas bonitas (acordes + melodia macia com eco) · pulo na fase bônus · tela vertical explícita 📱
    v12: som de pulo suave · 12 fases bônus diferentes c/ música agitada · volta ao pegar todos os 💛 ·
    sistema de vidas: 5 vidas + 3 corações · 100 💛 = +1 vida · chefe vencido = +1 coração
-   v13: 1 balão bônus por fase (antes 3) · sem texto de capítulo/fase no topo ·
-   tela vertical acompanha o celular em pé (rotação detectada de verdade)
+   v13: 1 balão bônus por fase (antes 3) · sem texto de capítulo/fase no topo
+   v14: sem seta para baixo (sem abaixar) · SEM opção de tela: a tela acompanha
+   o celular automaticamente (bússola/rotação) · 5 fases por capítulo (100):
+   normal + corrida nos trilhos da caverna (trilho acaba = pular p/ próximo,
+   descendo pega velocidade) + avião desviando de nuvens/inimigos voadores +
+   surpresa (barco/balão/submarino/foguete) + chefe
    ============================================================ */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 let VW=960,VH=540,DPR=1;
 let VIEW={w:960,h:540};
-let viewMode='auto'; /* 'auto' | 'vertical' | 'horizontal' — opção explícita 📱 */
-try{const vm=localStorage.getItem('luma2d-view');if(vm==='vertical'||vm==='horizontal'||vm==='auto')viewMode=vm;}catch(e){}
+/* SEM opção de tela (pedido do Francisco): a tela acompanha o celular
+   automaticamente pela rotação/bússola do aparelho — em pé fica em pé,
+   deitado fica larga. Vários sinais + conferência periódica, porque o
+   giro nem sempre dispara um resize limpo. */
 let devicePortrait=false,effectiveVertical=false;
 function resize(){
- /* usa a área visível real (visualViewport): no celular, innerWidth/Height
-    podem vir defasados no instante em que ele gira */
  const vv=window.visualViewport;
  VW=Math.round(vv&&vv.width?vv.width:innerWidth);
  VH=Math.round(vv&&vv.height?vv.height:innerHeight);
  DPR=Math.min(devicePixelRatio||1,2);cv.width=VW*DPR;cv.height=VH*DPR;
  const aspect=VW/Math.max(1,VH);
- devicePortrait=aspect<1; /* celular em pé */
- /* o celular em pé MANDA: tela vertical acompanha o aparelho mesmo se a
-    escolha salva era "deitada" (era isso que prendia a vista deitada) */
- effectiveVertical=devicePortrait||viewMode==='vertical'||(viewMode==='auto'&&aspect<1.2);
+ devicePortrait=aspect<1;
+ effectiveVertical=devicePortrait;
  document.body.classList.toggle('force-vertical',effectiveVertical);
  document.body.classList.toggle('device-portrait',devicePortrait);
  if(effectiveVertical){VIEW.w=520;VIEW.h=Math.round(Math.min(960,Math.max(740,520/Math.max(aspect,.42))));}
- else{VIEW.h=540;VIEW.w=Math.max(960,Math.min(1200,540*Math.max(aspect,1.78)));}
- const bv=document.getElementById('btnView');
- if(bv)bv.textContent=effectiveVertical?'📱':(viewMode==='horizontal'?'📺':'🔄');}
-/* girar o celular nem sempre dispara um resize limpo: escuta tudo e
-   reconfere depois que a rotação assenta */
+ else{VIEW.h=540;VIEW.w=Math.max(960,Math.min(1200,540*Math.max(aspect,1.78)));}}
 function resizeSoon(){resize();requestAnimationFrame(resize);
  setTimeout(resize,120);setTimeout(resize,400);}
 addEventListener('resize',resizeSoon);
@@ -256,15 +248,12 @@ if(window.visualViewport)visualViewport.addEventListener('resize',resizeSoon);
 try{const mq=matchMedia('(orientation: portrait)');
  if(mq.addEventListener)mq.addEventListener('change',resizeSoon);
  else if(mq.addListener)mq.addListener(resizeSoon);}catch(e){}
+try{if(screen.orientation&&screen.orientation.addEventListener)
+ screen.orientation.addEventListener('change',resizeSoon);}catch(e){}
+/* bússola/giro: se a orientação mudou e nenhum evento chegou, corrige */
+setInterval(()=>{const p=innerWidth<innerHeight;
+ if(p!==devicePortrait)resizeSoon();},450);
 resize();
-function setViewMode(mode,announce){viewMode=mode;
- try{localStorage.setItem('luma2d-view',mode);}catch(e){}
- resize();
- document.querySelectorAll('#viewRow .diffBtn').forEach(b=>b.classList.toggle('sel',b.dataset.view===mode));
- const bv=$('btnView');if(bv)bv.textContent=effectiveVertical?'📱':(mode==='horizontal'?'📺':'🔄');
- if(announce)toast(mode==='vertical'?(devicePortrait?'📱 Tela VERTICAL — acompanha o celular em pé':'📱 Tela VERTICAL — vire o celular em pé para acompanhar')
-  :mode==='horizontal'?(devicePortrait?'📺 Deitada escolhida — vire o celular deitado; em pé, a tela fica vertical':'📺 Tela DEITADA (vista larga)')
-  :'🔄 Tela automática (segue o celular)');}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 const $=id=>document.getElementById(id);
@@ -276,20 +265,22 @@ const WORLDS=[
  {name:'Caverna do Eco',sky:['#141038','#2c1e63','#4a2a7a'],sun:'#cdb8ff',far:'#241a52',mid:'#37236e',dirt:'#4a3a72',dirt2:'#382b58',top:'#7a63c8',top2:'#5d47a8',accent:'#4de8ff',water:'#2743a8'},
  {name:'Castelo da Névoa',sky:['#3a2a6e','#8a4a8f','#ffb37a'],sun:'#ffd9a0',far:'#4a3577',mid:'#33255c',dirt:'#5a4a7a',dirt2:'#463a63',top:'#9a86c8',top2:'#7a68ab',accent:'#ff5a7a',water:'#3a2a6e'},
 ];
-const LEVELS=[
- {name:'Areia Dourada',boss:null,kind:null,icon:'🏖️',mech:'Praia tranquila para aprender'},
- {name:'Farol Quebrado',boss:null,kind:null,icon:'🗼',mech:'Subida pelas pedras do farol'},
- {name:'Maré Baixa',boss:'Capitão Tubarão',kind:'shark',icon:'🌊',mech:'Pulando de ilha em ilha'},
- {name:'Trilha dos Cogumelos',boss:null,kind:null,icon:'🍄',mech:'Quique nos cogumelos gigantes'},
- {name:'Rio de Luz',boss:null,kind:null,icon:'🛶',mech:'Atravesse nas jangadas do rio'},
- {name:'Copa Antiga',boss:'Guardião da Copa',kind:'owl',icon:'🌳',mech:'Pelos galhos da árvore gigante'},
- {name:'Eco Profundo',boss:null,kind:null,icon:'🔊',mech:'Plataformas do eco somem e voltam'},
- {name:'Lago de Cristal',boss:null,kind:null,icon:'💎',mech:'Elevadores de cristal sobre o lago'},
- {name:'Abismo Sussurrante',boss:'Aranha do Abismo',kind:'spider',icon:'🕳️',mech:'Pilares estreitos sobre o abismo'},
- {name:'Muralha da Névoa',boss:null,kind:null,icon:'🏰',mech:'Escalando a muralha do castelo'},
- {name:'Salão dos Espelhos',boss:null,kind:null,icon:'🪞',mech:'Entre nos portais de espelho'},
- {name:'Torre do Vórtex',boss:'Lorde Vórtex',kind:'vortex',icon:'🌪️',mech:'Subida final com vento forte'},
+const BASE_LEVELS=[
+ {name:'Areia Dourada',icon:'🏖️',mech:'Praia tranquila para aprender'},
+ {name:'Farol Quebrado',icon:'🗼',mech:'Subida pelas pedras do farol'},
+ {name:'Maré Baixa',icon:'🌊',mech:'Pulando de ilha em ilha'},
+ {name:'Trilha dos Cogumelos',icon:'🍄',mech:'Quique nos cogumelos gigantes'},
+ {name:'Rio de Luz',icon:'🛶',mech:'Atravesse nas jangadas do rio'},
+ {name:'Copa Antiga',icon:'🌳',mech:'Pelos galhos da árvore gigante'},
+ {name:'Eco Profundo',icon:'🔊',mech:'Plataformas do eco somem e voltam'},
+ {name:'Lago de Cristal',icon:'💎',mech:'Elevadores de cristal sobre o lago'},
+ {name:'Abismo Sussurrante',icon:'🕳️',mech:'Pilares estreitos sobre o abismo'},
+ {name:'Muralha da Névoa',icon:'🏰',mech:'Escalando a muralha do castelo'},
+ {name:'Salão dos Espelhos',icon:'🪞',mech:'Entre nos portais de espelho'},
+ {name:'Torre do Vórtex',icon:'🌪️',mech:'Subida final com vento forte'},
 ];
+const BASE_BOSSES=['Capitão Tubarão','Guardião da Copa','Aranha do Abismo','Lorde Vórtex'];
+const BOSS_KINDS=['shark','owl','spider','vortex'];
 /* chefe de cada capítulo: ataque próprio, dificuldade crescente */
 const CHAPTER_BOSSES=[
  {attackHint:'mergulha, salta e manda ondas de água'},
@@ -297,8 +288,6 @@ const CHAPTER_BOSSES=[
  {attackHint:'atira teias que prendem, cai do teto e chama aranhinhas'},
  {attackHint:'puxa com o tornado, atira em espiral e teleporta'},
 ];
-/* 20 capítulos = 60 fases: os 12 percursos-base voltam em capítulos
-   novos (outro mundo, outro nome, inimigos e chefe mais fortes) */
 const CHAPTER_NAMES=['Praia das Conchas','Floresta Lumina','Caverna do Eco','Castelo da Névoa',
  'Praia do Amanhecer','Bosque das Lanternas','Gruta dos Sussurros','Fortaleza do Eclipse',
  'Maré de Prata','Jardim Suspenso','Câmara de Âmbar','Salão das Bandeiras',
@@ -317,11 +306,45 @@ const EXTRA_BOSSES=['Tubarão do Amanhecer','Coruja das Lanternas','Aranha Sussu
  'Tubarão de Prata','Guardião Florido','Aranha de Âmbar','Vórtex Real',
  'Tubarão dos Faróis','Coruja Anciã','Aranha do Rio Escuro','Vórtex da Biblioteca',
  'Tubarão dos Ventos','Coruja dos Ecos','Aranha de Vidro','Lorde Vórtex Supremo'];
-for(let ch=4;ch<20;ch++)for(let ph=0;ph<3;ph++){
- const idx=ch*3+ph,base=LEVELS[idx%12];
- LEVELS.push({name:EXTRA_PHASES[ch-4][ph],icon:base.icon,mech:base.mech+' · capítulo '+(ch+1),
-  boss:ph===2?EXTRA_BOSSES[ch-4]:null,kind:ph===2?base.kind:null});}
-const TOTAL_LEVELS=LEVELS.length; /* 60 */
+/* fases especiais (v14): em TODO capítulo —
+   fase 2: corrida nos trilhos da caverna · fase 3: avião entre nuvens ·
+   fase 4: surpresa em rodízio (barco, balão, submarino, foguete) */
+const SPECIAL_INFO={
+ rails:{icon:'🛤️',mech:'Corrida nos trilhos da caverna! Descendo pega velocidade — quando o trilho acabar, PULE para o próximo trilho · ◀ freia ▶ acelera',
+  names:['Trilhos do Eco','Corrida da Caverna','Trilhos de Cristal','Descida da Gruta','Trilhos Sussurrantes','Corrida do Abismo','Trilhos de Âmbar','Descida Maluca']},
+ plane:{icon:'✈️',mech:'Voo de avião! SEGURE PULAR para subir, solte para descer — desvie das nuvens de tempestade e dos inimigos voadores',
+  names:['Voo entre as Nuvens','Céu da Maré','Voo do Amanhecer','Entre Nuvens Bravas','Voo das Gaivotas','Céu de Prata','Voo da Tempestade','Acima do Reino']},
+ boat:{icon:'⛵',mech:'Barco nas ondas! PULE para saltar pedras e minas do mar · ◀ freia ▶ acelera',
+  names:['Barco nas Ondas','Maré Brava','Vela da Luma','Ondas do Amanhecer','Barco dos Faróis']},
+ balloon:{icon:'🎈',mech:'Balão das Marés! SEGURE PULAR para subir, solte para descer — desvie dos pássaros e das nuvens',
+  names:['Balão das Marés','Balão do Amanhecer','Passeio nas Alturas','Balão dos Ventos','Balão Dourado']},
+ sub:{icon:'🐠',mech:'Submarino de cristal! SEGURE PULAR para subir, solte para descer — desvie das águas-vivas e das minas',
+  names:['Submarino de Cristal','Fundo do Mar','Mergulho da Luma','Reino Submerso','Correnteza Profunda']},
+ rocket:{icon:'🚀',mech:'Foguete de conchas! SEGURE PULAR para subir, solte para descer — desvie dos asteroides',
+  names:['Foguete de Conchas','Voo às Estrelas','Órbita da Maré','Foguete da Luma','Entre as Estrelas']},
+};
+const SURPRISE=['boat','balloon','sub','rocket'];
+/* 20 capítulos × 5 fases = 100:
+   1 normal · 2 trilhos · 3 avião · 4 surpresa · 5 chefe */
+const LEVELS=[];
+for(let ch=0;ch<20;ch++){
+ const world=ch%4,rot=Math.floor(ch/4);
+ const oldNames=ch<4?[BASE_LEVELS[world*3].name,BASE_LEVELS[world*3+1].name,BASE_LEVELS[world*3+2].name]:EXTRA_PHASES[ch-4];
+ const bossName=ch<4?BASE_BOSSES[world]:EXTRA_BOSSES[ch-4];
+ const surprise=SURPRISE[ch%4];
+ const mkSpecial=(type)=>({name:SPECIAL_INFO[type].names[ch%SPECIAL_INFO[type].names.length],
+  icon:SPECIAL_INFO[type].icon,mech:SPECIAL_INFO[type].mech,boss:null,kind:null,special:type,layout:world*3});
+ LEVELS.push({name:oldNames[0],icon:BASE_LEVELS[world*3+(rot%2)].icon,
+  mech:BASE_LEVELS[world*3+(rot%2)].mech+(ch>=4?' · capítulo '+(ch+1):''),
+  boss:null,kind:null,special:null,layout:world*3+(rot%2)});
+ LEVELS.push(mkSpecial('rails'));
+ LEVELS.push(mkSpecial('plane'));
+ LEVELS.push(mkSpecial(surprise));
+ LEVELS.push({name:oldNames[2],icon:BASE_LEVELS[world*3+2].icon,
+  mech:BASE_LEVELS[world*3+2].mech+(ch>=4?' · capítulo '+(ch+1):''),
+  boss:bossName,kind:BOSS_KINDS[world],special:null,layout:world*3+2});
+}
+const TOTAL_LEVELS=LEVELS.length; /* 100 */
 const ENEMY_POOL=[['crab','turtle','bee','urchin'],['mushroom','bee','turtle','spider'],['bat','spider','ghost','urchin'],['ghost','bat','spider','mushroom']];
 
 /* ---------------- 12 trilhas bonitas (uma por fase) ----------------
@@ -466,20 +489,33 @@ function scheduleStep(tr,s,t,spb){
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;curTrack=-1;musicList=null;}
 
 /* ---------------- estado / save ---------------- */
-let save={unlocked:1,done:[],difficulty:'medio',lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[]};
+let save={unlocked:1,done:[],difficulty:'medio',lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:0};let persistSoon=false;
 try{const s=JSON.parse(localStorage.getItem('luma2d-save'));
  if(s&&s.unlocked)save=Object.assign(save,s);}catch(e){}
 if(!Array.isArray(save.done))save.done=[];
-save.unlocked=clamp(save.unlocked||1,1,60);
+save.unlocked=clamp(save.unlocked||1,1,100);
+/* migração v13 -> v14: eram 3 fases/capítulo (60), agora são 5 (100).
+   Fase normal e chefe mantêm o lugar; trilhos/avião/surpresa entram
+   antes do chefe já desbloqueados para quem já tinha passado. */
+if(!save.v14){
+ const mapDone=i=>Math.floor(i/3)*5+(i%3===2?4:0);
+ save.done=[...new Set(save.done.filter(i=>i>=0&&i<60&&i%3!==1).map(mapDone))];
+ if(save.unlocked>=60)save.unlocked=100;
+ else if(save.unlocked>1){const o=save.unlocked-1;
+  save.unlocked=Math.floor(o/3)*5+(o%3===2?5:o%3+1);}
+ {const o=clamp(save.lastLevel||0,0,59);
+  save.lastLevel=Math.floor(o/3)*5+(o%3===2?4:o%3);}
+ save.v14=1;persistSoon=true;}
 /* sistema de vidas (v12): 5 vidas + 3 corações; quem já venceu chefes
    antes da v12 já entra com +1 coração por capítulo concluído */
 if(!Array.isArray(save.bossHeartChapters)){
- save.bossHeartChapters=save.done.filter(i=>i%3===2).map(i=>Math.floor(i/3));
+ save.bossHeartChapters=save.done.filter(i=>i%5===4).map(i=>Math.floor(i/5));
  save.maxHearts=3+save.bossHeartChapters.length;}
 save.lives=clamp(Math.floor(save.lives??5),0,99);
 save.maxHearts=clamp(Math.floor(save.maxHearts||3),3,23);
 save.yellowHearts=Math.max(0,Math.floor(save.yellowHearts||0));
 save.bonusCount=Math.max(0,Math.floor(save.bonusCount||0));
+if(persistSoon){try{localStorage.setItem('luma2d-save',JSON.stringify(save));}catch(e){}}
 function persist(){save.updatedAt=new Date().toISOString();
  try{localStorage.setItem('luma2d-save',JSON.stringify(save));}catch(e){}}
 /* 5 vidas + 3 corações em todas as dificuldades; a dificuldade muda
@@ -500,8 +536,448 @@ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('
    praia / subida do farol / ilhas / cogumelos / jangadas / copa /
    plataformas do eco / elevadores de cristal / pilares / muralha /
    portais de espelho / torre com vento. */
+/* ============================================================
+   FASES ESPECIAIS (v14) — 3 em cada capítulo:
+   🛤️ trilhos da caverna: carrinho subindo e descendo, descendo
+      pega velocidade; o trilho ACABA e precisa pular p/ próximo.
+   ✈️ avião: segurar PULAR sobe, soltar desce; desvia de nuvens
+      de tempestade e inimigos voadores.
+   ⛵ barco / 🎈 balão / 🐠 submarino / 🚀 foguete (rodízio).
+   Chegar ao fim do percurso conclui a fase (vitória de 7s).
+   ============================================================ */
+function genSpecial(idx,chapter,world,R){
+ const type=LEVELS[idx].special;
+ const goal=6400+chapter*160+(type==='rocket'?900:0);
+ const sp={type,goal,speed:0,startY:300,segs:[],obs:[],shells:[],done:false};
+ const sh=(x,y)=>sp.shells.push({x,y,taken:false,ph:R()*6});
+ if(type==='rails'){
+  let x=-160,y=430;
+  while(x<goal+500){
+   const len=460+R()*320;
+   const dy=clamp((R()*2-1)*190,190-y,478-y);
+   sp.segs.push({x1:x,y1:y,x2:x+len,y2:y+dy});
+   for(let i=0;i<4;i++){const t=(i+1)/5;sh(x+len*t,y+dy*t-58);}
+   if(R()<.55&&x>500)sp.obs.push({kind:'rock',x:x+len*(.35+R()*.4),r:24+R()*10,hit:false});
+   if(R()<.5&&x>700)sp.obs.push({kind:'bat',x:x+len*.5,y:y+dy*.5-128-R()*60,r:26,ph:R()*6,hit:false});
+   const gap=112+R()*58+Math.min(22,chapter*1.1); /* trilho acaba: pular! */
+   for(let i=0;i<4;i++){const t=i/3;sh(x+len+gap*t,y+dy-Math.sin(t*Math.PI)*86-40);}
+   x=x+len+gap;y=clamp(y+dy+(R()*2-1)*70,215,478);
+  }
+  sp.startY=430-64;
+ }else if(type==='boat'){
+  for(let x=850;x<goal-350;x+=520+R()*420){
+   sp.obs.push({kind:R()<.5?'rock':'mine',x,r:26+R()*12,hit:false,ph:R()*6});
+   for(let i=0;i<4;i++)sh(x-90+i*58,318-Math.sin(i/3*Math.PI)*54);
+  }
+  for(let x=420;x<goal;x+=760)for(let i=0;i<4;i++)sh(x+i*52,352);
+  sp.startY=372;
+ }else{ /* avião, balão, submarino, foguete: voar desviando */
+  const kinds={plane:['cloud','bird','bee'],balloon:['cloud','bird','bee'],
+   sub:['jelly','mine','fish'],rocket:['asteroid','satellite','asteroid']}[type];
+  const step=(type==='rocket'?560:640)-Math.min(150,chapter*7);
+  for(let x=900;x<goal-300;x+=step+R()*260){
+   const kind=kinds[Math.floor(R()*kinds.length)];
+   sp.obs.push({kind,x,y:105+R()*330,r:kind==='cloud'?52:30,ph:R()*6,hit:false,
+    vx:kind==='bird'||kind==='bee'?-(26+R()*40):0});
+   if(R()<.45){const y2=105+R()*330;
+    if(Math.abs(y2-sp.obs[sp.obs.length-1].y)>190)
+     sp.obs.push({kind:kinds[Math.floor(R()*kinds.length)],x:x+170,y:y2,r:30,ph:R()*6,hit:false,vx:0});}
+  }
+  for(let x=460;x<goal-200;x+=690){const y=130+R()*280;
+   for(let i=0;i<5;i++)sh(x+i*54,y+Math.sin(i/4*Math.PI)*-36);}
+  sp.startY=262;
+ }
+ return{idx,world,chapter:chapter+1,bossPhase:false,special:sp,
+  elevAt:()=>0,minY:0,maxY:540,
+  plats:[{x:-200,y:460,w:900,h:200,ground:1,kind:'stone',solid:true}],
+  shells:sp.shells,blocks:[],springs:[],enemies:[],hazards:[],props:[],portals:[],balloons:[],
+  wind:0,arenaX:goal,checkpoint:{x:90,y:sp.startY+64,on:false},
+  boss:null,bossActive:false,bossDead:false,crystal:null,pickup:null,length:goal+700};
+}
+function trackAt(sp,x){
+ for(const sg of sp.segs)if(x>=sg.x1&&x<=sg.x2){
+  const t=(x-sg.x1)/(sg.x2-sg.x1);
+  return{y:lerp(sg.y1,sg.y2,t),slope:(sg.y2-sg.y1)/(sg.x2-sg.x1),seg:sg};}
+ return null;}
+function boatSurface(x){return 448+Math.sin(x*.0042)*26+Math.sin(x*.011+1.7)*10;}
+function resetSpecialAt(x){
+ const sp=L.special,p=player;
+ p.x=x;p.vx=0;p.vy=0;p.face=1;p.onGround=false;
+ if(sp.type==='rails'){let tr=trackAt(sp,x+18);
+  if(!tr){const nx=sp.segs.find(sg=>sg.x1>x); /* checkpoint no vão: volta ao trilho */
+   if(nx){p.x=nx.x1+24;tr=trackAt(sp,p.x+18);}}
+  p.y=(tr?tr.y:430)-p.h-6;p.onGround=!!tr;sp.speed=360;}
+ else if(sp.type==='boat'){p.y=boatSurface(x+18)-p.h-4;sp.speed=320;}
+ else{p.y=250;sp.speed=sp.type==='rocket'?430:330;}
+ cam.x=Math.max(0,p.x-VIEW.w*.32);cam.y=540-VIEW.h;}
+function updateSpecial(dt){
+ const sp=L.special,p=player;
+ const left=keys['arrowleft']||keys['a'],right=keys['arrowright']||keys['d'];
+ const hold=keys[' ']||keys['z']||keys['arrowup']||keys['w'];
+ const run=keys['shift'];
+ p.face=1;p.invuln=Math.max(0,p.invuln-dt);p.jbuf-=dt;
+ musicIntensity=.75;
+ const base={rails:385,plane:395,boat:345,balloon:295,sub:335,rocket:465}[sp.type]
+  +Math.min(90,L.chapter*4.5);
+ if(!sp.speed)sp.speed=base;
+ if(left)sp.speed=Math.max(215,sp.speed-330*dt);
+ else if(right||run)sp.speed=Math.min(base+185,sp.speed+330*dt);
+ else sp.speed+=(base-sp.speed)*Math.min(1,dt*.8);
+ if(sp.type==='rails'){
+  const tr=trackAt(sp,p.x+18);
+  if(p.onGround&&tr){
+   /* descendo (slope>0) pega velocidade; subindo perde */
+   sp.speed=clamp(sp.speed+tr.slope*1050*dt,335,690);
+   p.y=tr.y-p.h;p.vy=0;
+   if(p.jbuf>0){p.vy=-1025;p.jbuf=0;p.onGround=false;sfx('jump');
+    burst(p.x+18,p.y+p.h,'#ffd94d',10,120);}
+  }else{
+   p.coyote=(p.coyote||0)-dt;
+   if(p.jbuf>0&&p.coyote>0){p.vy=-1025;p.jbuf=0;p.coyote=0;sfx('jump');
+    burst(p.x+18,p.y+p.h,'#ffd94d',10,120);}
+   p.vy=Math.min(p.vy+1650*dt,1020);p.y+=p.vy*dt;p.onGround=false;
+   if(tr&&p.vy>=-320&&p.y+p.h>=tr.y-6&&p.y+p.h<tr.y+185){
+    p.y=tr.y-p.h;p.vy=0;p.onGround=true;sfx('stomp');
+    burst(p.x+18,tr.y,'#c8f7ff',9,110);}
+  }
+  if(p.onGround&&!tr){p.onGround=false;p.coyote=.15;} /* o trilho acabou! */
+  if(p.y>660){ /* caiu no abismo: perde coração e volta ao trilho */
+   if(p.invuln<=0){p.hearts--;updateHud();sfx('hurt');shake=8;}
+   if(p.hearts<=0){p.dead=true;loseLife();return;}
+   const cp=L.checkpoint;resetSpecialAt(cp.on?cp.x:90);p.invuln=1.8;
+   toast('🛤️ Caiu! Pule quando o trilho acabar — ❤️ '+p.hearts);return;}
+ }else if(sp.type==='boat'){
+  const surf=boatSurface(p.x+18);
+  if(p.onGround){
+   p.y=surf-p.h+8;p.vy=0;
+   if(p.jbuf>0){p.vy=-900;p.jbuf=0;p.onGround=false;sfx('jump');
+    burst(p.x+18,surf,'#aee9ff',14,150);}
+  }else{
+   p.vy=Math.min(p.vy+1850*dt,1020);p.y+=p.vy*dt;
+   if(p.vy>=0&&p.y+p.h>=surf+8){p.y=surf-p.h+8;p.vy=0;p.onGround=true;
+    burst(p.x+18,surf,'#ffffff',12,140);}}
+ }else{ /* voar: segurar PULAR sobe, soltar desce */
+  const lift=sp.type==='balloon'?1250:sp.type==='rocket'?2100:1750;
+  const grav=sp.type==='balloon'?760:sp.type==='sub'?880:1180;
+  p.vy+=(hold?-lift:grav)*dt;
+  p.vy=clamp(p.vy,-430,430);p.y+=p.vy*dt;p.onGround=false;
+  if(p.y<46){p.y=46;p.vy=Math.max(p.vy,0);}
+  if(p.y>452){p.y=452;p.vy=Math.min(p.vy,0);}
+  if(hold&&Math.random()<dt*22)
+   particles.push({x:p.x+2,y:p.y+p.h-4,vx:-160,vy:60+Math.random()*60,
+    life:.5,t:0,color:'rgba(255,255,255,.8)',r:3});
+ }
+ p.x+=sp.speed*dt;p.vx=sp.speed;
+ p.anim+=dt*(sp.type==='rails'||sp.type==='boat'?sp.speed/30:7);
+ /* checkpoint a cada ~1900 do percurso */
+ const cpOk=sp.type==='rails'?(()=>{const tr=trackAt(sp,p.x+18);return p.onGround&&tr&&tr.seg.x2-p.x>560;})()
+  :sp.type==='boat'?p.onGround:true;
+ if(p.x>L.checkpoint.x+1900&&p.x<sp.goal-600&&cpOk){
+  L.checkpoint={x:p.x,y:p.y+64,on:true};sfx('checkpoint');
+  toast('🔔 Checkpoint! '+Math.round(p.x/sp.goal*100)+'% do percurso');}
+ /* obstáculos */
+ for(const o of sp.obs){
+  if(o.hit||Math.abs(o.x-p.x)>900)continue;
+  if(o.vx)o.x+=o.vx*dt;
+  let oy=o.y;
+  if(sp.type==='rails'&&o.kind==='rock'){const tr=trackAt(sp,o.x);oy=(tr?tr.y:460)-o.r*.55;}
+  else if(sp.type==='boat')oy=boatSurface(o.x)-o.r*.35+Math.sin(time*2.4+o.ph)*5;
+  else oy=o.y+Math.sin(time*2.1+o.ph)*(o.kind==='cloud'?7:17);
+  o._y=oy;
+  const dx=(p.x+18)-o.x,dy=(p.y+25)-oy;
+  const rr2=o.kind==='cloud'?58:o.r+16;
+  if(dx*dx/(rr2*rr2*1.35)+dy*dy/(rr2*rr2)<1){
+   o.hit=true;hurtPlayer(o.x);
+   if(p.dead)return;
+   sp.speed=Math.max(320,sp.speed*.68);}}
+ /* conchas */
+ for(const s of sp.shells){
+  if(!s.taken&&Math.abs(s.x-(p.x+18))<40&&Math.abs(s.y-(p.y+25))<48){
+   s.taken=true;p.shells++;sfx('shell');burst(s.x,s.y,'#ffd94d',8,110);
+   if(p.shells%50===0&&p.hearts<save.maxHearts){p.hearts++;floater(p.x+18,p.y-14,'+1 ❤️','#ff8aa0');}
+   updateHud();}}
+ cam.x=lerp(cam.x,clamp(p.x-VIEW.w*.32,0,Math.max(0,sp.goal+500-VIEW.w)),1-Math.pow(.0015,dt));
+ cam.y=lerp(cam.y,clamp(p.y-VIEW.h*.58,540-VIEW.h-170,130),1-Math.pow(.01,dt));
+ shake=Math.max(0,shake-dt*26);
+ if(p.x>=sp.goal&&!sp.done){sp.done=true;
+  burst(p.x+30,p.y+20,'#ffd94d',42,280);burst(p.x+30,p.y+20,'#4de8ff',34,240);
+  levelComplete();}
+}
+/* ---------- desenho das fases especiais ---------- */
+function drawSpecial(W){
+ const sp=L.special,p=player,type=sp.type;
+ /* fundo próprio de cada veículo */
+ const g=ctx.createLinearGradient(0,-VIEW.h*.3,0,VIEW.h*1.2);
+ if(type==='rails'){g.addColorStop(0,'#120c2e');g.addColorStop(.6,'#241a52');g.addColorStop(1,'#37236e');}
+ else if(type==='sub'){g.addColorStop(0,'#0a4a7a');g.addColorStop(.6,'#0e6ea8');g.addColorStop(1,'#083a63');}
+ else if(type==='rocket'){g.addColorStop(0,'#070418');g.addColorStop(.6,'#1c1440');g.addColorStop(1,'#37236e');}
+ else if(type==='boat'){g.addColorStop(0,'#1ea7e8');g.addColorStop(.55,'#7fdcff');g.addColorStop(1,'#fff0bd');}
+ else{g.addColorStop(0,'#1ea7e8');g.addColorStop(.6,'#7fdcff');g.addColorStop(1,'#eaf9ff');}
+ ctx.fillStyle=g;ctx.fillRect(-VIEW.w*.3,-VIEW.h*.35,VIEW.w*1.6,VIEW.h*1.7);
+ /* decoração parallax */
+ ctx.save();
+ if(type==='rocket'||type==='rails'){
+  for(let i=0;i<90;i++){const sx=((i*173-cam.x*.25)%(VIEW.w+80)+(VIEW.w+80))%(VIEW.w+80)-40,
+   sy=(i*97)%Math.max(200,VIEW.h-80);
+   ctx.fillStyle=type==='rocket'?'rgba(255,255,255,.9)':'rgba(180,220,255,.55)';
+   circ(sx,sy,1.4+(i%3));}
+ }else if(type==='sub'){
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  for(let i=0;i<42;i++){const sx=((i*149-cam.x*.3)%(VIEW.w+60)+(VIEW.w+60))%(VIEW.w+60)-30,
+   sy=VIEW.h-((i*83+time*36)%Math.max(220,VIEW.h));
+   circ(sx,sy,2+(i%4));}
+ }else{
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  for(let i=0;i<8;i++){const cx=(((i*337-cam.x*.22)%(VIEW.w+320))+(VIEW.w+320))%(VIEW.w+320)-160,
+   cy=52+(i%4)*62+Math.sin(time*.8+i)*6;
+   ell(cx,cy,58,20);ell(cx+38,cy+7,42,16);ell(cx-40,cy+8,40,15);}
+  if(type==='boat'){ctx.fillStyle='#fff3a6';circ(VIEW.w-120,86,40);
+   ctx.fillStyle='rgba(255,243,166,.35)';circ(VIEW.w-120,86,64);}
+ }
+ ctx.restore();
+ ctx.save();ctx.translate(-cam.x,-cam.y);
+ if(type==='rails'){
+  /* estalactites e cristais da caverna */
+  for(let i=0;i<26;i++){const sx=Math.floor(cam.x/340)*340+i*340-340;
+   if(sx<cam.x-200||sx>cam.x+VIEW.w+240)continue;
+   const h=70+((sx*7)%90+90)%90;
+   ctx.fillStyle='#2c1e63';ctx.beginPath();
+   ctx.moveTo(sx-34,cam.y-30);ctx.lineTo(sx+34,cam.y-30);ctx.lineTo(sx,cam.y-30+h);
+   ctx.closePath();ctx.fill();
+   ctx.fillStyle='rgba(77,232,255,.8)';
+   ctx.save();ctx.translate(sx+150,540-((sx*3)%70+70)%70);ctx.rotate(.4);
+   ctx.fillRect(-5,-26,10,52);ctx.restore();}
+  /* trilhos: dormentes + dois trilhos brilhantes, com vãos */
+  for(const sg of sp.segs){
+   if(sg.x2<cam.x-80||sg.x1>cam.x+VIEW.w+80)continue;
+   ctx.strokeStyle='#6e4a26';ctx.lineWidth=7;ctx.lineCap='round';
+   for(let x=sg.x1+16;x<sg.x2;x+=44){
+    const t=(x-sg.x1)/(sg.x2-sg.x1),y=lerp(sg.y1,sg.y2,t);
+    ctx.beginPath();ctx.moveTo(x-4,y+4);ctx.lineTo(x+4,y+22);ctx.stroke();}
+   for(const off of[0,13]){
+    ctx.strokeStyle=off?'#9aa7b1':'#e8f2f8';ctx.lineWidth=off?4:5;
+    ctx.beginPath();ctx.moveTo(sg.x1,sg.y1+off);ctx.lineTo(sg.x2,sg.y2+off);ctx.stroke();}
+   /* fim do trilho: placa de aviso de pulo */
+   ctx.fillStyle='#ffb03c';rr(sg.x2-13,sg.y2-52,26,26,6);ctx.fill();
+   ctx.fillStyle='#5d3a08';ctx.font='900 17px "Trebuchet MS",sans-serif';ctx.textAlign='center';
+   ctx.fillText('↗',sg.x2,sg.y2-33);
+   ctx.strokeStyle='#8a5a2a';ctx.lineWidth=4;
+   ctx.beginPath();ctx.moveTo(sg.x2,sg.y2-26);ctx.lineTo(sg.x2,sg.y2);ctx.stroke();}
+ }else if(type==='boat'){
+  /* mar com ondas */
+  ctx.fillStyle='#1593c9';ctx.beginPath();ctx.moveTo(cam.x-60,640);
+  for(let x=cam.x-60;x<cam.x+VIEW.w+80;x+=36)ctx.lineTo(x,boatSurface(x)+16);
+  ctx.lineTo(cam.x+VIEW.w+80,640);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3.4;ctx.beginPath();
+  for(let x=cam.x-60;x<cam.x+VIEW.w+80;x+=36){
+   const y=boatSurface(x)+16;x===cam.x-60?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+  ctx.stroke();
+ }else if(type==='sub'){
+  ctx.fillStyle='#0a3a5c';ctx.fillRect(cam.x-60,512,VIEW.w+160,150);
+  for(let i=0;i<16;i++){const sx=Math.floor(cam.x/230)*230+i*230-230;
+   if(sx<cam.x-120||sx>cam.x+VIEW.w+160)continue;
+   ctx.strokeStyle=i%2?'#ff8aa0':'#ffb03c';ctx.lineWidth=6;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(sx,540);ctx.quadraticCurveTo(sx+12,505,sx-6,478);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(sx,522);ctx.quadraticCurveTo(sx+22,512,sx+28,492);ctx.stroke();}
+ }
+ /* chegada */
+ ctx.save();ctx.translate(sp.goal,0);
+ ctx.fillStyle='#fff';ctx.fillRect(-4,120,8,400);
+ for(let r=0;r<6;r++)for(let c=0;c<3;c++){
+  ctx.fillStyle=(r+c)%2?'#222':'#fff';ctx.fillRect(4+c*17,120+r*17,17,17);}
+ ctx.font='34px sans-serif';ctx.textAlign='center';ctx.fillText('🏁',26,104);
+ ctx.restore();
+ /* conchas */
+ for(const s of sp.shells){if(s.taken||s.x<cam.x-50||s.x>cam.x+VIEW.w+80)continue;
+  const bob=Math.sin(time*3.4+s.ph)*4;
+  ctx.save();ctx.translate(s.x,s.y+bob);
+  const sg2=ctx.createRadialGradient(-3,-4,2,0,0,15);
+  sg2.addColorStop(0,'#fff3a6');sg2.addColorStop(1,'#f5a623');
+  ctx.fillStyle=sg2;ctx.beginPath();ctx.moveTo(0,11);
+  ctx.quadraticCurveTo(-14,2,-11,-8);ctx.quadraticCurveTo(-5,-15,0,-9);
+  ctx.quadraticCurveTo(5,-15,11,-8);ctx.quadraticCurveTo(14,2,0,11);ctx.fill();
+  ctx.restore();}
+ /* obstáculos */
+ for(const o of sp.obs){
+  if(o.x<cam.x-130||o.x>cam.x+VIEW.w+150)continue;
+  let oy=o._y;
+  if(oy===undefined){
+   if(type==='rails'&&o.kind==='rock'){const tr=trackAt(sp,o.x);oy=(tr?tr.y:460)-o.r*.55;}
+   else if(type==='boat')oy=boatSurface(o.x)-o.r*.35;
+   else oy=o.y+Math.sin(time*2.1+o.ph)*12;}
+  ctx.save();ctx.translate(o.x,oy);
+  if(o.hit)ctx.globalAlpha=.35;
+  if(o.kind==='cloud'){
+   ctx.fillStyle='#5d6a7a';ell(0,0,62,30);ell(-34,9,40,22);ell(36,9,44,23);ell(0,-17,42,24);
+   ctx.fillStyle='#48545f';ell(8,12,46,18);
+   ctx.strokeStyle='#ffd94d';ctx.lineWidth=4;ctx.lineJoin='round';
+   ctx.beginPath();ctx.moveTo(4,20);ctx.lineTo(-8,42);ctx.lineTo(3,42);ctx.lineTo(-6,62);ctx.stroke();
+  }else if(o.kind==='rock'){
+   ctx.fillStyle='#7a7f8a';ctx.beginPath();
+   ctx.moveTo(-o.r,o.r*.8);ctx.lineTo(-o.r*.7,-o.r*.5);ctx.lineTo(0,-o.r);
+   ctx.lineTo(o.r*.8,-o.r*.4);ctx.lineTo(o.r,o.r*.8);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#9aa0ab';ctx.beginPath();
+   ctx.moveTo(-o.r*.5,o.r*.2);ctx.lineTo(0,-o.r);ctx.lineTo(o.r*.45,-o.r*.2);ctx.closePath();ctx.fill();
+  }else if(o.kind==='mine'){
+   ctx.fillStyle='#333a44';circ(0,0,o.r*.72);
+   ctx.strokeStyle='#333a44';ctx.lineWidth=5;ctx.lineCap='round';
+   for(let i=0;i<8;i++){const a=i*Math.PI/4+time*.6;
+    ctx.beginPath();ctx.moveTo(Math.cos(a)*o.r*.6,Math.sin(a)*o.r*.6);
+    ctx.lineTo(Math.cos(a)*o.r*1.12,Math.sin(a)*o.r*1.12);ctx.stroke();}
+   ctx.fillStyle='#ff5a5a';circ(0,0,6+Math.sin(time*6)*2);
+  }else if(o.kind==='jelly'){
+   ctx.fillStyle='rgba(255,150,200,.88)';
+   ctx.beginPath();ctx.arc(0,4,o.r,Math.PI,0);ctx.quadraticCurveTo(o.r*.5,o.r*.7,0,o.r*.45);
+   ctx.quadraticCurveTo(-o.r*.5,o.r*.7,-o.r,4);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='rgba(255,150,200,.9)';ctx.lineWidth=4;ctx.lineCap='round';
+   for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*o.r*.36,o.r*.5);
+    ctx.quadraticCurveTo(i*o.r*.36+Math.sin(time*5+i)*8,o.r*1.1,i*o.r*.36,o.r*1.55);ctx.stroke();}
+   ctx.fillStyle='#5d2a4a';circ(-8,-4,3);circ(8,-4,3);
+  }else if(o.kind==='asteroid'){
+   ctx.save();ctx.rotate(time*.5+o.ph);
+   ctx.fillStyle='#8a6a52';ctx.beginPath();
+   for(let i=0;i<9;i++){const a=i/9*6.283,r=o.r*(.78+((i*37)%10)/38);
+    i?ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r):ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
+   ctx.closePath();ctx.fill();
+   ctx.fillStyle='#6e543f';circ(-9,-6,8);circ(11,8,6);circ(4,-14,5);
+   ctx.restore();
+  }else if(o.kind==='satellite'){
+   ctx.fillStyle='#c8d4de';rr(-17,-13,34,26,5);ctx.fill();
+   ctx.fillStyle='#2a6fd6';rr(-58,-10,36,20,3);ctx.fill();rr(22,-10,36,20,3);ctx.fill();
+   ctx.strokeStyle='#9aa7b1';ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(0,-30);ctx.stroke();
+   ctx.fillStyle='#ff5a5a';circ(0,-33,4+Math.sin(time*7)*1.4);
+  }else if(o.kind==='fish'){
+   ctx.fillStyle='#ff8a3c';ell(0,0,30,16);
+   ctx.beginPath();ctx.moveTo(26,0);ctx.lineTo(46,-16);ctx.lineTo(46,16);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#fff';circ(-16,-4,6);ctx.fillStyle='#222';circ(-17,-4,3);
+   ctx.strokeStyle='#d66a1e';ctx.lineWidth=4;
+   ctx.beginPath();ctx.moveTo(-2,-14);ctx.quadraticCurveTo(6,0,-2,14);ctx.stroke();
+  }else{ /* bird / bee / bat voadores */
+   const flap=Math.sin(time*16+o.ph)*13;
+   ctx.fillStyle=o.kind==='bat'?'#4a3577':o.kind==='bee'?'#ffd94d':'#4db8ff';
+   ell(0,0,24,15);
+   ctx.beginPath();ctx.moveTo(-4,-6);ctx.quadraticCurveTo(-24,-24-flap,-40,-12-flap);
+   ctx.quadraticCurveTo(-20,-2,-6,4);ctx.closePath();ctx.fill();
+   ctx.beginPath();ctx.moveTo(4,-6);ctx.quadraticCurveTo(20,-26-flap,34,-14-flap);
+   ctx.quadraticCurveTo(16,-2,6,4);ctx.closePath();ctx.fill();
+   if(o.kind==='bee'){ctx.fillStyle='#333';ctx.fillRect(-8,-14,7,28);ctx.fillRect(6,-13,7,26);}
+   ctx.fillStyle='#fff';circ(-13,-4,6);ctx.fillStyle='#222';circ(-14,-4,3);
+   ctx.fillStyle='#ffb03c';ctx.beginPath();
+   ctx.moveTo(-22,-2);ctx.lineTo(-34,2);ctx.lineTo(-22,7);ctx.closePath();ctx.fill();
+  }
+  ctx.restore();}
+ /* veículo atrás da Luma */
+ drawVehicleBack(sp);
+ drawLuma();
+ drawVehicleFront(sp);
+ for(const pt of particles){ctx.globalAlpha=1-pt.t/pt.life;ctx.fillStyle=pt.color;circ(pt.x,pt.y,pt.r);}
+ ctx.globalAlpha=1;
+ ctx.font='900 19px "Trebuchet MS",sans-serif';ctx.textAlign='center';
+ for(const f of floaters){ctx.globalAlpha=1-f.t/1.1;ctx.fillStyle=f.color;
+  ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=4;ctx.strokeText(f.txt,f.x,f.y);ctx.fillText(f.txt,f.x,f.y);}
+ ctx.globalAlpha=1;
+ ctx.restore();
+ /* barra de progresso do percurso */
+ const bw=Math.min(430,VIEW.w*.74),bx=(VIEW.w-bw)/2,by=VIEW.h-118;
+ ctx.fillStyle='rgba(8,40,60,.62)';rr(bx,by,bw,30,15);ctx.fill();
+ ctx.fillStyle='#3ecf6e';rr(bx+4,by+4,(bw-8)*clamp(p.x/sp.goal,0,1),22,11);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='900 15px "Trebuchet MS",sans-serif';ctx.textAlign='center';
+ ctx.fillText(SPECIAL_INFO[type].icon+' '+Math.min(100,Math.round(p.x/sp.goal*100))+'% do percurso 🏁',VIEW.w/2,by+20);
+}
+function drawVehicleBack(sp){
+ const p=player,cx=p.x+18,by=p.y+p.h;
+ ctx.save();ctx.translate(cx,by);
+ if(sp.type==='rails'){
+  ctx.fillStyle='#8a5a2a';rr(-46,-6,92,30,8);ctx.fill();
+  ctx.fillStyle='#a96f36';rr(-46,-6,92,11,6);ctx.fill();
+  ctx.strokeStyle='#6e4a26';ctx.lineWidth=3;
+  for(const x of[-28,0,28]){ctx.beginPath();ctx.moveTo(x,-4);ctx.lineTo(x,22);ctx.stroke();}
+  ctx.fillStyle='#333a44';
+  for(const x of[-30,30]){circ(x,30,13);ctx.fillStyle='#c8d4de';circ(x,30,5);ctx.fillStyle='#333a44';}
+ }else if(sp.type==='plane'){
+  ctx.rotate(clamp(p.vy/900,-.32,.32));
+  ctx.fillStyle='#e84a4a';ell(-6,10,58,17);
+  ctx.fillStyle='#fff';ell(6,4,40,12);
+  ctx.fillStyle='#c22e2e';ctx.beginPath();
+  ctx.moveTo(-52,8);ctx.lineTo(-74,-24);ctx.lineTo(-58,-26);ctx.lineTo(-40,2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#35b6ff';ell(30,-2,17,10);
+  ctx.fillStyle='#ffd94d';ctx.beginPath();
+  ctx.moveTo(-16,16);ctx.lineTo(16,16);ctx.lineTo(34,42);ctx.lineTo(-2,42);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=5;ctx.lineCap='round';
+  const pa=time*46;
+  ctx.beginPath();ctx.moveTo(56,-16+Math.sin(pa)*4);ctx.lineTo(56,36-Math.sin(pa)*4);ctx.stroke();
+  ctx.fillStyle='#5d3a08';circ(54,10,7);
+ }else if(sp.type==='boat'){
+  ctx.rotate(Math.sin(p.x*.0042)*.05);
+  ctx.fillStyle='#a96f36';ctx.beginPath();
+  ctx.moveTo(-58,4);ctx.lineTo(62,4);ctx.lineTo(42,34);ctx.lineTo(-38,34);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#c98a4b';rr(-58,-4,120,12,6);ctx.fill();
+  ctx.strokeStyle='#6e4a26';ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(-30,-4);ctx.lineTo(-30,-88);ctx.stroke();
+  ctx.fillStyle='#fff7e8';ctx.beginPath();
+  ctx.moveTo(-26,-86);ctx.quadraticCurveTo(22,-58,-26,-16);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ff7a59';ctx.beginPath();
+  ctx.moveTo(-30,-88);ctx.lineTo(-2,-80);ctx.lineTo(-30,-70);ctx.closePath();ctx.fill();
+ }else if(sp.type==='balloon'){
+  const sway=Math.sin(time*1.6)*.045;ctx.rotate(sway);
+  ctx.strokeStyle='rgba(90,58,20,.9)';ctx.lineWidth=3;
+  for(const x of[-24,24]){ctx.beginPath();ctx.moveTo(x,-2);ctx.lineTo(x*1.7,-72);ctx.stroke();}
+  const cols=['#ff5a7a','#ffd94d','#35b6ff','#3ecf6e','#c77dff'];
+  for(let i=0;i<5;i++){ctx.fillStyle=cols[i];
+   ctx.beginPath();ctx.ellipse(0,-118,58,52,0,Math.PI*(.5+i*.2),Math.PI*(.5+(i+1)*.2));
+   ctx.lineTo(0,-118);ctx.closePath();ctx.fill();}
+  ctx.fillStyle='rgba(255,255,255,.55)';ell(-24,-142,15,24);
+  ctx.fillStyle='#a96f36';rr(-34,-8,68,34,7);ctx.fill();
+  ctx.fillStyle='#c98a4b';rr(-34,-8,68,10,5);ctx.fill();
+ }else if(sp.type==='sub'){
+  ctx.rotate(clamp(p.vy/1000,-.24,.24));
+  ctx.fillStyle='#ffb03c';ell(0,12,64,26);
+  ctx.fillStyle='#f07f1e';ell(-8,22,52,15);
+  ctx.fillStyle='#aee9ff';for(const x of[-30,0,30]){circ(x,8,11);
+   ctx.strokeStyle='#c96a10';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,8,11,0,6.29);ctx.stroke();}
+  ctx.fillStyle='#f07f1e';rr(-14,-26,34,24,7);ctx.fill();
+  ctx.strokeStyle='#c96a10';ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(4,-26);ctx.lineTo(4,-42);ctx.lineTo(20,-42);ctx.stroke();
+  ctx.fillStyle='#e84a4a';ctx.beginPath();
+  ctx.moveTo(-58,10);ctx.lineTo(-82,-12);ctx.lineTo(-80,30);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=4;
+  const pa=time*30;
+  ctx.beginPath();ctx.moveTo(-84,-8+Math.sin(pa)*5);ctx.lineTo(-84,30-Math.sin(pa)*5);ctx.stroke();
+ }else if(sp.type==='rocket'){
+  ctx.rotate(clamp(p.vy/900,-.3,.3)+.12);
+  const fl=26+Math.sin(time*34)*9;
+  ctx.fillStyle='#ff7a3c';ctx.beginPath();
+  ctx.moveTo(-52,2);ctx.lineTo(-52-fl,12);ctx.lineTo(-52,24);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffd94d';ctx.beginPath();
+  ctx.moveTo(-52,6);ctx.lineTo(-52-fl*.62,12);ctx.lineTo(-52,19);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#f2f6fa';ell(0,8,58,21);
+  ctx.fillStyle='#e84a4a';ctx.beginPath();
+  ctx.moveTo(38,-9);ctx.quadraticCurveTo(72,8,38,26);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-34,20);ctx.lineTo(-56,44);ctx.lineTo(-24,30);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#aee9ff';circ(16,4,12);
+  ctx.strokeStyle='#9aa7b1';ctx.lineWidth=3;ctx.beginPath();ctx.arc(16,4,12,0,6.29);ctx.stroke();
+ }
+ ctx.restore();
+}
+function drawVehicleFront(sp){
+ if(sp.type!=='rails'&&sp.type!=='balloon'&&sp.type!=='boat')return;
+ const p=player;
+ ctx.save();ctx.translate(p.x+18,p.y+p.h);
+ if(sp.type==='rails'){
+  ctx.fillStyle='#c98a4b';rr(-46,8,92,18,7);ctx.fill();
+  ctx.fillStyle='#ffd94d';circ(38,2,7);
+ }else if(sp.type==='balloon'){
+  ctx.fillStyle='#c98a4b';rr(-34,10,68,17,6);ctx.fill();
+ }else{
+  ctx.fillStyle='#c98a4b';rr(-58,12,120,10,5);ctx.fill();
+ }
+ ctx.restore();
+}
+
 function genLevel(idx){
- const chapter=Math.floor(idx/3),world=chapter%4,layout=idx%12,R=rng(1234+idx*777);
+ const chapter=Math.floor(idx/5),world=chapter%4,layout=LEVELS[idx].layout??(idx%12),R=rng(1234+idx*777);
+ if(LEVELS[idx].special)return genSpecial(idx,chapter,world,R);
  const plats=[],shells=[],blocks=[],springs=[],enemies=[],hazards=[],props=[],portals=[],balloons=[];
  let arenaX=4200,checkpoint={x:2100,y:460,on:false},wind=0;
  const g=(x,y,w,kind)=>plats.push({x,y,w,h:640-y,ground:1,kind:kind||'sand',solid:true});
@@ -719,7 +1195,7 @@ function genLevel(idx){
   if(!cand)return;usedPlat.add(cand);
   const bx=cand.x+cand.w/2,by=cand.y-252;
   balloons.push({x:bx,y:by,baseY:by,ph:R()*6.28,popped:false,col:balloonCols[(idx+i)%4]});});
- const bossPhase=(idx%3===2);
+ const bossPhase=(idx%5===4);
  const minY=Math.min(...plats.map(p=>p.y)),maxY=Math.max(...plats.map(p=>p.y));
  return{idx,world,chapter:chapter+1,bossPhase,elevAt,minY,maxY,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,wind,arenaX,checkpoint,
   boss:null,bossActive:false,bossDead:false,
@@ -732,7 +1208,7 @@ function mkEnemy(type,x,groundY,lvl,R,range){
   baseY:fly?groundY-120:groundY-38,ph:R()*6.28,dead:false,home:x,range:range||90+R()*90,fly};
 }
 function mkBoss(idx){
- const lv=LEVELS[idx],chapter=Math.floor(idx/3);
+ const lv=LEVELS[idx],chapter=Math.floor(idx/5);
  const hover=['owl','vortex'].includes(lv.kind);
  const hp=Math.max(3,[6,8,10,14][chapter%4]+Math.floor(chapter/4)+diff().bossHp);
  return{kind:lv.kind,name:lv.boss,chapter,x:L.arenaX+720,y:hover?300:460-104,w:104,h:104,vx:0,vy:0,
@@ -743,15 +1219,15 @@ function mkBoss(idx){
 /* ---------------- fluxo ---------------- */
 function startLevel(idx){
  levelIdx=idx;L=genLevel(idx);save.lastLevel=idx;persist();
- Object.assign(player,{x:80,y:L.plats[0].y-64,w:36,h:50,slowT:0,vx:0,vy:0,face:1,hearts:save.maxHearts,shells:0,invuln:0,springT:0,jbuf:0,coyote:0,shield:false,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false});bonus=null;
+ Object.assign(player,{x:L.special?90:80,y:L.special?L.special.startY:L.plats[0].y-64,w:36,h:50,slowT:0,vx:0,vy:0,face:1,hearts:save.maxHearts,shells:0,invuln:0,springT:0,jbuf:0,coyote:0,shield:false,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false});bonus=null;
  particles=[];floaters=[];bubbles=[];shots=[];bossMusic=false;
  cam.x=0;cam.y=0;state='play';lumaPose='none';lumaRot=0;
  $('menu').classList.add('hidden');$('how').classList.add('hidden');$('endOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
  $('hud').classList.remove('hidden');$('stageLabel').classList.remove('hidden');
  document.body.classList.add('playing');$('finaleUi').classList.add('hidden');
  $('bossBarWrap').classList.add('hidden');$('bossName').textContent='';
- updateHud();startMusic(idx);
- toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe do capítulo no fim: '+LEVELS[idx].boss+'!':' — chegue ao Cristal 💎'));
+ updateHud();startMusic(L.special?(idx*2+3)%12:idx);
+ toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe do capítulo no fim: '+LEVELS[idx].boss+'!':L.special?' — chegue ao fim do percurso! 🏁':' — chegue ao Cristal 💎'));
 }
 function toMenu(){state='menu';lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
  $('hud').classList.add('hidden');$('stageLabel').classList.add('hidden');
@@ -1160,7 +1636,7 @@ function finishChapterEnd(){
  if(state!=='chapter')return;
  $('finaleUi').classList.add('hidden');stopMusic();bossMusic=false;
  lumaPose='none';lumaRot=0;
- const chapter=Math.floor(levelIdx/3);
+ const chapter=Math.floor(levelIdx/5);
  if(levelIdx===TOTAL_LEVELS-1){startFinale();return;}
  endScreen('🏆 Capítulo '+(chapter+1)+' concluído!',
   'Você venceu <b>'+LEVELS[levelIdx].boss+'</b> e seguiu o caminho encantado até o <b>capítulo '+(chapter+2)+': '+CHAPTER_NAMES[chapter+1]+'</b>. 🐚 '+player.shells+' conchas coletadas.',
@@ -1168,12 +1644,12 @@ function finishChapterEnd(){
 }
 function updateChapter(dt){
  chapterT=(performance.now()-chapterStart)/1000;
- const e=CHAPTER_END[Math.floor(levelIdx/3)],t=chapterT;
+ const e=CHAPTER_END[Math.floor(levelIdx/5)],t=chapterT;
  player.anim+=dt*(t<.9||(t>=5&&t<9.2)?13:7);
  lumaPoseT=t;
  lumaPose=t<.9?'run':t<4.6?e.pose:t<5?'hold':t<9.2?'run':'wave';
  if(t>=5&&!chapterPathStarted){chapterPathStarted=true;
-  const chapter=Math.floor(levelIdx/3);
+  const chapter=Math.floor(levelIdx/5);
   if(L&&chapter<19)L.world=(chapter+1)%4;
   sfx('crystal');startMusic((levelIdx+1)%12);}
  if(Math.random()<dt*6)
@@ -1239,7 +1715,7 @@ function chapterCaption(title,cap,sub,t,dur){
  ctx.globalAlpha=1;
 }
 function drawChapter(W){
- const chapter=Math.floor(levelIdx/3),e=CHAPTER_END[chapter],t=chapterT;
+ const chapter=Math.floor(levelIdx/5),e=CHAPTER_END[chapter],t=chapterT;
  const groundY=Math.min(VIEW.h-118,566);
  cam.x=t*120;cam.y=540-VIEW.h;
  drawBackground(W);
@@ -1410,7 +1886,7 @@ function gameOver(){sfx('die');stopMusic();bossMusic=false;
 
 /* ---------------- entrada ---------------- */
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
- if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
+ if([' ','arrowup','arrowleft','arrowright'].includes(k))e.preventDefault();
  if(k==='m')toggleSound();
  if((k==='p'||k==='escape')&&(state==='play'||state==='pause'))togglePause();
  if((k==='enter'||k==='escape')&&state==='intro'&&introT>1.5)finishIntro();
@@ -1425,7 +1901,7 @@ function bindTouch(id,key,action){const el=$(id);
  const off=e=>{e.preventDefault();el.classList.remove('on');if(key)keys[key]=false;};
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
  el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);}
-bindTouch('tLeft','arrowleft');bindTouch('tDown','arrowdown');bindTouch('tRight','arrowright');bindTouch('tRun','shift');
+bindTouch('tLeft','arrowleft');bindTouch('tRight','arrowright');bindTouch('tRun','shift');
 bindTouch('tJump',' ',()=>{if(state==='play'||state==='bonus')player.jbuf=.13;});
 bindTouch('tBubble',null,()=>{if(state==='play'||state==='bonus')shootBubble();});
 function toggleSound(){muted=!muted;try{localStorage.setItem('luma2d-muted',muted?'1':'0');}catch(e){}
@@ -1448,16 +1924,14 @@ function buildMenu(){
  const box=$('levels');box.innerHTML='';
  $('btnFinale').classList.toggle('hidden',!save.done.includes(TOTAL_LEVELS-1));
  const cont=Math.min(save.unlocked-1,TOTAL_LEVELS-1);
- $('btnPlay').textContent=save.done.length?'▶ Continuar · Cap. '+(Math.floor(cont/3)+1)+' Fase '+(cont+1):'▶ Jogar';
+ $('btnPlay').textContent=save.done.length?'▶ Continuar · Cap. '+(Math.floor(cont/5)+1)+' Fase '+(cont%5+1)+' de 5':'▶ Jogar';
  document.querySelectorAll('#diffRow .diffBtn').forEach(b=>
   b.classList.toggle('sel',b.dataset.diff===save.difficulty));
- document.querySelectorAll('#viewRow .diffBtn').forEach(b=>
-  b.classList.toggle('sel',b.dataset.view===viewMode));
- $('saveInfo').textContent='💾 Salvamento automático neste aparelho · '+save.done.length+'/60 fases concluídas · dificuldade '+diff().label+
+ $('saveInfo').textContent='💾 Salvamento automático neste aparelho · '+save.done.length+'/100 fases concluídas · dificuldade '+diff().label+
   ' · 🦊×'+save.lives+' vidas · ❤️×'+save.maxHearts+' corações · 💛 '+(save.yellowHearts%100)+'/100 para +1 vida';
  for(let ch=0;ch<20;ch++){
-  const first=ch*3,lockedCh=first+1>save.unlocked;
-  const doneCh=[0,1,2].every(i=>save.done.includes(first+i));
+  const first=ch*5,lockedCh=first+1>save.unlocked;
+  const doneCh=[0,1,2,3,4].every(i=>save.done.includes(first+i));
   const card=document.createElement('div');
   card.className='mapChapter'+(doneCh?' doneCh':'')+(lockedCh?' lockedCh':'');
   const node=document.createElement('div');node.className='mapNode';
@@ -1467,25 +1941,20 @@ function buildMenu(){
    (CHAPTER_NAMES[ch]!==WORLDS[ch%4].name?' <small>('+WORLDS[ch%4].name+')</small>':'')+(doneCh?' <small>· concluído ✓</small>':'');
   card.appendChild(title);
   const grid=document.createElement('div');grid.className='mapPhases';
-  for(let i=0;i<3;i++){const idx=first+i,b=document.createElement('button');
+  for(let i=0;i<5;i++){const idx=first+i,b=document.createElement('button');
    b.className='lv'+(save.done.includes(idx)?' done':'');
    const locked=idx+1>save.unlocked;b.disabled=locked;
-   b.innerHTML=(locked?'🔒':(save.done.includes(idx)?'💎':idx+1))+
-    '<small>'+LEVELS[idx].icon+' '+LEVELS[idx].name+(i===2?' ⚔️':'')+'</small>';
+   b.innerHTML=(locked?'🔒':(save.done.includes(idx)?'💎':(i+1)))+
+    '<small>'+LEVELS[idx].icon+' '+LEVELS[idx].name+(i===4?' ⚔️':'')+'</small>';
    b.onclick=()=>{audio();if(idx===0&&!introSeen)startIntro(0);else startLevel(idx);};grid.appendChild(b);}
   card.appendChild(grid);box.appendChild(card);}
 }
 document.querySelectorAll('#diffRow .diffBtn').forEach(b=>{
  b.onclick=()=>{audio();save.difficulty=b.dataset.diff;persist();buildMenu();
   toast('🎚️ Dificuldade: '+diff().label);};});
-document.querySelectorAll('#viewRow .diffBtn').forEach(b=>{
- b.onclick=()=>{audio();setViewMode(b.dataset.view,true);};});
-$('btnView').onclick=()=>{audio();
- setViewMode(viewMode==='vertical'?'horizontal':viewMode==='horizontal'?'auto':'vertical',true);};
-setViewMode(viewMode,false);
 function restartFromZero(){
  if(!confirm('Recomeçar do zero? Todo o progresso (capítulos e fases concluídas) será apagado e a aventura volta ao capítulo 1, com a animação da história.'))return;
- save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[]};
+ save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:1};
  persist();introSeen=false;
  try{localStorage.removeItem('luma2d-intro-seen');}catch(e){}
  audio();buildMenu();startIntro(0);}
@@ -1493,7 +1962,7 @@ $('btnRestartZero').onclick=restartFromZero;
 $('btnRestartZeroPause').onclick=restartFromZero;
 $('btnResetSave').onclick=()=>{
  if(confirm('Apagar o salvamento? Você volta ao capítulo 1.')){
-  save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[]};
+  save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:3,yellowHearts:0,bonusCount:0,bossHeartChapters:[],v14:1};
   persist();buildMenu();toast('💾 Salvamento apagado');}};
 
 
@@ -1517,7 +1986,8 @@ function loseLife(){
  if(save.lives<=0){player.dead=true;gameOver();return;}
  const cp=L.checkpoint;
  player.dead=false;player.hearts=save.maxHearts;player.crouch=false;player.h=50;
- player.x=cp.on?cp.x:80;player.y=(cp.on?cp.y:L.plats[0].y)-70;
+ if(L.special)resetSpecialAt(cp.on?cp.x:90);
+ else{player.x=cp.on?cp.x:80;player.y=(cp.on?cp.y:L.plats[0].y)-70;}
  player.vx=0;player.vy=0;player.invuln=2;player.shield=false;
  toast('💔 Perdeu uma vida! Restam 🦊×'+save.lives+' · corações cheios ❤️×'+save.maxHearts);
  sfx('checkpoint');updateHud();}
@@ -1525,7 +1995,10 @@ function respawn(){
  player.hearts--;updateHud();sfx('hurt');
  if(player.hearts<=0){player.dead=true;loseLife();return;}
  const cp=L.checkpoint;
- player.crouch=false;player.h=50;player.x=cp.on?cp.x:80;player.y=(cp.on?cp.y:L.plats[0].y)-70;player.vx=0;player.vy=0;player.invuln=1.6;
+ player.crouch=false;player.h=50;
+ if(L.special)resetSpecialAt(cp.on?cp.x:90);
+ else{player.x=cp.on?cp.x:80;player.y=(cp.on?cp.y:L.plats[0].y)-70;}
+ player.vx=0;player.vy=0;player.invuln=1.6;
  toast('❤️ Você voltou '+(cp.on?'ao checkpoint':'ao início da fase'));}
 
 /* ---------------- física / atualização ---------------- */
@@ -1655,13 +2128,12 @@ function updateBonus(dt){
  if(b.endT>0){b.endT-=dt;if(b.endT<=0){endBonus();return;}}
  else b.t-=dt;
  const left=keys['arrowleft']||keys['a'],right=keys['arrowright']||keys['d'];
- const down=keys['arrowdown']||keys['s'];
  const run=keys['shift'];
  const maxV=run?345:238,acc=p.onGround?2600:1700;
  if(left){p.vx=Math.max(p.vx-acc*dt,-maxV);p.face=-1;}
  else if(right){p.vx=Math.min(p.vx+acc*dt,maxV);p.face=1;}
  else{p.vx*=p.onGround?Math.pow(.0001,dt):Math.pow(.12,dt);if(Math.abs(p.vx)<4)p.vx=0;}
- p.vy=Math.min(p.vy+(down&&!p.onGround?3400:1850)*dt,1050);
+ p.vy=Math.min(p.vy+1850*dt,1050);
  if(p.onGround)p.coyote=.11;else p.coyote-=dt;
  p.jbuf-=dt;
  const jumpKey=keys[' ']||keys['z']||keys['arrowup']||keys['w'];
@@ -1676,7 +2148,7 @@ function updateBonus(dt){
  for(const pl of b.plats){
   if(p.x+p.w>pl.x+2&&p.x<pl.x+pl.w-2&&p.y+p.h>pl.y&&p.y<pl.y+pl.h){
    if(p.vy>=0&&prevBottom<=pl.y+24){p.y=pl.y-p.h;p.vy=0;p.onGround=true;p.groundPlat=pl;}}}
- p.crouch=!!(down&&p.onGround);
+ p.crouch=false;
  if(p.onGround&&Math.abs(p.vx)>30)p.anim+=dt*Math.abs(p.vx)/26;else p.anim+=dt*2;
  for(const h of b.hearts){if(!h.taken&&Math.abs(h.x-(p.x+18))<42&&Math.abs(h.y-(p.y+24))<52){
   h.taken=true;b.got++;sfx('heart');burst(h.x,h.y,'#ffd94d',14,150);
@@ -1720,7 +2192,7 @@ function update(dt){
    startMusic([0,3,6,9,0][scene]);if(scene===4)sfx('crystal');}
   cam.x=finaleT*170;cam.y=540-VIEW.h;
   player.anim+=dt*11;player.face=1;player.onGround=true;player.invuln=0;
-  const collected=scene<4?scene*15+Math.min(15,Math.floor((sceneT+.2)/.28)):60;
+  const collected=scene<4?scene*25+Math.min(25,Math.floor((sceneT+.2)/.17)):100;
   if(collected>finaleCollected&&scene<4){const pos=finaleCrystalPos((collected-1)%3);
    burst(pos.x,pos.y,'#4de8ff',18,170);sfx('shell');}
   finaleCollected=Math.max(finaleCollected,collected);
@@ -1735,6 +2207,7 @@ function update(dt){
    if(L){cam.x=(Math.sin(time*.07)*.5+.5)*1400;cam.y=540-VIEW.h;} return;}
  if(state!=='play')return;
  const p=player;
+ if(L.special){updateSpecial(dt);return;}
  updatePlatforms(dt);
  if(p.groundPlat){if(platSolid(p.groundPlat)){p.x+=p.groundPlat.dx||0;p.y+=p.groundPlat.dy||0;}else p.groundPlat=null;}
  p.portalT=Math.max(0,(p.portalT||0)-dt);
@@ -1746,33 +2219,24 @@ function update(dt){
  const mTarget=clamp(.32+Math.abs(p.vx)/345*.3+(p.onGround?0:.14)+(nearFoe?.22:0),0,1);
  musicIntensity+=(mTarget-musicIntensity)*Math.min(1,dt*2.2);
  const left=keys['arrowleft']||keys['a'],right=keys['arrowright']||keys['d'];
- const down=keys['arrowdown']||keys['s'];
  const run=keys['shift'];
  /* poder temporário do bônus (ímã / pulo duplo / botas) */
  if(p.power){p.power.t-=dt;
   if(p.power.t<=0){toast(POWER_INFO[p.power.kind][0]+' O poder acabou');p.power=null;updateHud();}
   else if(Math.ceil(p.power.t)!==Math.ceil(p.power.t+dt))updateHud();}
- /* abaixar ▼: encolhe a caixa de colisão (passa por baixo de
-    voadores/tiros); no ar, desce rápido */
- const wantCrouch=!!(down&&p.onGround&&!p.dead);
- if(wantCrouch&&!p.crouch){p.crouch=true;p.y+=16;p.h=34;}
- else if(!wantCrouch&&p.crouch){
-  const blocked=L.plats.some(pl=>platSolid(pl)&&!pl.oneWay&&
-   p.x+p.w>pl.x+2&&p.x<pl.x+pl.w-2&&p.y-16<pl.y+pl.h&&p.y>pl.y);
-  if(!blocked){p.crouch=false;p.y-=16;p.h=50;}}
+ p.crouch=false; /* sem abaixar: seta para baixo removida (v14) */
  const speedBoost=p.power&&p.power.kind==='speed'?1.38:1;
- const maxV=(run?345:238)*speedBoost*(p.slowT>0?.52:1)*(p.crouch?.32:1),acc=p.onGround?2600:1700;
+ const maxV=(run?345:238)*speedBoost*(p.slowT>0?.52:1),acc=p.onGround?2600:1700;
  if(left){p.vx=Math.max(p.vx-acc*dt,-maxV);p.face=-1;}
  else if(right){p.vx=Math.min(p.vx+acc*dt,maxV);p.face=1;}
  else{p.vx*=p.onGround?Math.pow(.0001,dt):Math.pow(.12,dt);if(Math.abs(p.vx)<4)p.vx=0;}
- p.vy=Math.min(p.vy+(down&&!p.onGround?3400:1850)*dt,down&&!p.onGround?1120:980);
+ p.vy=Math.min(p.vy+1850*dt,980);
  if(p.onGround)p.coyote=.11;else p.coyote-=dt;
  p.jbuf-=dt;
  const jumpKey=keys[' ']||keys['z']||keys['arrowup']||keys['w'];
  p.springT=Math.max(0,(p.springT||0)-dt);
  if(p.onGround)p.doubleJump=false;
  if(p.jbuf>0&&p.coyote>0){
-  if(p.crouch){p.crouch=false;p.y-=16;p.h=50;}
   p.vy=-835;p.coyote=0;p.jbuf=0;p.springT=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
  else if(p.jbuf>0&&p.springT>.25){p.vy=Math.min(p.vy,-1340);p.jbuf=0;sfx('spring');
   burst(p.x+18,p.y+p.h,'#ffd94d',12,130);}
@@ -2016,6 +2480,7 @@ function draw(){
   ctx.fillStyle=vgF;ctx.fillRect(-VIEW.w*.25,-VIEW.h*.25,VIEW.w*1.5,VIEW.h*1.5);
   ctx.restore();return;}
  if(state==='bonus'&&bonus){drawBonus(W);drawForeground(W);ctx.restore();return;}
+ if(L&&L.special&&(state==='play'||state==='pause'||state==='end')){drawSpecial(W);ctx.restore();return;}
  drawBackground(W);
  ctx.save();ctx.translate(-cam.x,-cam.y);
  if(L){drawProps(W);drawPlatforms(W);drawHazards();drawPortals();drawItems(W);drawBalloons();drawEnemies();if(L.boss&&!L.boss.dead)drawBoss(L.boss);
@@ -2661,7 +3126,7 @@ function drawFinale(W){
  ctx.fillStyle='#fff';ctx.font='700 '+Math.min(18,VIEW.w*.032)+'px "Trebuchet MS",sans-serif';
  ctx.fillText(caps[1],VIEW.w/2,capY+66);
  if(scene<4){ctx.fillStyle='#aee9ff';ctx.font='900 16px "Trebuchet MS",sans-serif';
-  ctx.fillText('💎 '+finaleCollected+' de 60 Cristais',VIEW.w/2,capY+90);}
+  ctx.fillText('💎 '+finaleCollected+' de 100 Cristais',VIEW.w/2,capY+90);}
  ctx.globalAlpha=1;
 }
 
@@ -3142,7 +3607,7 @@ requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
 window.__LUMA__={get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,
- warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,setViewMode,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},get viewMode(){return viewMode;},get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
+ warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}}};
 </script>
 </body>
