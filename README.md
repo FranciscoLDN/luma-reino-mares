@@ -1,6 +1,18 @@
-# Luma e o Reino das Marés — Versão 9 (2D)
+# Luma e o Reino das Marés — Versão 11 (2D) · JWJ Produções
 
 Jogo de plataforma **2D com gráficos bonitos e vivos** (Canvas, sem bibliotecas externas), original, em português, jogável no celular (**vertical ou deitado**) e no computador.
+
+## Novidades da Versão 11
+- 🏆 **Animação de fim de capítulo (10 segundos)** — ao vencer o chefe e fechar **cada capítulo**: 5s da **cena da vitória sobre o chefe** (coreografia, efeito e pose **diferentes nos 20 capítulos** — respingos, penas, teia, pétalas, lanternas, páginas encantadas…) + 5s da Luma **seguindo o caminho encantado** (ponte de conchas, trilha das lanternas, ponte de vidro…) da placa do capítulo atual até o **portal luminoso do próximo capítulo**, com o nome dele. No capítulo 20, o caminho leva ao farol e depois vem a animação final de 20s. Dá para pular depois de 1,5s.
+- ✨ **Atmosfera mágica envolvente** — aurora ondulante no céu, raios de luz descendo, vagalumes/poeira de fada flutuando, cristais girando no ar, rastro de brilhos no caminho e véu de luz na virada da cena.
+- 🔄 **Opção Recomeçar do zero** — botão no menu e na pausa; pede confirmação, apaga todo o progresso (mantém dificuldade/tela/som) e volta à animação da história + capítulo 1.
+- 🏷️ O selo da tela inicial agora é **JWJ Produções** (antes: Plataforma 2D).
+
+## Novidades da Versão 10
+- 🦘 **Pulo na fase bônus corrigido** — o botão PULAR (e Espaço/Z/seta para cima) agora funciona também dentro da fase bônus dos balões; antes o comando só era aceito na fase normal, por isso a Luma não pulava no bônus.
+- 🎵 **Músicas refeitas para ficarem bonitas** — as 12 trilhas foram recompostas: progressão de acordes de verdade, melodia cantável, timbre macio (triângulo/seno, sem onda quadrada/serra aguda), pad, baixo na raiz/quinta, dedilhado baixinho, percussão suave e eco. Andamentos mais calmos (84–122 BPM); no chefe, só acelera um pouquinho.
+- 🎬 **Animação da história no início (15 segundos, só na primeira vez)** — 5 cenas de 3s contam como o Lorde Vórtex roubou os Cristais e a Luma partiu para recuperá-los; passa sozinha na primeira vez que aperta Jogar, não repete depois (dá para pular após 1,5s e rever pelo botão **🎬 História** no menu).
+- 📱 **Opção explícita de tela** — no menu, em **📱 TELA**: **Vertical** (vista alta, celular em pé), **Deitada** (vista larga) ou **Automática** (segue o celular). A escolha fica salva no aparelho e o botão **📱** no canto da tela durante o jogo troca na hora.
 
 ## Novidades da Versão 9
 - ⬇️ **Comando de abaixar** — seta para baixo / S no teclado e botão **▼** no celular: a Luma encolhe e passa por baixo de inimigos voadores e tiros; no ar, abaixar faz descer rápido.
@@ -13,13 +25,13 @@ Jogo de plataforma **2D com gráficos bonitos e vivos** (Canvas, sem bibliotecas
 - 📚 **20 capítulos / 60 fases** — praia, floresta, caverna e castelo se alternando em capítulos novos (Praia do Amanhecer, Bosque das Lanternas … até o **Trono do Vórtex**), com **chefe no fim de cada capítulo** (20 chefes, cada vez mais fortes; o último é o Lorde Vórtex Supremo).
 
 ## O jogo
-Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados que se mexem ao andar), atravessa fases que **sobem e descem** como trilhas vivas, com textura rica em todas elas, **uma trilha animada e dinâmica por fase**, inimigos que morrem pulando em cima (cuidado com o Ouriço Espinhoso), blocos dourados, Fruta-Estrela, molas, checkpoint e o Cristal da Maré no fim de cada fase. Ao concluir cada fase — e ao vencer cada chefe — rola uma **animação de vitória de 7 segundos**; ao vencer o capítulo 20, a **animação final de 20 segundos** recapitula a aventura.
+Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados que se mexem ao andar), atravessa fases que **sobem e descem** como trilhas vivas, com textura rica em todas elas, **uma trilha bonita e macia por fase**, inimigos que morrem pulando em cima (cuidado com o Ouriço Espinhoso), blocos dourados, Fruta-Estrela, molas, checkpoint e o Cristal da Maré no fim de cada fase. Ao concluir cada fase rola uma **animação de vitória de 7 segundos**; ao vencer o chefe e fechar um capítulo, uma **animação mágica de 10 segundos** mostra a vitória e o caminho até o próximo capítulo; ao vencer o capítulo 20, a **animação final de 20 segundos** recapitula a aventura.
 
 ## Como jogar
 - **Setas ou A/D** — andar · **Shift** — correr · **Espaço/Z** — pular (segure para pular mais alto)
 - **Seta para baixo ou S** — abaixar (no ar, desce rápido)
 - **X** — bolhas (com a Fruta-Estrela) · **P/Esc** — pausa · **M** — som
-- No celular: ◀ ▼ ▶ à esquerda, BOLHA/CORRER/PULAR à direita. Na **vertical** a vista é alta e todos os botões cabem; **deitado**, os botões são maiores.
+- No celular: ◀ ▼ ▶ à esquerda, BOLHA/CORRER/PULAR à direita. Em **📱 TELA** no menu escolha **Vertical** (vista alta, todos os botões cabem), **Deitada** (botões maiores) ou **Automática**; o botão 📱 durante o jogo troca na hora.
 
 ## Arquivos
 - `index.html` — o jogo inteiro (HTML, CSS, Canvas 2D e WebAudio procedural)
@@ -29,5 +41,5 @@ Luma, a raposinha guardiã do farol (realista, com braços e pernas articulados 
 ## Publicar (GitHub + Vercel)
 O repositório `luma-reino-mares` já existe e já está no ar em https://luma-reino-mares.vercel.app — é só atualizar:
 1. Copie o **conteúdo** do pacote (os arquivos, não a pasta) para dentro da pasta clonada do `luma-reino-mares`, substituindo os antigos. Nenhum arquivo precisa ser apagado e não há SQL.
-2. No GitHub Desktop: commit `Luma abaixar baloes bonus mapa dificuldade 20 capitulos` → **Push origin**.
-3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 9** no rodapé da tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
+2. No GitHub Desktop: commit `Luma capitulo 10s magico recomecar zero JWJ` → **Push origin**.
+3. Espere a Vercel ficar Ready e abra https://luma-reino-mares.vercel.app — confira **Versão 11** e o selo **JWJ Produções** na tela inicial da tela inicial (se abrir a versão antiga, feche a aba e abra de novo uma vez).
