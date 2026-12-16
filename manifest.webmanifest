@@ -1,14 +1,14 @@
 {
-  "name": "Luma e o Reino das Marés 3D",
+  "name": "Luma e o Reino das Marés",
   "short_name": "Luma Marés",
-  "description": "Plataforma 3D original: 12 fases, 4 mundos e um chefe no fim de cada fase.",
+  "description": "Plataforma 2D original: 12 fases, 4 mundos, chefe no fim de cada fase e uma trilha diferente por fase.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#0b1e33",
-  "theme_color": "#123a5c",
+  "background_color": "#0e5a7a",
+  "theme_color": "#0e5a7a",
   "icons": [
     {
       "src": "icon.svg",
