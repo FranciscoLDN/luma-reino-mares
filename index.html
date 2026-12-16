@@ -307,6 +307,9 @@
    caixa de itens do topo fica transparente atrás da Luma;
    NOVIDADE EM CADA FASE (10 tipos em rodízio, anunciada ao
    entrar e no mapa, com itens/estruturas de verdade)
+   v25: pulos da corrida nos trilhos mais baixos (metade da altura)
+   v26: SEM halo/círculo nos inimigos das fases especiais (igual
+   às fases normais); halo fica só nos obstáculos parados
    ============================================================ */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 let VW=960,VH=540,DPR=1;
@@ -1369,9 +1372,12 @@ function drawSpecial(W){
   if(o.dead)continue; /* v23: inimigo pisado some de vez */
   ctx.save();ctx.translate(o.x,oy);
   if(o.hit)ctx.globalAlpha=.35;
-  /* v23: halo de perigo pulsante atrás de TODO obstáculo, para
-     ninguém confundir obstáculo com cenário/concha */
-  if(!o.hit){const hr=(o.kind==='cloud'?78:o.r*1.5)+Math.sin(time*5+o.ph)*4;
+  /* v26: SEM halo nos inimigos (pedido do Francisco: não precisa
+     destacar inimigo — igual às fases normais). O halo de perigo
+     fica só nos obstáculos parados: pedra, nuvem de tempestade,
+     mina, asteroide e satélite. */
+  const isEnemy=['bat','bird','bee','fish','jelly'].includes(o.kind);
+  if(!o.hit&&!isEnemy){const hr=(o.kind==='cloud'?78:o.r*1.5)+Math.sin(time*5+o.ph)*4;
    ctx.strokeStyle='rgba(255,84,84,.85)';ctx.lineWidth=4;
    ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(0,0,hr,0,6.29);ctx.stroke();
    ctx.setLineDash([]);

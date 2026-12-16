@@ -1,4 +1,7 @@
-# Luma e o Reino das Marés — Versão 25 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 26 (2D) · JWJ Produções
+
+## Novidades da Versão 26
+- ⭕ **Sem círculo nos inimigos das fases especiais** — o halo vermelho pulsante saiu dos inimigos (morcego, pássaro, abelha, peixe e água-viva), igual às fases normais: não precisa destacar inimigo. O halo ficou só nos obstáculos parados (pedra, nuvem de tempestade, mina, asteroide e satélite).
 
 ## Novidades da Versão 25
 - 🛤️ **Pulos dos trilhos mais baixos** — na corrida de carrinho, o pulo estava alto demais; agora ele sobe bem menos (cerca de metade da altura de antes), mas continua vencendo os vãos entre trilhos, as pedras grandes e os morcegos. O quique ao pisar no inimigo/pedra nos trilhos também ficou mais baixo.
