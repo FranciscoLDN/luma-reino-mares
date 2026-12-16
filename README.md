@@ -1,4 +1,20 @@
-# Luma e o Reino das Marés — Versão 32 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 34 (2D) · JWJ Produções
+
+## Novidades da Versão 34 — fases refeitas, nada se repete
+- 🌪️ **Capítulo 4 não é mais o fim** — o chefe dele agora é o **Rei da Névoa** (some na névoa, chama morcegos de sombra, gira a coroa de espinhos). O **Lorde Vórtex só aparece no capítulo 20**, como chefe final supremo.
+- 🗺️ **20 capítulos × 5 fases, todas diferentes** — cada fase tem **nome, cores do capítulo, elevação do terreno, plataformas opcionais e mecânica próprios**. Nenhum nome de fase se repete nas 100.
+- 👹 **Inimigo assustador único em cada fase** — espécie própria com nome, cor, chifres/antenas/coroa/crista, **olhos vermelhos brilhantes, presas e garras**, comportamento próprio. Nenhum inimigo se repete de uma fase para outra (ajudantes de chefe também são únicos).
+- 💬 **120 amigos novos, nenhum repetido** — 2 por fase normal/de chefe, cada um com nome, profissão, cor e acessório próprios e conversa própria.
+- ⚔️ **20 chefes, 20 tipos e ataques diferentes** — nenhum tipo de chefe se repete.
+- 🛤️ **40 fases especiais diferentes** — nome, modificador próprio (anéis turbo, vento, gravidade pesada/leve, obstáculos juntinhos, velocidade máxima, chuva de conchas, zigue-zague), obstáculos e cores próprios.
+- 🎈 **24 fases bônus diferentes** — cenários novos (cascata de balões, espiral do farol, jardim flutuante, aurora dos corações...) e o bônus muda conforme a fase e a cada vez.
+- 🎵 **Música sempre diferente, acelerada e empolgante** — uma trilha própria para **cada fase** (124–150 BPM), **cada especial** (156–182 BPM) e **cada bônus** (150–176 BPM): melodia, tom e ritmo nunca repetem.
+- 🦊 **Luma parecida com a arte** — echarpe azul-turquesa com ondas, túnica creme de guardiã com barra de ondas azuis, cinto e bolsa marrom com cristal, botas marrons e olhos verde-azulados.
+- 👊 **Soco novo** — botão **SOCO** no celular, tecla **J** no computador, **B** no controle (com escudo, B atira bolha). O soco derruba inimigo de frente (inclusive o espinhoso), quebra obstáculo da fase especial e acerta o chefe quando ele está cansado.
+- 🔍 **Auditoria de bugs das fases** — inimigo nunca nasce em cima do checkpoint/amigo, obstáculo nunca colado na chegada dos trilhos, corações do bônus sempre dentro da tela, nomes/tipos sem duplicar; as 104 fases geram, desenham e rodam sem erro em simulação.
+
+## Novidades da Versão 33
+- 🦊 **Luma sempre visível (auditoria de todas as 104 fases)** — ao cair num buraco ou perder os corações, ela voltava ao checkpoint/início da fase, mas a **câmera ficava longe** e ela **sumia da tela** até a câmera alcançar (foi o que aconteceu no **Capítulo 4, Fase 3**). O mesmo podia acontecer no **portal de espelho** e ao **entrar/sair da fase bônus**. Agora a **câmera pula junto com ela** em todo teletransporte, e uma trava garante que ela **nunca fica fora da tela** (mola que joga alto, queda, empurrão de inimigo). O piscar de invencibilidade também ficou mais visível. Inclui a **Versão 32** (tela tremendo ao vencer o chefe) — publica uma vez só.
 
 ## Novidades da Versão 32
 - 🐛 **Bug da tela tremendo ao vencer o chefe corrigido** — o tremor da tela do golpe final só diminuía durante o jogo; ao pegar o Cristal e entrar na animação de fim de capítulo, ele ficava congelado e a tela tremia sem parar (notado jogando no PC). Agora o tremor diminui em qualquer tela e zera ao entrar nas animações de vitória/capítulo/final e no menu. O tremor curto dos golpes durante a luta continua igual.
