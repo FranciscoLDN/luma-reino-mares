@@ -1,7 +1,7 @@
 {
   "name": "Luma e o Reino das Marés",
   "short_name": "Luma Marés",
-  "description": "JWJ Produções — plataforma 2D original: 10 capítulos fortes, 50 fases longas e difíceis + 4 fases secretas, um chefe diferente em cada capítulo, mapa colorido por mundo, recompensa a cada 100 conchas (+1 vida), suporte a controle de videogame (gamepad), personagens amigos com conversas legendadas em português, especial Onda da Maré e planar com o echarpe.",
+  "description": "JWJ Produções — aventura 2D original de exploração e combate: 10 regiões interligadas, 50 fases + 4 secretas, lâmina direcional com pogo, essência para curar/magia, dash, parede, pulo duplo, faróis de descanso, eco ao cair, atalhos, amuletos, inimigos com padrões e chefes em fases. Celular, PC e controle.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

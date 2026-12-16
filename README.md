@@ -1,4 +1,17 @@
-# Luma e o Reino das Marés — Versão 36 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 37 (2D) · JWJ Produções
+
+## Novidades da Versão 37 — exploração e combate refeitos
+- 🧭 **Dinâmica nova, original da Luma** — inspirada no gênero de exploração/combate preciso: regiões interligadas, rotas altas e baixas, segredos e retorno por atalhos. Arte, nomes, fases, inimigos e chefes continuam próprios do Reino das Marés.
+- 🗡️ **Lâmina da Maré direcional** — ataque de frente, para cima (▲/W) e para baixo no ar (▼/S). Acertar para baixo em inimigo, espinho ou chefe faz a Luma **quicar** e renova dash/pulo duplo.
+- 💙 **Essência da Maré** — enche ao **acertar inimigos** (não enche sozinha). Com **33**, segure **CURAR/H/RB** para canalizar e recuperar 1 coração vulnerável, ou lance a magia **Onda da Maré** direcional.
+- 💨 **Habilidades por região** — **dash** na região 2, **deslizar/pular na parede** na 4 e **pulo duplo** na 6; planar com o echarpe continua.
+- 🏮 **Faróis de descanso** — descansar cura tudo e marca o retorno. Ao cair, o **eco** fica no local com as conchas coletadas na fase e a essência máxima cai para 66; volte e toque no eco para recuperar. Cair de novo antes disso perde as conchas do eco anterior.
+- 🗺️ **Exploração de verdade em cada fase normal/chefe** — parede de cristal quebrável com segredo, portão + alavanca, atalho de volta ao farol, rota alta por cima do portão e **1 amuleto escondido por região** (10 no total) melhorando lâmina/essência/dash/cura.
+- 👹 **Inimigos com padrões legíveis** — bote com aviso “!”, blindado de frente (contorne ou ataque por cima/baixo), atirador, brutamontes de 3 acertos e voador que mergulha na Luma, além das espécies únicas e assustadoras de cada fase.
+- ⚔️ **Chefes em fases** — aos 66% e 33% de vida mudam de fase, aceleram e combinam padrões; após 4 acertos ficam **atordoados**, abrindo janela para bater ou curar. A lâmina acerta o chefe a qualquer momento, não só cansado.
+- 🎮 **Controles novos** — celular: ▲▼ miram, LÂMINA, DASH, segurar CURAR, MAGIA. PC: J lâmina, W/S miram, Shift dash, segurar H cura, C magia. Controle: X lâmina, B dash, Y magia, RB segurar cura, LB conversa.
+- 🔍 **Verificação** — simulação das 54 fases (34 normais/chefe/secretas + 20 especiais), exploração presente em todas as normais, 10 amuletos, zero plataforma flutuante sobre outra, lâmina/pogo/cura/magia/dash/parede quebrável/alavanca/amuleto/eco/fases e atordoamento do chefe testados; sintaxe JS válida. Sem aparelho/controle físico nesta rodada.
+
 
 ## Novidades da Versão 36 — 10 capítulos fortes, fases longas
 - 💪 **10 capítulos fortes no total** — 20 capítulos era muito; agora são **10 capítulos × 5 fases = 50 fases**, todas **longas e difíceis**, + 4 fases secretas. Selo **💪 CAPÍTULO FORTE** em todos os capítulos e no mapa.
