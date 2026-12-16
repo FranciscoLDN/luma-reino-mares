@@ -1,4 +1,13 @@
-# Luma e o Reino das Marés — Versão 40 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 41 (2D) · JWJ Produções
+
+## Novidades da Versão 41 — fases diferentes, bolhas, espinhos visíveis, chefes imponentes
+- 🗺️ **Cada fase do capítulo diferente desde o início** — altura de largada, sobe-e-desce das salas, largura das entradas, conchas, cenário e abertura próprios por fase (antes o começo era igual até a metade).
+- 🫧 **Bolhas funcionando** — é poder da Luma, sempre disponível (botão BOLHA / tecla X / LT no controle); antes exigia escudo ativo e parecia quebrada. No chefe, só acerta quando ele cansar.
+- 🚫 **Sem manivelas nem portões** — o atalho fica aberto direto.
+- ⚠️ **Espinhos bem visíveis** — maiores, sólidos, contorno escuro, ponta vermelha e base de alerta; nada de transparente.
+- 👹 **Chefes maiores e imponentes** (138–172px, desenho acompanha) e **ataque-assinatura diferente para cada um**: muralha de maré, tempestade de penas, chuva de teias, véu de névoa, nuvem de tinta, esporos saltitantes, eco duplo, onda da espada, chuva de pedras e chuva do tornado.
+- 🦊 **Luma menor**, em proporção com a fase (escala 0,92; sentada nos veículos 0,84).
+- 🔍 **Verificação** — simulação: 54 fases geram, 40 primeiras metades todas distintas, zero manivela/portão, bolha sai sem escudo, 10 chefes com assinatura disparando, zero plataforma flutuante sobre outra, desenho ok. Sem aparelho físico: validar jogando.
 
 ## Novidades da Versão 40 — MARÉ VIVA: a identidade própria da Luma
 - 🔔 **Sugestão original, sem copiar outro jogo** — saiu tudo que veio das comparações (dash em 8 direções, escalar parede, lâmina direcional, essência/cura canalizada, eco, amuletos). O poder da Luma agora é o que só a guardiã do farol tem: **comandar o mar**.
