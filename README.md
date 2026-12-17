@@ -1,4 +1,12 @@
-# Luma e o Reino das Marés — Versão 48 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 49 (2D) · JWJ Produções
+
+## Novidades da Versão 49 — chefes revisados e aterrorizantes, visual limpo
+- 🐛 **Bug do chefe voador corrigido** — coruja, morcego, Rei da Névoa e Vórtex afundavam no chão durante o rasante/investida (até 61px para dentro da arena). Agora nenhum ataque passa do chão e o chefe fica inteiro dentro da arena.
+- 🐛 **Bug ao perder vida no chefe corrigido** — a Luma voltava ao checkpoint, mas a trava da arena teleportava ela de volta para dentro da luta. Agora o encontro reinicia: ela volta pelo caminho e o chefe entra de novo, com a vida cheia.
+- 🐛 **Pisada no chefe** — cair rápido na cabeça dele podia virar dano em vez de acerto; a janela da pisada ficou justa. Ajudantes invocados somem quando o chefe cai e andam na velocidade do capítulo.
+- 👹 **Chefes mais aterrorizantes, sem poluir** — aura sombria de espinhos pulsando atrás de cada chefe e olhos vermelhos brilhantes no lugar certo de cada um (antes os olhos flutuavam no mesmo ponto em todos os chefes). No ataque anunciado e na fase final a aura avermelha.
+- 🧹 **Visual limpo: menos plataformas e trampolins** — o elemento temático da fase aparece uma vez (antes em 4 salas), acabou a cadeia de trampolins e o trampolim da abertura do chefe, o zigue-zague perdeu a plataforma do meio, as saídas das salas não sobrepõem mais a entrada da seguinte e metade dos enfeites do cenário saiu.
+- 📦 Inclui a Versão 48 (poderes diferenciados da estrela) — publica uma vez só.
 
 ## Novidades da Versão 48 — poderes diferenciados da estrela da caixa
 - ⭐ **Cada estrela, um poder diferente** — bater no bloco dourado não dá mais só escudo/bolha: a estrela sai com o ícone e o nome do poder e roda por 10 poderes diferentes (rodízio por fase e por estrela pega, sem repetir em sequência).
