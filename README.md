@@ -1,5 +1,14 @@
-# Luma e o Reino das Marés — Versão 72 (controle na pausa e nos menus) · JWJ Produções
+# Luma e o Reino das Marés — Versão 74 (chefes vivos: ataque, reação e derrota) · JWJ Produções
 
+> **Versão 74 — chefes vivos** (Francisco: "os chefes estão bonitos, porém estáticos e sem reações, não tem animação de ataque, animação de quando é atingido e nem animação quando é derrotado").
+> - 👹 **Idle vivo**: respiração, balanço, passo pesado no chão, voo ondulando nos voadores, entrada rugindo e 💢 quando enfurecido.
+> - ⚔️ **Ataque animado**: antecipação agachando e tremendo; golpe por tipo — salto estica no ar, investida inclina com linhas de velocidade, mergulho/queda alonga, tiro/onda tem arco do golpe, tornado tem anéis girando, teleporte pisca.
+> - 💢 **Reação ao apanhar**: recuo para longe da Luma, tremida, achatada de impacto, flash e estrela de impacto.
+> - 💫 **Derrota animada**: recua, cai de lado com estrelas girando, poeira ao bater no chão e desvanesce — o Cristal surge no fim da animação. Janela de dano cansado (estrelas + suor) e dificuldade iguais.
+> - Cache `luma-reino-mares-v74-chefes-vivos`.
+>
+> **Versão 73 — trampolim livre** (Francisco: trampolins debaixo de caixas de estrela inutilizáveis). Auditoria das 54 fases: trampolim bloqueado anda para o lado até ficar livre. Cache `luma-reino-mares-v73-trampolim-livre`.
+>
 > **Versão 72 — pausa e menus pelo controle** (Francisco: "a pausa na Luma tambem com controle nao da pra mexer").
 > - 🎮 **Foco amarelo visível** na pausa, menu/mapa, como jogar, loja, conquistas, missão, editor, extras, acessibilidade, fim de fase e final da história: analógico/setinhas movem (segurar repete), **A confirma**, **B/Start volta** (na pausa, despausa) e Back volta ao menu.
 > - ⏸️ Pausar pelo Start já mostra o foco em **Continuar**; primeiro toque numa direção após pausar pelo toque só mostra o foco, o próximo move. Toque/mouse limpa o foco até o controle ser usado de novo.
