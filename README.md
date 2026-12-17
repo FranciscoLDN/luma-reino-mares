@@ -1,4 +1,9 @@
-# Luma e o Reino das Marés — Versão 71 (auditoria completa) · JWJ Produções
+# Luma e o Reino das Marés — Versão 72 (controle na pausa e nos menus) · JWJ Produções
+
+> **Versão 72 — pausa e menus pelo controle** (Francisco: "a pausa na Luma tambem com controle nao da pra mexer").
+> - 🎮 **Foco amarelo visível** na pausa, menu/mapa, como jogar, loja, conquistas, missão, editor, extras, acessibilidade, fim de fase e final da história: analógico/setinhas movem (segurar repete), **A confirma**, **B/Start volta** (na pausa, despausa) e Back volta ao menu.
+> - ⏸️ Pausar pelo Start já mostra o foco em **Continuar**; primeiro toque numa direção após pausar pelo toque só mostra o foco, o próximo move. Toque/mouse limpa o foco até o controle ser usado de novo.
+> - Cache `luma-reino-mares-v72-controle-pausa-menus`.
 
 > **Versão 71 — nado, capítulo 1 sem pulo duplo e auditoria completa** (pedido do Francisco testando a v70: "ela ta bugando ao nadar", fases do capítulo 1 exigindo pulo duplo antes do chefe 1, e "analisar tudo para ver onde mais tem bug e onde mais teria que deixar no novo formato 2.5D").
 > - 🏊 **Nado corrigido**: ela não sai mais do estado de nado ao afundar (antes caía com gravidade e respawnava), fôlego só gasta com a cabeça submersa, salto de saída da água sem freio da flutuação, segurar PULAR sobe / ↓ mergulha, braçada sem pular quadros.
