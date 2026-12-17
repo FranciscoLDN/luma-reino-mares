@@ -1,5 +1,7 @@
 # Luma e o Reino das Marés — Versão 56 (2D) · JWJ Produções
 
+> Atualização de ícone do app: tela inicial restaurada ao visual anterior aprovado; novo ícone PWA (192/512/maskable/apple-touch) para a foto do app no celular. Cache `luma-reino-mares-v61-icone-app`.
+
 ## Novidades da Versão 56 — mais leve no navegador (sem mudar o jogo)
 - 🐢➡️⚡ **Causa da lentidão** (Francisco abriu o link pelo navegador e ficou lento): o jogo desenhava em resolução interna dobrada (DPR até 2 = 4× os pixels), redesenhava a textura completa de cada plataforma e dezenas de gradientes a cada frame, usava desfoque de fundo (backdrop-filter) nos painéis/botões sobre o canvas animado e o service worker buscava tudo na rede antes de usar o cache — abrir esperava a rede mesmo já tendo o jogo guardado.
 - 🎚️ **Resolução adaptativa**: teto interno 1.5 e degraus automáticos conforme o aparelho — se o ritmo cair, a nitidez interna desce um degrau; se sobrar fôlego, volta a subir. Layout, botões grandes nos cantos e visual aprovados iguais.
@@ -322,3 +324,19 @@ Cada fase de plataforma tem perfil de terreno próprio (subida, descida, pico, v
 ## Versão 57 — câmera perto na horizontal
 - No celular deitado, a altura visível da fase caiu de 540 para 430 unidades: Luma, plataformas e chefe ficam ~26% maiores e a fase ocupa a tela, sem impressão de jogo afastado/pequeno.
 - Câmera da paisagem centra a Luma um pouco mais alto, longe da fileira de botões; retrato e otimizações de leveza da v56 intactos.
+
+## Versão 58 — HUD lateral compacto
+- A parte de cima com os corações diminuiu bem: vidas, corações em número (❤️ atual/máximo), conchas, maré e as barrinhas de especial/planar ficam numa coluna estreita encostada na lateral esquerda, em retrato e paisagem.
+- Som e pausa acompanham a coluna em botões menores; centro e topo da fase ficam livres, sem mudar botões grandes dos cantos, câmera da v57 nem leveza da v56.
+
+## Versão 59 — tutorial temporário, sem ficar na tela
+- A informação de tutorial da primeira fase não fica ocupando a tela: cada dica é curta, aparece uma por vez, some sozinha em poucos segundos (3,8s) ou ao avançar para o próximo passo, e tem botão **×** para fechar/encerrar o tutorial na hora.
+- No começo da primeira fase não empilha mais aviso de fase + capítulo + tutorial em sequência no topo.
+- Para rever as instruções, use **Como jogar** no menu ou **Como jogar / rever tutorial** na pausa; voltar da ajuda retorna para onde a pessoa estava.
+- HUD lateral compacto da v58, câmera perto na horizontal da v57 e leveza da v56 mantidos.
+- ⭐ **Caixa da estrela visível e sólida**: toda fase de plataforma tem caixas douradas grandes, com estrela e contorno forte. Dá para pousar/subir em cima, ela bloqueia dos lados e não atravessa pulando; bater por baixo libera a estrela/poder.
+
+## Versão 60 — auditoria de bugs
+- Cair no abismo durante a invencibilidade de um dano recente agora volta na hora ao último chão seguro, sem coração extra — antes a Luma caía para fora da tela por até ~2 segundos antes de voltar.
+- O último chão seguro só é marcado em apoio estável: plataforma que some, plataforma móvel, jangada, bloco quebrável e portão não viram ponto de retorno (podiam não estar mais lá e ela caía de novo).
+- Em tela estreita sem toque (janela pequena ou tablet com mouse), os botões usam a mesma grade dos cantos do celular — antes a fileira antiga estourava a largura e PULAR/CORRER ficavam fora da tela em retrato.

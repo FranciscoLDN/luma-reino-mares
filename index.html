@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0e5a7a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;background:#0e5a7a}
@@ -167,7 +168,10 @@
      Hierarquia: andar/PULAR maiores, CORRER/SOCO/BOLHA médios-grandes,
      MARÉ/ESPECIAL/ESQUIVA/FORMA médios. IDs vencem as regras antigas
      de tela em pé que seguravam o tamanho em retrato. */
-  @media (pointer:coarse){
+  /* v60: a grade de botões também vale em tela estreita sem toque
+     (janela pequena/tablet com mouse) — antes a fileira antiga
+     estourava a largura e PULAR/CORRER ficavam fora da tela */
+  @media (pointer:coarse),(max-width:700px){
     #touch{inset:0;padding:0}
     body.playing #touch{display:block}
     .tgroup{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom))}
@@ -198,7 +202,7 @@
     .tbtn.on{opacity:1;transform:scale(.96);background:rgba(255,176,60,.72)}
     #talkBtn{bottom:calc(282px + env(safe-area-inset-bottom))}
   }
-  @media (pointer:coarse) and (orientation:portrait){
+  @media (pointer:coarse) and (orientation:portrait),(max-width:700px) and (orientation:portrait){
     #touch .tgroup.move{left:calc(8px + env(safe-area-inset-left));gap:8px}
     #touch .tgroup.actions{right:calc(8px + env(safe-area-inset-right));
       grid-template-columns:clamp(62px,17vw,70px) clamp(62px,17vw,70px) clamp(80px,21.5vw,88px);
@@ -212,7 +216,7 @@
     #tSpecial{font-size:10px}
     #talkBtn{bottom:calc(252px + env(safe-area-inset-bottom))}
   }
-  @media (pointer:coarse) and (orientation:landscape) and (max-height:420px){
+  @media (pointer:coarse) and (orientation:landscape) and (max-height:420px),(max-width:900px) and (orientation:landscape) and (max-height:420px){
     #touch .tgroup.actions{
       grid-template-columns:clamp(64px,18vh,72px) clamp(64px,18vh,72px) clamp(82px,23vh,90px);
       grid-template-rows:clamp(58px,16vh,64px) clamp(64px,18vh,72px) clamp(82px,23vh,90px);gap:6px}
@@ -226,7 +230,7 @@
     #talkBtn{bottom:calc(264px + env(safe-area-inset-bottom))}
   }
   /* v55: telas bem pequenas — todos continuam grandes sem se sobrepor */
-  @media (pointer:coarse) and (orientation:portrait) and (max-width:350px){
+  @media (orientation:portrait) and (max-width:350px){
     #touch .tgroup.move{left:calc(6px + env(safe-area-inset-left));gap:6px}
     #touch .tgroup.actions{right:calc(6px + env(safe-area-inset-right));
       grid-template-columns:58px 58px 74px;grid-template-rows:54px 58px 74px;gap:4px}
@@ -238,7 +242,7 @@
     #tSpecial{font-size:9.5px}
     #talkBtn{bottom:calc(224px + env(safe-area-inset-bottom))}
   }
-  @media (pointer:coarse) and (orientation:landscape) and (max-height:320px){
+  @media (orientation:landscape) and (max-height:320px){
     #touch .tgroup.actions{grid-template-columns:60px 60px 76px;
       grid-template-rows:56px 60px 76px;gap:5px}
     #tLeft,#tRight{width:clamp(72px,23vh,76px);height:clamp(72px,23vh,76px);
@@ -250,13 +254,59 @@
     #tSpecial{font-size:9.5px}
     #talkBtn{bottom:calc(228px + env(safe-area-inset-bottom))}
   }
+
+  /* v58: HUD bem menor e encostado na lateral esquerda. Corações
+     viram número (❤️ 5/5), sem fileira gigante atravessando o topo;
+     vidas, conchas, maré e as duas barrinhas ficam numa coluna
+     estreita, liberando o centro e o topo da fase. */
+  #hud{top:calc(6px + env(safe-area-inset-top));
+    left:calc(6px + env(safe-area-inset-left));right:auto;
+    width:88px;padding:0;display:flex;flex-direction:column;
+    align-items:stretch;gap:5px}
+  #hudMain{display:flex;flex-direction:column;gap:4px;width:100%}
+  #hud .box{padding:5px 7px;border-width:1.5px;border-radius:11px;
+    font-size:13px;line-height:1.3;white-space:nowrap}
+  #hud .hudRow{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  #hud .hudRow small{font-size:10px;opacity:.82;font-weight:800}
+  #energyWrap,#glideWrap{width:100%;margin:0;border-width:1.5px;padding:1.5px}
+  #energyBar,#glideBar{height:6px}
+  #glideWrap .glideIcon{font-size:9px;margin-left:2px}
+  #hudBtns{width:100%;gap:5px}
+  #hudBtns .iconBtn{flex:1;width:auto;height:36px;border-width:1.5px;
+    border-radius:10px;font-size:17px;padding:0}
+  #stageLabel{top:calc(8px + env(safe-area-inset-top));
+    left:calc(50% + 47px);width:min(420px,58vw)}
+  #toast{left:calc(102px + env(safe-area-inset-left));
+    top:calc(8px + env(safe-area-inset-top));bottom:auto;
+    max-width:min(310px,calc(100vw - 114px))}
+  @media (orientation:portrait){
+    #hud{width:82px}
+    #hud .box{font-size:12.5px;padding:5px 6px}
+    #hudBtns .iconBtn{height:34px;font-size:16px}
+    #stageLabel{top:calc(8px + env(safe-area-inset-top));
+      left:calc(50% + 44px);width:calc(100vw - 112px)}
+    #toast{left:calc(96px + env(safe-area-inset-left));
+      max-width:calc(100vw - 108px)}
+  }
+  body.force-vertical #stageLabel{top:calc(8px + env(safe-area-inset-top));
+    left:calc(50% + 44px);width:min(560px,calc(100vw - 112px))}
+  body.force-vertical #toast{bottom:auto}
+  /* v59: tutorial é só uma dica curta e temporária, com fechar;
+     nunca vira faixa/painel permanente durante a fase. */
+  #toast{display:flex;align-items:flex-start;gap:7px}
+  #toastText{flex:1}
+  #toastClose{display:none;flex:0 0 28px;width:28px;height:28px;margin:-3px -5px -3px 0;
+    border:1.5px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.16);
+    color:#fff;font:900 17px/1 inherit;cursor:pointer;pointer-events:auto;padding:0}
+  #toast.tutorial #toastClose{display:block}
+  #toastClose:active{transform:scale(.92)}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 
 <div id="hud" class="hidden">
-  <div><div class="box" id="hudLeft">❤️❤️❤️ &nbsp;🐚 0</div>
+  <div id="hudMain"><div class="box" id="hudLeft">🦊×5 ❤️ 5/5</div>
   <div id="energyWrap" title="Especial Onda da Maré — a barrinha enche sozinha"><div id="energyBar"></div></div>
   <div id="glideWrap" title="Planar com o echarpe — a barrinha gasta ao flutuar e recarrega no chão"><span class="glideIcon">🧣</span><div id="glideTrack"><div id="glideBar"></div></div></div></div>
   <div id="hudBtns">
@@ -271,7 +321,7 @@
 </div>
 <div id="rotate"></div>
 <div id="finaleUi" class="hidden"><div id="finaleBarWrap"><div id="finaleBar"></div></div><button id="btnSkipFinale" class="hidden">Pular »</button></div>
-<div id="toast" class="hidden"></div>
+<div id="toast" class="hidden" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastClose" aria-label="Fechar dica do tutorial">×</button></div>
 <button id="talkBtn" class="hidden">💬 FALAR</button>
 <div id="dialogue" class="hidden" role="dialog" aria-label="Conversa legendada em português">
   <div id="dlgHead"><div id="dlgFace">🦊</div><div><div id="dlgName">Luma</div><div id="dlgRole"></div></div></div>
@@ -350,7 +400,8 @@
       🐢🐋 <b>Plataformas vivas:</b> tartarugas e baleias carregam a Luma em algumas fases. Cuidado com a <b>correnteza</b> e o <b>redemoinho</b> nadando!<br>
       💨 <b>Esquiva:</b> botão <b>ESQUIVA</b> (tecla <b>L</b>) · 🧗 <b>pulo na parede:</b> encoste na parede e pule de novo · 🏊 <b>nadando</b>, segure <b>CORRER</b> para nadar rápido.<br>
       🌊 <b>Transformação da Maré:</b> liberada na evolução/loja; tecla <b>G</b> com a barrinha cheia. No menu: 🐚 loja (roupas/mascotes), 🏆 conquistas, 📅 missão do dia, 🛠️ editor de fases, ✨ extras (cooperativo, chefe secreto, New Game+) e ♿ acessibilidade.<br>
-      🎮 <b>Controle:</b> analógico/setinhas · A pula · X soco · <b>LT bolha</b> · B corre · <b>RB maré</b> · Y especial · LB conversa.
+      🎮 <b>Controle:</b> analógico/setinhas · A pula · X soco · <b>LT bolha</b> · B corre · <b>RB maré</b> · Y especial · LB conversa.<br>
+      👋 <b>Tutorial:</b> as dicas da primeira fase são curtas, somem sozinhas em poucos segundos e podem ser fechadas no <b>×</b>. Para rever as instruções, use <b>Como jogar</b> no menu ou na pausa.
     </p>
     <button class="btn blue" id="btnBack">Voltar</button>
   </div>
@@ -368,6 +419,7 @@
   <div class="panel" style="max-width:420px">
     <h1 style="font-size:36px">⏸️ Pausa</h1>
     <button class="btn" id="btnResume">Continuar</button><br>
+    <button class="btn alt" id="btnHowPause">Como jogar / rever tutorial</button><br>
     <button class="btn alt" id="btnRestart">Reiniciar fase</button><br>
     <button class="btn blue" id="btnPhoto">📸 Modo foto</button><br>
     <button class="btn blue" id="btnMenu">Menu</button><br>
@@ -1110,7 +1162,16 @@ function updateEnergyBar(){const w=$('energyWrap'),b=$('energyBar'),btn=$('tSpec
 function updateGlideBar(){const w=$('glideWrap'),b=$('glideBar');if(!w||!b)return;
  const v=clamp(player.glideStamina===undefined?100:player.glideStamina,0,100);
  b.style.width=Math.round(v)+'%';w.classList.toggle('low',v<30);}
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('hidden');toastT=2.6;}
+let toastKind='',tutorialToastTimer=0;
+function hideToast(){toastT=0;toastKind='';const el=$('toast');el.classList.add('hidden');el.classList.remove('tutorial');}
+function toast(msg,seconds,kind){const el=$('toast');$('toastText').textContent=msg;
+ el.classList.toggle('tutorial',kind==='tutorial');el.classList.remove('hidden');
+ toastKind=kind||'';toastT=seconds||2.6;}
+function tutorialToast(msg){toast(msg,3.8,'tutorial');}
+function dismissTutorial(){clearTimeout(tutorialToastTimer);tutorialToastTimer=0;
+ if(typeof save!=='undefined'&&typeof V51_TUTORIAL!=='undefined'&&save.tutorial<V51_TUTORIAL.length){
+  save.tutorial=V51_TUTORIAL.length;persist();}
+ hideToast();}
 /* v24: a caixa de itens do topo (vidas/corações/conchas + energia),
    os botões, a barra do chefe e os avisos ficam transparentes
    quando a Luma passa atrás deles, para não cobrir o personagem */
@@ -2276,7 +2337,7 @@ function genLevel(idx){
       a só 86px da plataforma (a cabeça da Luma quase encostava,
       "caixinha muito baixa"); agora são 141px, altura clássica
       de bater pulando da plataforma, sem bater a cabeça andando */
-   blocks.push({x:x0+478,y:150,w:44,h:44,hit:false,kind:'star',bump:0});
+   blocks.push({x:x0+476,y:146,w:48,h:48,hit:false,kind:'star',bump:0,solid:true});
    exitSolid(720,yOut);}
   else{ /* descida controlada com recargas */
    float(x0+330+J(),Math.min(yIn,yOut)-60,W(114));refill(x0+470,Math.min(yIn,yOut)+10);
@@ -2292,6 +2353,21 @@ function genLevel(idx){
    else if(feature===5)foe(r+20,x0+300+J(),yIn);}
   if(pat!==6&&pat!==8&&r%2===1)foe(r,x0+120+Math.floor(R()*4)*34,yIn);
   if(r%2===0)props.push({kind:['palm','tree','crystal','lamp'][(world+r+slot)%4],x:x0+56+Math.floor(R()*5)*42,y:yIn+2,s:.78+R()*.42}); /* v49: cenário limpo, metade dos enfeites */
+ }
+ /* v59: caixa da estrela garantida e bem visível em toda fase de
+    plataforma (normal, chefe e secreta), não só quando o padrão
+    8 aparece. Fica sobre a entrada de duas salas, com o fundo a
+    132px do apoio: bate a cabeça pulando por baixo e o topo fica
+    a 180px, alcançável para pousar/subir nela no pulo normal. */
+ for(const r of[1,6]){
+  if(r>=rooms)continue;
+  const supportY=heights[r];
+  for(const off of[132,176,92]){
+   const bx=roomX[r]+off,by=supportY-180;
+   const overlaps=plats.some(pl=>bx<pl.x+pl.w&&bx+48>pl.x&&by<pl.y+pl.h&&by+48>pl.y&&pl.y!==supportY)
+    ||blocks.some(b=>Math.abs(b.x-bx)<64&&Math.abs(b.y-by)<64);
+   if(!overlaps){blocks.push({x:bx,y:by,w:48,h:48,hit:false,kind:'star',bump:0,solid:true});break;}
+  }
  }
  /* descida final até a arena/cristal */
  solid(arenaX-40,460,1160,180,world===0?'sand':world===1?'leaf':world===2?'crystal':'stone');
@@ -2375,10 +2451,13 @@ function startLevel(idx,spawnBench){
  $('bossBarWrap').classList.add('hidden');$('bossName').textContent='';
  v51StartLevel(idx);updateHud();if(L.special){musicIntensity=1;startMusic(levelIdx,'special');}
  else startMusic(idx);
- toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe no fim: '+LEVELS[idx].boss+'!':L.special?' — travessia especial! 🏁':' — explore, abra atalhos e chegue ao Cristal 💎')
-  +' · 🔔 MARÉ (F) faz o mar subir/descer');
+ /* v59: na primeira fase com tutorial pendente, não empilha aviso
+    de fase + capítulo + tutorial ocupando o topo em sequência. */
+ if(!(idx===0&&save.tutorial<V51_TUTORIAL.length))
+  toast(LEVELS[idx].icon+' '+LEVELS[idx].mech+(L.bossPhase?' — ⚔️ chefe no fim: '+LEVELS[idx].boss+'!':L.special?' — travessia especial! 🏁':' — explore, abra atalhos e chegue ao Cristal 💎')
+   +' · 🔔 MARÉ (F) faz o mar subir/descer');
 }
-function toMenu(){shake=0;state='menu';v51ToMenu();dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
+function toMenu(){shake=0;state='menu';clearTimeout(tutorialToastTimer);tutorialToastTimer=0;hideToast();v51ToMenu();dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
  $('hud').classList.add('hidden');$('stageLabel').classList.add('hidden');
  $('pauseOv').classList.add('hidden');$('endOv').classList.add('hidden');$('how').classList.add('hidden');
  buildMenu();$('menu').classList.remove('hidden');
@@ -2397,13 +2476,16 @@ const STAR_POWER_KINDS=['fire','ice','bolt','triple','magnet','double','invincib
 function nextStarPower(){const kind=STAR_POWER_KINDS[(levelIdx*3+save.starCount)%STAR_POWER_KINDS.length];
  save.starCount++;persist();return kind;}
 function updateHud(){updateEnergyBar();
- const hearts=save.maxHearts<=10
-  ?'❤️'.repeat(clamp(player.hearts,0,save.maxHearts))+'🖤'.repeat(clamp(save.maxHearts-player.hearts,0,save.maxHearts))
-  :'❤️ '+Math.max(0,player.hearts)+'/'+save.maxHearts;
- $('hudLeft').innerHTML='🦊×'+save.lives+' &nbsp;'+hearts+
-  ' &nbsp;'+(tide.high?'🌊 MARÉ ALTA':'🏖️ maré baixa')+' &nbsp;🐚 '+player.shells+' <small>('+save.totalShells+')</small>'+
-  (player.swimming?' &nbsp;🫧 '+Math.max(0,(player.breath||7)).toFixed(0)+'s':'')+(player.shield?' &nbsp;⭐':'')+
-  (player.power?' &nbsp;'+POWER_INFO[player.power.kind][0]+' '+Math.ceil(player.power.t)+'s':'');}
+ /* v58: leitura rápida em coluna lateral — um coração com número,
+    sem repetir emoji até atravessar a parte de cima da tela. */
+ const extras=(player.swimming?'🫧 '+Math.max(0,(player.breath||7)).toFixed(0)+'s':'')+
+  (player.shield?(player.swimming?' ':'')+'⭐':'')+
+  (player.power?((player.swimming||player.shield)?' ':'')+POWER_INFO[player.power.kind][0]+' '+Math.ceil(player.power.t)+'s':'');
+ $('hudLeft').innerHTML=
+  '<span class="hudRow"><span>🦊×'+save.lives+'</span><span>❤️ '+Math.max(0,player.hearts)+'/'+save.maxHearts+'</span></span>'+
+  '<span class="hudRow"><span>🐚 '+player.shells+'</span><small>/ '+save.totalShells+'</small></span>'+
+  '<span class="hudRow"><span>'+(tide.high?'🌊':'🏖️')+'</span><small>'+(tide.high?'MARÉ ALTA':'maré baixa')+'</small></span>'+
+  (extras?'<span class="hudRow"><span>'+extras+'</span></span>':'');}
 function endScreen(title,text,btns){state='end';document.body.classList.remove('playing');
  $('endTitle').innerHTML=title;$('endText').innerHTML=text;
  const box=$('endBtns');box.innerHTML='';
@@ -2447,7 +2529,7 @@ let introSeen=false;try{introSeen=localStorage.getItem('luma2d-intro-seen')==='1
 function startVictory(){
  const v=VICTORY[levelIdx%12];
  shake=0;state='victory';victoryT=0;victoryStart=performance.now();
- particles=[];floaters=[];shots=[];bubbles=[];toastT=0;$('toast').classList.add('hidden');
+ particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
  for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');
@@ -2486,7 +2568,7 @@ const INTRO=[
  {world:0,track:2,title:'✨ A aventura começa agora!',cap:'pule, explore e derrote o chefe de cada capítulo!'}];
 function startIntro(next){
  introNext=next;state='intro';introT=0;introStart=performance.now();introScene=-1;
- particles=[];floaters=[];shots=[];bubbles=[];toastT=0;$('toast').classList.add('hidden');
+ particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
  for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');
@@ -2788,7 +2870,7 @@ const CHAPTER_END=[
 let chapterT=0,chapterStart=0,chapterPathStarted=false;
 function startChapterEnd(){
  shake=0;state='chapter';chapterT=0;chapterStart=performance.now();chapterPathStarted=false;
- particles=[];floaters=[];shots=[];bubbles=[];toastT=0;$('toast').classList.add('hidden');
+ particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
  for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');
@@ -3021,7 +3103,7 @@ function drawChapter(W){
 
 /* animação final: 20 segundos recapitulando a aventura pelos 4 mundos */
 function startFinale(){
- shake=0;state='finale';finaleT=0;finaleScene=-1;finaleCollected=0;finaleStart=performance.now();particles=[];floaters=[];toastT=0;$('toast').classList.add('hidden');
+ shake=0;state='finale';finaleT=0;finaleScene=-1;finaleCollected=0;finaleStart=performance.now();particles=[];floaters=[];hideToast();
  document.body.classList.remove('playing');
  for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');
@@ -3156,14 +3238,20 @@ function toggleSound(){muted=!muted;try{localStorage.setItem('luma2d-muted',mute
 function togglePause(){if(state==='play'){state='pause';$('pauseOv').classList.remove('hidden');}
  else if(state==='pause'){state='play';$('pauseOv').classList.add('hidden');}}
 $('btnSound').onclick=()=>{audio();toggleSound();};
+$('toastClose').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dismissTutorial();});
+let howReturn='menu';
+function openHow(from){howReturn=from;$('menu').classList.add('hidden');$('pauseOv').classList.add('hidden');$('how').classList.remove('hidden');}
 $('btnPause').onclick=()=>togglePause();
 $('btnResume').onclick=()=>togglePause();
+$('btnHowPause').onclick=()=>openHow('pause');
 $('btnRestart').onclick=()=>startLevel(levelIdx);
 $('btnMenu').onclick=()=>toMenu();
 $('btnPlay').onclick=()=>{audio();const t=Math.min(save.unlocked-1,TOTAL_LEVELS-1);if(!introSeen)startIntro(t);else startLevel(t);};
 $('btnIntro').onclick=()=>{audio();startIntro('menu');};
-$('btnHow').onclick=()=>{$('menu').classList.add('hidden');$('how').classList.remove('hidden');};
- $('btnBack').onclick=()=>{$('how').classList.add('hidden');$('menu').classList.remove('hidden');};
+$('btnHow').onclick=()=>openHow('menu');
+$('btnBack').onclick=()=>{$('how').classList.add('hidden');
+ if(howReturn==='pause'&&state==='pause')$('pauseOv').classList.remove('hidden');
+ else $('menu').classList.remove('hidden');};
 $('btnFinale').onclick=()=>{audio();startFinale();};
 $('btnSkipFinale').onclick=()=>{if(state==='intro'&&introT>1.5)finishIntro();else if(state==='chapter'&&chapterT>1.5)finishChapterEnd();else if(state==='victory'&&victoryT>1.5)finishVictory();else if(finaleT>1.5)finishFinale();};
 function buildMenu(){
@@ -3438,12 +3526,28 @@ function hazardHit(){const p=player;
  if(p.hearts<=0){p.dead=true;setTimeout(()=>loseLife(),500);return;}
  p.x=p.lastSafe.x;p.y=p.lastSafe.y;p.vx=0;p.vy=0;p.airDash=false;p.stamina=170;p.invuln=Math.max(1.2,diff().invuln*.7);snapCamToPlayer();
  toast('💔 -1 coração · restam ❤️×'+p.hearts+' · 🦊×'+save.lives+' vidas — de volta ao último chão seguro');}
-function respawn(){hazardHit();}
+function respawn(){ /* v60: cair no abismo SEMPRE volta ao chão seguro,
+   mesmo durante a invencibilidade de um dano recente — antes o
+   hazardHit() ignorava a queda e a Luma caía para fora da tela
+   por até ~2s (y passava de 2500) antes de voltar. Sem coração
+   extra: o dano recente já foi pago. */
+ const p=player;if(p.dead)return;
+ if(p.invuln>0&&!p.shield){p.x=p.lastSafe.x;p.y=p.lastSafe.y;p.vx=0;p.vy=0;
+  p.airDash=false;p.invuln=Math.max(p.invuln,1.2);snapCamToPlayer();return;}
+ hazardHit();}
 
 /* ---------------- física / atualização ---------------- */
 function platSolid(p){return p.solid!==false;}
+function hitStarBlock(b){
+ if(!b||b.hit)return;
+ b.hit=true;b.bump=1;sfx('block');
+ if(b.kind==='star'){L.pickup={x:b.x+b.w/2,y:b.y-26,vy:-130,t:0,kind:nextStarPower()};}
+ else{addShells(5,b.x,b.y);floater(b.x+b.w/2,b.y-16,'+5 🐚','#ffd94d');sfx('shell');updateHud();}
+}
 function collide(e,dt){
- const solids=L.plats.concat((L.breakables||[]).filter(b=>!b.dead),(L.gates||[]).filter(g=>!g.open));
+ /* v59: caixa da estrela é bloco sólido de verdade — pousa em
+    cima, bate dos lados e não atravessa pulando. */
+ const solids=L.plats.concat(L.blocks||[],(L.breakables||[]).filter(b=>!b.dead),(L.gates||[]).filter(g=>!g.open));
  e.wallDir=0;e.x+=e.vx*dt;
  for(const p of solids){if(p.oneWay||!platSolid(p))continue;
   if(e.x+e.w>p.x&&e.x<p.x+p.w&&e.y+e.h>p.y+4&&e.y<p.y+p.h-4){
@@ -3453,7 +3557,10 @@ function collide(e,dt){
  for(const p of solids){if(!platSolid(p))continue;
   if(e.x+e.w>p.x+2&&e.x<p.x+p.w-2&&e.y+e.h>p.y&&e.y<p.y+p.h){
    if(e.vy>=0&&prevBottom<=p.y+22){e.y=p.y-e.h;e.vy=0;e.onGround=true;e.groundPlat=p;}
-   else if(!p.oneWay&&e.vy<0&&p.y+p.h-e.y<30){e.y=p.y+p.h;e.vy=10;}}}
+   else if(!p.oneWay&&e.vy<0&&p.y+p.h-e.y<30){
+    e.y=p.y+p.h;e.vy=60;
+    if(e===player&&p.kind==='star')hitStarBlock(p);
+   }}}
 }
 
 /* ---------------- fase bônus dos balões 🎈 ----------------
@@ -3690,7 +3797,7 @@ function update(dt){
  updateHudDim(); /* caixa do topo transparente atrás da Luma */
  areaTitleT=Math.max(0,areaTitleT-dt); /* barrinha do especial enche sozinha */
  if(specialFxT>0){specialFxT-=dt;dt*=.22; /* câmera lenta na animação */}
- if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.add('hidden');}
+ if(toastT>0){toastT-=dt;if(toastT<=0)hideToast();}
  particles=particles.filter(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=520*dt;return p.t<p.life;});
  floaters=floaters.filter(f=>{f.t+=dt;f.y-=44*dt;return f.t<1.1;});
  if(state==='intro'){updateIntro(dt);return;}
@@ -3779,7 +3886,13 @@ function update(dt){
  p.jbuf-=dt;
  const jumpKey=keys[' ']||keys['z']||keys['arrowup']||(!save.coop&&keys['w']);
  p.springT=Math.max(0,(p.springT||0)-dt);
- if(p.onGround){p.doubleJump=false;p.airDash=false;p.lastSafe={x:p.x,y:p.y};}
+ if(p.onGround){p.doubleJump=false;p.airDash=false;
+  /* v60: chão seguro só em apoio estável — plataforma que some,
+     móvel, jangada, bloco quebrável ou portão podem não estar
+     mais lá no retorno e a Luma caía de novo perdendo coração */
+  const gp=p.groundPlat;
+  if(gp&&!gp.vanish&&!gp.move&&!gp.raft&&gp.hp===undefined&&gp.open===undefined)
+   p.lastSafe={x:p.x,y:p.y};}
  if(p.jbuf>0&&p.coyote>0){
   p.vy=(p.power&&p.power.kind==='feather')?-920:-835;p.coyote=0;p.jbuf=0;p.springT=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
  else if(p.jbuf>0&&p.springT>.25){p.vy=Math.min(p.vy,-1340);p.jbuf=0;sfx('spring');
@@ -3805,11 +3918,7 @@ function update(dt){
    const boost=jumpKey||p.jbuf>0;
    p.vy=boost?-1360:-1180;p.springT=.6;p.jbuf=0;p.coyote=0;s.sq=1;sfx('spring');
    burst(p.x+18,s.y,'#ffd94d',12,130);}}
- for(const b of L.blocks){b.bump=Math.max(0,b.bump-dt*4);
-  if(!b.hit&&p.vy<0&&p.x+p.w>b.x+4&&p.x<b.x+b.w-4&&p.y<b.y+b.h&&p.y>b.y+b.h-26){
-   b.hit=true;b.bump=1;p.vy=60;sfx('block');
-   if(b.kind==='star'){L.pickup={x:b.x+22,y:b.y-26,vy:-130,t:0,kind:nextStarPower()};} /* v48: poder diferente a cada estrela */
-   else{addShells(5,b.x,b.y);floater(b.x+22,b.y-16,'+5 🐚','#ffd94d');sfx('shell');updateHud();}}}
+ for(const b of L.blocks)b.bump=Math.max(0,b.bump-dt*4); /* colisão/estrela em collide() */
  if(L.pickup){const pk=L.pickup;pk.t+=dt;pk.y+=pk.vy*dt;pk.vy+=300*dt;if(pk.vy>26)pk.vy=26;
   if(Math.abs(pk.x-(p.x+18))<42&&Math.abs(pk.y-(p.y+24))<52){const kind=pk.kind||'shield';L.pickup=null;
    applyPower(kind);burst(pk.x,pk.y,'#ffd94d',22);} /* v48: aplica o poder da estrela */
@@ -5203,18 +5312,28 @@ function drawItems(W){
   ctx.strokeStyle='rgba(160,90,10,.65)';ctx.lineWidth=1.8;
   for(const a of[-.7,-.35,0,.35,.7]){ctx.beginPath();ctx.moveTo(0,9);ctx.lineTo(Math.sin(a)*12,-8+Math.abs(a)*4);ctx.stroke();}
   ctx.restore();}
- for(const b of L.blocks){if(b.x<cam.x-60||b.x>cam.x+VIEW.w+80)continue;
-  const y=b.y-Math.sin(b.bump*Math.PI)*13;
-  v53EntityShadow(b.x+b.w/2,y+b.h,b.w*1.2,.32); /* v53: sombra da caixa */
-  ctx.fillStyle='rgba(20,30,60,.2)';rr(b.x+4,y+6,b.w,b.h,9);ctx.fill();
+ for(const b of L.blocks){if(b.x<cam.x-70||b.x>cam.x+VIEW.w+90)continue;
+  const y=b.y-Math.sin(b.bump*Math.PI)*13,cx=b.x+b.w/2,cy=y+b.h/2;
+  v53EntityShadow(cx,y+b.h,b.w*1.25,.34);
+  if(!b.hit){ctx.fillStyle='rgba(255,217,77,'+(.20+.08*Math.sin(time*5+b.x))+')';
+   circ(cx,cy,b.w*.78);}
+  ctx.fillStyle='rgba(20,30,60,.28)';rr(b.x+4,y+6,b.w,b.h,9);ctx.fill();
   const g=ctx.createLinearGradient(0,y,0,y+b.h);
-  if(b.hit){g.addColorStop(0,'#b08a5a');g.addColorStop(1,'#8a6a42');}
-  else{g.addColorStop(0,'#ffd94d');g.addColorStop(1,'#f59e0b');}
+  if(b.hit){g.addColorStop(0,'#c49a68');g.addColorStop(1,'#8a6a42');}
+  else{g.addColorStop(0,'#fff3a6');g.addColorStop(.45,'#ffd94d');g.addColorStop(1,'#f59e0b');}
   ctx.fillStyle=g;rr(b.x,y,b.w,b.h,9);ctx.fill();
-  ctx.strokeStyle=b.hit?'#6e5432':'#b45309';ctx.lineWidth=3;rr(b.x+3,y+3,b.w-6,b.h-6,7);ctx.stroke();
-  ctx.fillStyle=b.hit?'#6e5432':'#fff7d6';ctx.font='900 27px "Trebuchet MS",sans-serif';ctx.textAlign='center';
-  ctx.fillText(b.hit?'·':'?',b.x+22,y+32);
-  if(!b.hit){ctx.fillStyle='rgba(255,255,255,.75)';circ(b.x+11,y+10,3);}}
+  ctx.strokeStyle=b.hit?'#5d4326':'#7a3a08';ctx.lineWidth=4;rr(b.x+2,y+2,b.w-4,b.h-4,8);ctx.stroke();
+  ctx.strokeStyle=b.hit?'rgba(93,67,38,.75)':'rgba(255,247,214,.95)';ctx.lineWidth=2;
+  rr(b.x+7,y+7,b.w-14,b.h-14,6);ctx.stroke();
+  /* estrela desenhada no centro: impossível confundir com cenário */
+  ctx.save();ctx.translate(cx,cy+1);ctx.beginPath();
+  for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?7:16;
+   i?ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r):ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
+  ctx.closePath();ctx.fillStyle=b.hit?'#6e5432':'#fff7d6';ctx.fill();
+  ctx.strokeStyle=b.hit?'#4c3822':'#b45309';ctx.lineWidth=2.4;ctx.stroke();ctx.restore();
+  ctx.fillStyle=b.hit?'#5d4326':'#7a3a08';
+  for(const rx of[9,b.w-9])for(const ry of[9,b.h-9])circ(b.x+rx,y+ry,2.6);
+  if(!b.hit){ctx.fillStyle='rgba(255,255,255,.9)';circ(b.x+12,y+11,3.4);}}
  for(const s of L.springs){if(s.x<cam.x-90||s.x>cam.x+VIEW.w+110)continue; /* v56: recorte */
   const sq=1-s.sq*.45,pulse=1+Math.sin(time*6+s.x*.02)*.06;
   /* v47: trampolim grande e impossível de não ver */
@@ -7019,12 +7138,15 @@ function v51StartLevel(idx){v51Ensure();
   if(id.water){tide.high=true;tide.target=1;tide.level=.88;updateEnergyBar();
    const w=WATER_PHASES[clamp(Math.floor(idx/5),0,9)];
    setTimeout(()=>toast(w.icon+' '+w.name+': maré já alta! Nade com PULAR, pegue bolhas de ar 🫧 e o tesouro do fundo ✨'),600);}
-  else if(idx<50)setTimeout(()=>toast('🧭 '+CHAPTER_NAMES[id.chapter-1]+' · '+id.trait+' · '+id.weather+' de '+id.day+' · '+id.slot),500);
+  else if(idx<50&&!(idx===0&&save.tutorial<V51_TUTORIAL.length))setTimeout(()=>toast('🧭 '+CHAPTER_NAMES[id.chapter-1]+' · '+id.trait+' · '+id.weather+' de '+id.day+' · '+id.slot),500);
   v51Ambience(id.amb);}
  if(save.ngPlus&&L){for(const e of L.enemies){e.hp=(e.hp||1)+save.ngPlus;e.vx*=1+.14*save.ngPlus;}}
  const tt=$('tTransform');if(tt)tt.classList.toggle('hidden',!save.transformUnlock);
- if(idx===0&&save.tutorial<V51_TUTORIAL.length)
-  setTimeout(()=>toast(V51_TUTORIAL[save.tutorial]),900);}
+ clearTimeout(tutorialToastTimer);tutorialToastTimer=0;
+ if(idx===0&&save.tutorial<V51_TUTORIAL.length){
+  const step=save.tutorial;
+  tutorialToastTimer=setTimeout(()=>{tutorialToastTimer=0;
+   if(state==='play'&&levelIdx===0&&save.tutorial===step)tutorialToast(V51_TUTORIAL[step]);},700);}}
 function v51ToMenu(){v51StopAmbience();
  if(save.menuMusic&&AC&&!muted)startMusic(0);}
 function v51LevelComplete(){v51Ensure();
@@ -7074,8 +7196,8 @@ function v51Update(dt){v51Ensure();const p=player;
   const step=save.tutorial;
   const done=step===0?p.x>420:step===1?save.stats.punches>0:step===2?tide.high:p.gliding;
   if(done){save.tutorial++;persist();
-   if(save.tutorial<V51_TUTORIAL.length)toast(V51_TUTORIAL[save.tutorial]);
-   else toast('🎓 Tutorial concluído — boa aventura, Luma!');}}
+   if(save.tutorial<V51_TUTORIAL.length)tutorialToast(V51_TUTORIAL[save.tutorial]);
+   else toast('🎓 Tutorial concluído — boa aventura, Luma!',2.2);}}
  /* mortes de inimigos -> XP, missão, conquistas */
  const dead=L.enemies.filter(e=>e.dead).length;
  if(dead>v51DeadSeen){const n=dead-v51DeadSeen;v51DeadSeen=dead;
