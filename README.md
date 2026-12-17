@@ -1,5 +1,11 @@
-# Luma e o Reino das Marés — Versão 74 (chefes vivos: ataque, reação e derrota) · JWJ Produções
+# Luma e o Reino das Marés — Versão 75 (chefes de marionete: braços, cabeça e expressões) · JWJ Produções
 
+> **Versão 75 — chefes de marionete** (Francisco jogando contra o Capitão Tubarão: "parece uma estatua, quando é atingido so pisca, mais nao faz nenhuma reacao, quando joga poder a mao nao mexe" — a v74 só transformava a imagem inteira).
+> - 🧵 **Partes de verdade**: cada chefe 3D foi fatiado em corpo, cabeça e braços/asas/tentáculos (`boss-*-base/head/armL/armR.webp`), com o fundo atrás dos membros preenchido e desvanecido — os membros giram no ombro sem deixar borrão.
+> - ✋ **Poder com a mão**: no aviso do ataque as mãos sobem juntando brilho de poder; no golpe elas empurram para a frente. Bote/investida: braços para trás e cabeça na frente. Andando os braços alternam; voadores batem as asas.
+> - 😠 **Expressões no rosto**: sobrancelha brava e olho vermelho ao atacar/enfurecido, olhos apertados de dor ao apanhar (com recuo forte e braços voando para cima — não só piscar), pálpebra caída e cabeça baixa quando cansado, olhos em X na derrota.
+> - Cache `luma-reino-mares-v75-chefes-marionete`.
+>
 > **Versão 74 — chefes vivos** (Francisco: "os chefes estão bonitos, porém estáticos e sem reações, não tem animação de ataque, animação de quando é atingido e nem animação quando é derrotado").
 > - 👹 **Idle vivo**: respiração, balanço, passo pesado no chão, voo ondulando nos voadores, entrada rugindo e 💢 quando enfurecido.
 > - ⚔️ **Ataque animado**: antecipação agachando e tremendo; golpe por tipo — salto estica no ar, investida inclina com linhas de velocidade, mergulho/queda alonga, tiro/onda tem arco do golpe, tornado tem anéis girando, teleporte pisca.
