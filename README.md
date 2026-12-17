@@ -1,4 +1,22 @@
-# Luma e o Reino das Marés — Versão 49 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 51 (2D) · JWJ Produções
+
+## Novidades da Versão 51 — todas as sugestões + fases vivas
+- 🧭 **Identidade própria por fase/capítulo** — cada capítulo tem maré, clima e hora do dia próprios (sol de amanhecer, folhas, vaga-lumes, neblina, chuva, eclipse, tempestade...) e cada fase anuncia sua cara ao entrar, sem poluir a tela.
+- 🔔 **Quebra-cabeça do Sino da Maré** — portão de coral guarda o segredo atrás da parede quebrável: o desenho mostra se abre na **maré alta 🌊** ou na **maré baixa 🏖️**; tocar o Sino abre caminho diferente. **Rota alternativa alta** com cache dourado ✨ recompensa quem explora.
+- 🌊 **Correnteza e redemoinho pontuais** — só em trechos de água, empurrando/girando a Luma nadando. 🐢🐋 **Plataformas vivas** (tartaruga/baleia) em algumas fases, reaproveitando a plataforma existente (mesma colisão, nada sobre outra).
+- 🏊 **Fase de água/mergulho** (capítulo 5) e 🏛️ **Cidade Submersa** (capítulo 9): começam com maré alta, bolhas de ar, ruínas e nado rápido segurando **CORRER**.
+- 🔊 **Som ambiente por cenário** (mar, floresta, caverna, castelo) + 🎵 trilha do menu.
+- 🎓 **Tutorial curto** na primeira fase, 🏆 **16 conquistas**, ⏱️ tempo/ranking local por fase, 📅 **missão do dia** com recompensa.
+- 🐚 **Loja de conchas** (saldo salvo): 👗 5 roupas, 🐾 3 mascotes que acompanham e ajudam, vida, corações, poder da estrela e a 🌊 Transformação da Maré.
+- 🌟 **Evolução** (XP por inimigos/fases/chefes), 🌊 **transformação** temporária (tecla **G**), 👊 **combo de socos**, 💨 **esquiva** (tecla **L**/botão), 🧗 **pulo na parede**, expressões e voz da Luma.
+- 🛠️ **Editor de fases** (grade simples, jogar a própria fase), 👥 **cooperativo local** (P2 nas teclas A/D/W/H; no celular a raposinha azul ajuda sozinha), 👑 **chefe secreto**, 🌟 **final alternativo**, 🔁 **New Game+**, 📸 **modo foto** (tecla **O**/pausa) e ♿ **acessibilidade** (menos flashes, texto maior, inimigos lentos, contraste) com exportar/importar salvamento.
+- ✅ Mantidos: amigos no chão, caixa da estrela alta, poucos trampolins/plataformas, visual limpo. Testado em simulação: 54 fases geram, zero plataforma sobre outra, portão do Sino abre/fecha, loja/missão/editor/coop/chefe secreto/NG+/foto funcionando.
+- 📦 Inclui a Versão 50 (caixa da estrela alta, amigos no chão) — publica uma vez só.
+
+## Novidades da Versão 50 — caixa da estrela alta, amigos no chão
+- 🐛 **Amigos flutuando corrigido** — o amigo nascia numa posição fixa da sala, mas a plataforma de entrada nem sempre chegava até lá: em 25 dos 88 amigos ele ficava pendurado na borda ou sem chão embaixo. Agora ele nasce sempre dentro da plataforma de entrada, com margem, plantado no chão e sem o balanço vertical (morcego, vaga-lume e corujinha descem até encostar no chão).
+- ⭐ **Caixa da estrela mais alta** — o fundo do bloco dourado ficava a só 86px da plataforma, com a cabeça da Luma quase encostando. Subiu para 141px de altura: ela anda por baixo sem bater a cabeça e acerta a caixa pulando da plataforma.
+- 📦 Inclui a Versão 49 (chefes aterrorizantes, visual limpo) — publica uma vez só.
 
 ## Novidades da Versão 49 — chefes revisados e aterrorizantes, visual limpo
 - 🐛 **Bug do chefe voador corrigido** — coruja, morcego, Rei da Névoa e Vórtex afundavam no chão durante o rasante/investida (até 61px para dentro da arena). Agora nenhum ataque passa do chão e o chefe fica inteiro dentro da arena.

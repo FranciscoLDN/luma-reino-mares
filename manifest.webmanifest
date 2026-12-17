@@ -1,7 +1,7 @@
 {
   "name": "Luma e o Reino das Marés",
   "short_name": "Luma Marés",
-  "description": "JWJ Produções — aventura 2D original de exploração e combate: 10 regiões interligadas, 50 fases + 4 secretas, lâmina direcional com pogo, essência para curar/magia, dash, parede, pulo duplo, faróis de descanso, eco ao cair, atalhos, amuletos, inimigos com padrões e chefes em fases. Celular, PC e controle.",
+  "description": "JWJ Produções — aventura 2D original: Luma, guardiã do farol, comanda a Maré Viva em 10 capítulos, 50 fases + 4 secretas. Sino da Maré, plataformas vivas, fase de água e cidade submersa, loja de conchas, mascotes, conquistas, editor de fases e cooperativo local. Celular, PC e controle Bluetooth.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
