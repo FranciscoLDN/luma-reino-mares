@@ -2837,6 +2837,36 @@ function genLevel(idx){
   ?{x:roomX[3]+585,y:Math.min(heights[3],heights[4])-215,chapter,name:RELICS[chapter],taken:false,ph:0}:null;
  const benches=[]; /* v44: sem farol de descanso nas fases */
  const eco=save.eco&&save.eco.level===idx?Object.assign({},save.eco):null;
+ /* v73: trampolim nunca debaixo de caixa de estrela (nem de
+    plataforma sólida/quebrável): a caixa ficava na coluna do
+    lançamento, a Luma batia a cabeça nela e o trampolim não
+    servia. Se a coluna de subida estiver bloqueada, o trampolim
+    anda para o lado, na mesma altura, até ficar livre — de
+    preferência sobre apoio e longe de espinhos. A caixa fica
+    onde está, utilizável pulando por baixo dela. */
+ {const placed=[];
+  const columnBlocked=(cx,s)=>{
+   const obstacles=[...blocks,...breakables,
+    ...plats.filter(pl=>!pl.oneWay&&pl.y+pl.h<s.y-40)];
+   return obstacles.some(o=>{
+    const gapY=s.y-(o.y+o.h);
+    return gapY>-60&&gapY<400&&o.x<cx+72&&o.x+o.w>cx-72;});};
+  const supportAt=(cx,s)=>plats.some(pl=>Math.abs(pl.y-(s.y+24))<3&&cx>pl.x+10&&cx<pl.x+pl.w-10);
+  const hazardAt=(cx,s)=>hazards.some(hz=>Math.abs(hz.y-(s.y+24))<30&&cx+28>hz.x&&cx-28<hz.x+hz.w);
+  for(const s of springs){
+   const cx0=s.x+28,hadSupport=supportAt(cx0,s);
+   const dup=placed.some(p=>Math.abs(p.x-s.x)<60&&Math.abs(p.y-s.y)<40);
+   if(dup||columnBlocked(cx0,s)){
+    let best=null;
+    for(const off of[80,-80,120,-120,170,-170,230,-230,300,-300]){
+     const cx=cx0+off;
+     if(columnBlocked(cx,s))continue;
+     if(placed.some(p=>Math.abs(p.x+28-cx)<60&&Math.abs(p.y-s.y)<40))continue;
+     const score=(hadSupport&&!supportAt(cx,s)?1000:0)+(hazardAt(cx,s)?500:0)+Math.abs(off);
+     if(!best||score<best.score)best={cx,score};
+     if(score<200)break;}
+    if(best)s.x=best.cx-28;}
+   placed.push(s);}}
  const minY=Math.min(...plats.map(p=>p.y)),maxY=460;
  return{idx,world,chapter:chapter+1,bossPhase,elevAt:()=>0,minY,maxY,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,
   wind:(chapter===6||chapter===9)?.7:0,arenaX,checkpoint,novelty,noveltyItems,paletteIdx:chapter,phaseHue:(idx*47)%360,
