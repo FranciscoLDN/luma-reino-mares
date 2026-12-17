@@ -1,4 +1,23 @@
-# Luma e o Reino das Marés — Versão 45 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 48 (2D) · JWJ Produções
+
+## Novidades da Versão 48 — poderes diferenciados da estrela da caixa
+- ⭐ **Cada estrela, um poder diferente** — bater no bloco dourado não dá mais só escudo/bolha: a estrela sai com o ícone e o nome do poder e roda por 10 poderes diferentes (rodízio por fase e por estrela pega, sem repetir em sequência).
+- 🔥 **Bolha de Fogo** — a bolha explode em área e acerta até o inimigo espinhoso.
+- ❄️ **Bolha de Gelo** — congela o inimigo por 3 segundos (ele para e não machuca; dá para pular em cima).
+- 🌩️ **Bolha de Raio** — acerta o inimigo e o raio pula para o vizinho mais perto.
+- 🫧 **Bolha Tripla** — três bolhas em leque de uma vez.
+- 🧲🦘🌟🪶👟⭐ Também entram no rodízio: ímã de conchas, pulo duplo, Estrela Cadente invencível, Pena Leve, botas rápidas e escudo protetor.
+- 📦 Inclui a Versão 47 (balão em lugares diferentes, trampolim visível, barrinha do planar, CORRER em destaque) — publica uma vez só.
+
+## Novidades da Versão 47 — balão em lugares diferentes, trampolim visível, barrinha do planar e CORRER em destaque
+- 🎈 **Balão bônus muda de lugar** — ele não fica mais sempre na mesma sala/posição: sala, posição, altura e cor mudam conforme a fase (dentro do mesmo capítulo, cada fase tem o balão em um lugar diferente).
+- 🌀 **Trampolim bem mais visível** — maior, com almofada amarela/laranja de contorno escuro, setas vermelhas, mola vermelha grossa, brilho pulsante e seta branca animada apontando para cima.
+- 🧣 **Barrinha do planar/flutuar** — igual à barrinha do especial, logo abaixo dela no topo esquerdo (ícone 🧣 + barra azul). Ela gasta enquanto a Luma plana (cerca de 6 segundos), fica laranja/vermelha quando está acabando e recarrega pousando no chão.
+- 🏃 **Botão CORRER em destaque** — botão laranja maior, com borda amarela, à esquerda do PULAR no celular; segure junto com ◀ ou ▶. No PC é **Shift** e no controle é o botão **B**. Agora também funciona dentro da fase bônus.
+- 📦 Inclui a Versão 46 (fases totalmente diferentes) — publica uma vez só.
+
+## Novidades da Versão 46 — fases totalmente diferentes
+- 🏔️ Cada fase de plataforma tem perfil de terreno próprio, salas de larguras diferentes, sequência de desafios sem repetir dentro da fase e diferente das outras fases do capítulo, posições/larguras de plataformas próprias e um elemento temático da fase.
 
 ## Novidades da Versão 45 — sem alavanca nas fases
 - 🚫 **Alavanca removida** — nenhuma alavanca/manivela é gerada ou desenhada nas fases (a lista de alavancas fica vazia e não há desenho dela), junto com o farol de descanso da Versão 44 e os círculos verdes da 43 — publica uma vez só.
@@ -233,3 +252,7 @@ O repositório `luma-reino-mares` já existe e já está no ar em https://luma-r
 - 10 capítulos × 5 fases, **só 1 fase especial por capítulo** (normal · normal · especial · normal · chefe).
 - Fases normais refeitas do zero em salas curtas de escalada: dash em 8 direções (um por vez no ar), cristais azuis de recarga, escalar parede com fôlego (AGARRAR/G/RB), espinhos com respawn rápido no último chão seguro, molas, plataformas móveis/que somem, inimigos e chefes originais.
 - Luma com jaqueta e mochila de escalada originais; cauda/echarpe azuis indicam dash gasto.
+
+
+## Versão 46 — fases totalmente diferentes
+Cada fase de plataforma tem perfil de terreno próprio (subida, descida, pico, vale, zigue-zague, platô alto/baixo, ondas), salas de larguras diferentes, sequência de desafios sem repetir dentro da fase e diferente das outras fases do capítulo, posições/larguras de plataformas próprias e um elemento temático (molas, móveis, plataformas que somem, espinhos, conchas altas ou guardas).
