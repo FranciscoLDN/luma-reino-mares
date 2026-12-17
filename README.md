@@ -318,3 +318,7 @@ O repositório `luma-reino-mares` já existe e já está no ar em https://luma-r
 
 ## Versão 46 — fases totalmente diferentes
 Cada fase de plataforma tem perfil de terreno próprio (subida, descida, pico, vale, zigue-zague, platô alto/baixo, ondas), salas de larguras diferentes, sequência de desafios sem repetir dentro da fase e diferente das outras fases do capítulo, posições/larguras de plataformas próprias e um elemento temático (molas, móveis, plataformas que somem, espinhos, conchas altas ou guardas).
+
+## Versão 57 — câmera perto na horizontal
+- No celular deitado, a altura visível da fase caiu de 540 para 430 unidades: Luma, plataformas e chefe ficam ~26% maiores e a fase ocupa a tela, sem impressão de jogo afastado/pequeno.
+- Câmera da paisagem centra a Luma um pouco mais alto, longe da fileira de botões; retrato e otimizações de leveza da v56 intactos.

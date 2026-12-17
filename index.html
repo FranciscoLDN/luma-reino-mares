@@ -546,7 +546,12 @@ function resize(){
  document.body.classList.toggle('force-vertical',effectiveVertical);
  document.body.classList.toggle('device-portrait',devicePortrait);
  if(effectiveVertical){VIEW.w=520;VIEW.h=Math.round(Math.min(960,Math.max(740,520/Math.max(aspect,.42))));}
- else{VIEW.h=540;VIEW.w=Math.max(960,Math.min(1200,540*Math.max(aspect,1.78)));}}
+ /* v57: paisagem com câmera mais perto. Antes a altura visível era
+    540 unidades numa tela de ~390px: tudo encolhia e a fase parecia
+    longe/pequena, com céu demais. Agora são 430 — Luma, plataformas
+    e chefe ~26% maiores, sem mudar retrato nem as otimizações v56.
+    A largura acompanha a proporção (mín. 760 p/ tablet, máx. 980). */
+ else{VIEW.h=430;VIEW.w=Math.round(Math.max(760,Math.min(980,430*aspect)));}}
 function resizeSoon(){resize();requestAnimationFrame(resize);
  setTimeout(resize,120);setTimeout(resize,400);}
 addEventListener('resize',resizeSoon);
@@ -561,6 +566,9 @@ try{if(screen.orientation&&screen.orientation.addEventListener)
 setInterval(()=>{const p=innerWidth<innerHeight;
  if(p!==devicePortrait)resizeSoon();},450);
 resize();
+/* v57: na paisagem a Luma fica mais perto do centro (antes 58% da
+   altura, atrás da fileira de botões); retrato mantém 58%. */
+const camFrac=()=>effectiveVertical?.58:.50;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 const $=id=>document.getElementById(id);
@@ -1738,7 +1746,7 @@ function updateSpecial(dt){
    if(p.shells%50===0&&p.hearts<save.maxHearts){p.hearts++;floater(p.x+18,p.y-14,'+1 ❤️','#ff8aa0');}
    updateHud();}}
  cam.x=lerp(cam.x,clamp(p.x-VIEW.w*.32,0,Math.max(0,sp.goal+500-VIEW.w)),1-Math.pow(.0015,dt));
- cam.y=lerp(cam.y,clamp(p.y-VIEW.h*.58,540-VIEW.h-170,130),1-Math.pow(.01,dt));
+ cam.y=lerp(cam.y,clamp(p.y-VIEW.h*camFrac(),540-VIEW.h-170,effectiveVertical?130:175),1-Math.pow(.01,dt));
  keepPlayerInView(); /* v33 */
  if(p.x>=sp.goal&&!sp.done){sp.done=true;
   burst(p.x+30,p.y+20,'#ffd94d',42,280);burst(p.x+30,p.y+20,'#4de8ff',34,240);
@@ -2336,7 +2344,7 @@ function snapCamToPlayer(){
   targetX=clamp(p.x+p.w/2-VIEW.w/2,aMin,aMax);}
  cam.x=clamp(targetX,0,Math.max(0,L.length-VIEW.w));
  const lo=Math.min(L.minY-190,L.maxY-VIEW.h+270),hi=Math.max(L.minY-190,L.maxY-VIEW.h+270);
- cam.y=clamp(p.y-VIEW.h*.58,lo,hi);
+ cam.y=clamp(p.y-VIEW.h*camFrac(),lo,hi);
  keepPlayerInView();}
 /* v33: trava de visibilidade — depois do movimento suave da
    câmera, se a Luma ainda estiver fora da tela (mola que joga
@@ -2346,7 +2354,7 @@ function keepPlayerInView(){
  const p=player;
  if(!isFinite(p.x)||!isFinite(p.y)){p.x=80;p.y=380;p.vx=0;p.vy=0;}
  if(!isFinite(cam.x))cam.x=Math.max(0,p.x-VIEW.w/2);
- if(!isFinite(cam.y))cam.y=p.y-VIEW.h*.58;
+ if(!isFinite(cam.y))cam.y=p.y-VIEW.h*camFrac();
  const sx=p.x-cam.x,sy=p.y-cam.y;
  if(sx<24)cam.x=p.x-24;
  else if(sx>VIEW.w-60)cam.x=p.x-(VIEW.w-60);
@@ -3936,7 +3944,7 @@ function update(dt){
  if(L.bossActive){const aMin=L.arenaX+20,aMax=Math.max(aMin,L.arenaX+1100-VIEW.w);
   targetX=clamp(p.x+p.w/2-VIEW.w/2,aMin,aMax);}
  cam.x=lerp(cam.x,clamp(targetX,0,Math.max(0,L.length-VIEW.w)),1-Math.pow(.0015,dt));
- cam.y=lerp(cam.y,clamp(p.y-VIEW.h*.58,L.minY-190,L.maxY-VIEW.h+270),1-Math.pow(.01,dt));
+ cam.y=lerp(cam.y,clamp(p.y-VIEW.h*camFrac(),L.minY-190,L.maxY-VIEW.h+270),1-Math.pow(.01,dt));
  keepPlayerInView(); /* v33: nunca fora da tela */
 }
 function updateBossBar(){if(L.boss)$('bossBar').style.width=Math.max(0,L.boss.hp/L.boss.maxHp*100)+'%';}
