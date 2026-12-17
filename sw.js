@@ -1,5 +1,12 @@
-const CACHE='luma-reino-mares-v55-botoes-celular-maiores';
+const CACHE='luma-reino-mares-v56-mais-leve';
 const FILES=['./','index.html','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r}).catch(()=>caches.match(e.request)))});
+/* v56: cache primeiro (abre na hora mesmo com rede lenta) e atualiza
+   em segundo plano — antes era rede primeiro, e abrir pelo navegador
+   esperava baixar tudo de novo. */
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+ e.respondWith(caches.match(e.request).then(cached=>{
+  const network=fetch(e.request).then(r=>{const copy=r.clone();
+   caches.open(CACHE).then(c=>c.put(e.request,copy));return r;}).catch(()=>cached);
+  return cached||network;}))});
