@@ -1,5 +1,7 @@
-# Luma e o Reino das Marés — Versão 62 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 63 (2D, final 3D) · JWJ Produções
 
+> Final da história em 3D (v63): os 5 slides do final viraram artes 3D grandes no estilo da capa do Instagram — Luma 3D fofa de echarpe turquesa, farol de cristais, mar e luz dourada — com leve movimento de câmera e brilhos, mesmos textos e botões PRÓXIMO/PULAR. Artes locais `finale-1..5.webp` no cache do PWA (offline). Cache `luma-reino-mares-v63-final-3d`.
+>
 > Final da história em 5 slides grandes (v62): ao derrotar o Lorde Vórtex na fase final, artes grandes no estilo da gameplay contam o desfecho com texto embaixo de cada desenho — Cristais recuperados, maré em equilíbrio, farol acendendo, festa do Reino e Luma guardiã. Botões PRÓXIMO/PULAR (Enter/Espaço avança, Esc pula, controle A avança), tela final com Jogar de novo/Final alternativo/New Game+/Menu. Rever pelo botão 🎬 Final da história do menu. Cache `luma-reino-mares-v62-final-slides`.
 >
 
@@ -343,3 +345,8 @@ Cada fase de plataforma tem perfil de terreno próprio (subida, descida, pico, v
 - Cair no abismo durante a invencibilidade de um dano recente agora volta na hora ao último chão seguro, sem coração extra — antes a Luma caía para fora da tela por até ~2 segundos antes de voltar.
 - O último chão seguro só é marcado em apoio estável: plataforma que some, plataforma móvel, jangada, bloco quebrável e portão não viram ponto de retorno (podiam não estar mais lá e ela caía de novo).
 - Em tela estreita sem toque (janela pequena ou tablet com mouse), os botões usam a mesma grade dos cantos do celular — antes a fileira antiga estourava a largura e PULAR/CORRER ficavam fora da tela em retrato.
+
+## Versão 64 — visual 2.5D no jogo todo
+- Fundo 3D próprio de cada um dos 10 capítulos em parallax (praia, floresta, caverna, castelo, amanhecer, bosque das lanternas, gruta, fortaleza do eclipse, câmara de âmbar e trono do Vórtex), também nas fases especiais, bônus e secretas.
+- Luma 3D de lado em 4 poses (parada, correndo, pulando, planando/nadando), com roupa da loja e aura da transformação; plataformas com volume nas cores de cada capítulo e acabamento volumétrico em inimigos, amigos e chefes.
+- Gameplay, maré, HUD lateral, tutorial temporário, caixa da estrela sólida, câmera da paisagem, botões, final 3D, leveza/offline e resolução adaptativa mantidos.
