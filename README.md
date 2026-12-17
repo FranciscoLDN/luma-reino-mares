@@ -371,3 +371,10 @@ Cada fase de plataforma tem perfil de terreno próprio (subida, descida, pico, v
 - Animações revisadas no visual 3D em todos os estados (correr, pular, planar, nadar, socar, especial, dano, vitória/conversa) — sem voltar à sprite antiga.
 - Os 10 chefes agora são artes 3D grandes e imponentes, mantendo ataques, janela de dano (cansado com estrelas) e flash ao apanhar.
 - Especial Onda da Maré espetacular em 2.5D: onda gigante em camadas varrendo a tela, espuma, coluna de luz e cristais orbitando, sem esconder a gameplay; dano/alcance iguais.
+
+## Versão 69 — pelo solto, pés no chão, história animada, nado e planar
+- Removido o pedaço de pelo solto ao lado da Luma nas poses parada e de pulo (artes recortadas de novo).
+- Parada/conversando ela não flutua mais: solas apoiadas no chão, sombra de contato colada nas botas e respiração ancorada nos pés.
+- História de abertura: texto menor na parte de baixo da tela, sem cobrir a cena; a Luma se anima em cada cena com expressão conforme a narrativa — alegria no Reino, susto com o Vórtex, tristeza com a maré recuada, determinação ao decidir partir e corrida alegre no começo da aventura.
+- Nado 3D de verdade nas fases de água e maré alta: 4 quadros de braçada/pernada em ciclo com ritmo conforme a velocidade, bolhas subindo e rastro na água.
+- Planar segurando o cachecol: 4 quadros com o cachecol aberto acima da cabeça como asa, ondulando no vento, com risco de vento passando.
