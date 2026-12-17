@@ -1,4 +1,14 @@
-# Luma e o Reino das Marés — Versão 63 (2D, final 3D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 71 (auditoria completa) · JWJ Produções
+
+> **Versão 71 — nado, capítulo 1 sem pulo duplo e auditoria completa** (pedido do Francisco testando a v70: "ela ta bugando ao nadar", fases do capítulo 1 exigindo pulo duplo antes do chefe 1, e "analisar tudo para ver onde mais tem bug e onde mais teria que deixar no novo formato 2.5D").
+> - 🏊 **Nado corrigido**: ela não sai mais do estado de nado ao afundar (antes caía com gravidade e respawnava), fôlego só gasta com a cabeça submersa, salto de saída da água sem freio da flutuação, segurar PULAR sobe / ↓ mergulha, braçada sem pular quadros.
+> - 🪜 **Capítulo 1 passável sem pulo duplo nem planar**: auditoria de apoios refeita com envelope real de pulo + paredes altas bloqueando (a fase do chefe tinha parede impossível sem pulo duplo); apoios em escadinha onde precisa, sem facilitar demais.
+> - 👹 **Inimigos em 3D**: os 18 tipos viraram sprites 3D no mesmo idioma da Luma/amigos/chefes (era o último resto do visual antigo); desenho procedural só como reserva se a arte falhar.
+> - 🎬 **Cenas no 2.5D**: vitória de fase, fim de capítulo e abertura usam os fundos 3D dos capítulos; vitória comum não mostra mais chefe errado (fases 3/6/9/12 diziam "chefe derrotado"); ícone do app novo em 3D.
+> - 🐚 **Loja/progressão**: Transformação não se compra mais (é do chefe 8), itens que sumiam sem uso removidos, poder da estrela de bolha funciona, 100 conchas = +1 vida de verdade, fase secreta dá a +1 vida prometida.
+> - 🛠️ **Correções de telas**: avisos na frente dos painéis, "capítulo N de 10", portão final sem "capítulo 11", tutorial que conclui no capítulo 1, bônus com pulo duplo do chefe e pausa, editor isolado (reiniciar/game over na própria fase, cristal inalcançável avisado), importar salvamento validado antes de aplicar, missão diária vira à meia-noite local, mapa sem estourar no retrato.
+> - Cache `luma-reino-mares-v71-auditoria-completa`. Arquivo `icon.svg` antigo não é mais usado (pode apagar do repositório).
+
 
 > Final da história em 3D (v63): os 5 slides do final viraram artes 3D grandes no estilo da capa do Instagram — Luma 3D fofa de echarpe turquesa, farol de cristais, mar e luz dourada — com leve movimento de câmera e brilhos, mesmos textos e botões PRÓXIMO/PULAR. Artes locais `finale-1..5.webp` no cache do PWA (offline). Cache `luma-reino-mares-v63-final-3d`.
 >
