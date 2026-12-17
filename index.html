@@ -162,14 +162,19 @@
     #toast{bottom:calc(126px + env(safe-area-inset-bottom))}
   }
 
-  /* v54: celular — controles nos cantos, centro livre (PC/teclado/controle sem mudança) */
+  /* v54/v55: celular — controles nos cantos, centro livre; TODOS os
+     botões bem maiores para o polegar (PC/teclado/controle sem mudança).
+     Hierarquia: andar/PULAR maiores, CORRER/SOCO/BOLHA médios-grandes,
+     MARÉ/ESPECIAL/ESQUIVA/FORMA médios. IDs vencem as regras antigas
+     de tela em pé que seguravam o tamanho em retrato. */
   @media (pointer:coarse){
     #touch{inset:0;padding:0}
     body.playing #touch{display:block}
     .tgroup{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom))}
-    .tgroup.move{left:calc(10px + env(safe-area-inset-left));gap:8px}
-    .tgroup.actions{right:calc(10px + env(safe-area-inset-right));display:grid;
-      grid-template-columns:62px 62px 82px;grid-template-rows:52px 56px 82px;gap:6px;
+    #touch .tgroup.move{left:calc(10px + env(safe-area-inset-left));gap:10px}
+    #touch .tgroup.actions{right:calc(10px + env(safe-area-inset-right));display:grid;
+      grid-template-columns:clamp(70px,18vmin,76px) clamp(70px,18vmin,76px) clamp(88px,23vmin,98px);
+      grid-template-rows:clamp(62px,16vmin,68px) clamp(70px,18vmin,76px) clamp(88px,23vmin,98px);gap:7px;
       grid-template-areas:"special heal dodge" "punch bubble form" "run run jump";
       align-items:center;justify-items:center}
     #tSpecial{grid-area:special}#tHeal{grid-area:heal}#tDodge{grid-area:dodge}
@@ -180,39 +185,71 @@
       border-color:rgba(255,255,255,.48);text-shadow:0 1px 3px rgba(0,0,0,.75);
       backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
       touch-action:none;-webkit-tap-highlight-color:transparent}
-    .tbtn.arrow{width:64px;height:64px;font-size:27px}
-    .tbtn.big{width:82px;height:82px;font-size:15px;background:rgba(31,157,77,.50)}
-    #tRun{width:64px;height:64px;font-size:11px;border-width:2px;
+    #tLeft,#tRight{width:clamp(88px,23vmin,98px);height:clamp(88px,23vmin,98px);
+      font-size:clamp(36px,9.5vmin,42px);border-width:3px}
+    #tJump{width:clamp(88px,23vmin,98px);height:clamp(88px,23vmin,98px);
+      font-size:16px;background:rgba(31,157,77,.50)}
+    #tRun{width:clamp(74px,19vmin,80px);height:clamp(74px,19vmin,80px);font-size:13px;border-width:2px;
       background:linear-gradient(180deg,rgba(255,176,60,.58),rgba(240,127,30,.58));
       box-shadow:0 0 10px rgba(255,176,60,.35)}
-    #tPunch,#tBubble{width:56px;height:56px;font-size:10.5px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:52px;height:52px;font-size:9.5px}
-    #tSpecial{opacity:.62;font-size:9px}
+    #tPunch,#tBubble{width:clamp(70px,18vmin,76px);height:clamp(70px,18vmin,76px);font-size:12px}
+    #tSpecial,#tHeal,#tDodge,#tTransform{width:clamp(62px,16vmin,68px);height:clamp(62px,16vmin,68px);font-size:11px}
+    #tSpecial{opacity:.62;font-size:10.5px}
     #tSpecial.ready{opacity:.96;background:linear-gradient(180deg,rgba(255,176,60,.78),rgba(240,127,30,.78))}
     .tbtn.on{opacity:1;transform:scale(.96);background:rgba(255,176,60,.72)}
-    #talkBtn{bottom:calc(214px + env(safe-area-inset-bottom))}
+    #talkBtn{bottom:calc(282px + env(safe-area-inset-bottom))}
   }
   @media (pointer:coarse) and (orientation:portrait){
-    .tgroup.move{left:calc(8px + env(safe-area-inset-left));gap:6px}
-    .tgroup.actions{right:calc(8px + env(safe-area-inset-right));
-      grid-template-columns:50px 50px 70px;grid-template-rows:48px 52px 72px;gap:5px}
-    .tbtn.arrow{width:56px;height:56px;font-size:24px}
-    .tbtn.big{width:72px;height:72px;font-size:13.5px}
-    #tRun{width:56px;height:56px;font-size:10px}
-    #tPunch,#tBubble{width:52px;height:52px;font-size:9.5px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:48px;height:48px;font-size:8.5px}
-    #tSpecial{font-size:8px}
-    #talkBtn{bottom:calc(194px + env(safe-area-inset-bottom))}
+    #touch .tgroup.move{left:calc(8px + env(safe-area-inset-left));gap:8px}
+    #touch .tgroup.actions{right:calc(8px + env(safe-area-inset-right));
+      grid-template-columns:clamp(62px,17vw,70px) clamp(62px,17vw,70px) clamp(80px,21.5vw,88px);
+      grid-template-rows:clamp(56px,15.5vw,64px) clamp(62px,17vw,70px) clamp(80px,21.5vw,88px);gap:5px}
+    #tLeft,#tRight{width:clamp(78px,21vw,86px);height:clamp(78px,21vw,86px);
+      font-size:clamp(33px,8.5vw,38px)}
+    #tJump{width:clamp(80px,21.5vw,88px);height:clamp(80px,21.5vw,88px);font-size:15.5px}
+    #tRun{width:clamp(66px,18vw,74px);height:clamp(66px,18vw,74px);font-size:12.5px}
+    #tPunch,#tBubble{width:clamp(62px,17vw,70px);height:clamp(62px,17vw,70px);font-size:11.5px}
+    #tSpecial,#tHeal,#tDodge,#tTransform{width:clamp(56px,15.5vw,64px);height:clamp(56px,15.5vw,64px);font-size:10.5px}
+    #tSpecial{font-size:10px}
+    #talkBtn{bottom:calc(252px + env(safe-area-inset-bottom))}
   }
   @media (pointer:coarse) and (orientation:landscape) and (max-height:420px){
-    .tgroup.actions{grid-template-columns:54px 54px 72px;grid-template-rows:46px 50px 72px;gap:5px}
-    .tbtn.arrow{width:58px;height:58px;font-size:25px}
-    .tbtn.big{width:72px;height:72px;font-size:13.5px}
-    #tRun{width:58px;height:58px;font-size:10px}
-    #tPunch,#tBubble{width:52px;height:52px;font-size:9.5px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:48px;height:48px;font-size:8.5px}
-    #tSpecial{font-size:8px}
-    #talkBtn{bottom:calc(192px + env(safe-area-inset-bottom))}
+    #touch .tgroup.actions{
+      grid-template-columns:clamp(64px,18vh,72px) clamp(64px,18vh,72px) clamp(82px,23vh,90px);
+      grid-template-rows:clamp(58px,16vh,64px) clamp(64px,18vh,72px) clamp(82px,23vh,90px);gap:6px}
+    #tLeft,#tRight{width:clamp(82px,23vh,90px);height:clamp(82px,23vh,90px);
+      font-size:clamp(34px,9.5vh,39px)}
+    #tJump{width:clamp(82px,23vh,90px);height:clamp(82px,23vh,90px);font-size:15.5px}
+    #tRun{width:clamp(68px,19vh,76px);height:clamp(68px,19vh,76px);font-size:12.5px}
+    #tPunch,#tBubble{width:clamp(64px,18vh,72px);height:clamp(64px,18vh,72px);font-size:11.5px}
+    #tSpecial,#tHeal,#tDodge,#tTransform{width:clamp(58px,16vh,64px);height:clamp(58px,16vh,64px);font-size:10.5px}
+    #tSpecial{font-size:10px}
+    #talkBtn{bottom:calc(264px + env(safe-area-inset-bottom))}
+  }
+  /* v55: telas bem pequenas — todos continuam grandes sem se sobrepor */
+  @media (pointer:coarse) and (orientation:portrait) and (max-width:350px){
+    #touch .tgroup.move{left:calc(6px + env(safe-area-inset-left));gap:6px}
+    #touch .tgroup.actions{right:calc(6px + env(safe-area-inset-right));
+      grid-template-columns:58px 58px 74px;grid-template-rows:54px 58px 74px;gap:4px}
+    #tLeft,#tRight{width:70px;height:70px;font-size:30px}
+    #tJump{width:74px;height:74px;font-size:14px}
+    #tRun{width:62px;height:62px;font-size:11.5px}
+    #tPunch,#tBubble{width:58px;height:58px;font-size:11px}
+    #tSpecial,#tHeal,#tDodge,#tTransform{width:54px;height:54px;font-size:10px}
+    #tSpecial{font-size:9.5px}
+    #talkBtn{bottom:calc(224px + env(safe-area-inset-bottom))}
+  }
+  @media (pointer:coarse) and (orientation:landscape) and (max-height:320px){
+    #touch .tgroup.actions{grid-template-columns:60px 60px 76px;
+      grid-template-rows:56px 60px 76px;gap:5px}
+    #tLeft,#tRight{width:clamp(72px,23vh,76px);height:clamp(72px,23vh,76px);
+      font-size:clamp(30px,9.5vh,33px)}
+    #tJump{width:76px;height:76px;font-size:14.5px}
+    #tRun{width:64px;height:64px;font-size:12px}
+    #tPunch,#tBubble{width:60px;height:60px;font-size:11px}
+    #tSpecial,#tHeal,#tDodge,#tTransform{width:56px;height:56px;font-size:10px}
+    #tSpecial{font-size:9.5px}
+    #talkBtn{bottom:calc(228px + env(safe-area-inset-bottom))}
   }
 </style>
 </head>

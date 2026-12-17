@@ -1,4 +1,9 @@
-# Luma e o Reino das Marés — Versão 54 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 55 (2D) · JWJ Produções
+
+## Novidades da Versão 55 — todos os botões bem maiores no celular
+- 📱 **Todos os botões touch cresceram** (Francisco testou a v54: os de andar estavam muito pequenos “e os demais botões também ficaram pequenos demais”) — hierarquia confortável para o polegar, com área de toque generosa e rótulos legíveis: **andar ◀ ▶ e PULAR são os maiores** (cerca de 90px em paisagem comum, 83px em paisagem pequena e 82–84px em retrato), **CORRER/SOCO/BOLHA médios-grandes** (65–76px) e **MARÉ/ESPECIAL/ESQUIVA/FORMA médios** (58–64px), contra 44–72px na v54. Continuam nos cantos/bordas, semitransparentes, centro da tela livre, sem cobrir a Luma e sem se sobrepor; em telas bem pequenas seguem proporcionalmente grandes, com os clusters reequilibrados. Multitouch preservado (andar + correr + pular juntos) e PC/teclado/controle sem mudança.
+- ✅ **Verificação**: Chromium com viewports de celular em paisagem, retrato e tela pequena medindo **todos** os botões, sem botão sobre o centro/personagem, fora da tela ou sobreposto; multitouch simulado e maré alternando; regressão das 54 fases e do som sem chiado da v54. Sem aparelho físico nesta rodada — validar jogando no celular.
+- 📦 Inclui a Versão 54 (botões nos cantos e som sem chiado) — publica uma vez só.
 
 ## Novidades da Versão 54 — botões do celular nos cantos e som sem chiado
 - 📱 **Botões fora do meio da tela** (captura do Francisco: a fileira ESPECIAL/MARÉ/SOCO/BOLHA/ESQUIVA/CORRER atravessava a tela e cobria a Luma) — no celular, ◀ ▶ ficam menores no canto inferior esquerdo e as ações formam um arco compacto no canto inferior direito: PULAR grande no canto, CORRER colado nele, SOCO/BOLHA acima e MARÉ/ESPECIAL/ESQUIVA/FORMA menores na borda. Botões semitransparentes, firmes ao tocar, centro da tela livre e personagem visível. Em pé e em telas pequenas eles reduzem proporcionalmente, respeitando a área segura. Multitouch conferido (andar + correr + pular juntos). No PC, teclado e controle não mudaram.
