@@ -350,3 +350,24 @@ Cada fase de plataforma tem perfil de terreno próprio (subida, descida, pico, v
 - Fundo 3D próprio de cada um dos 10 capítulos em parallax (praia, floresta, caverna, castelo, amanhecer, bosque das lanternas, gruta, fortaleza do eclipse, câmara de âmbar e trono do Vórtex), também nas fases especiais, bônus e secretas.
 - Luma 3D de lado em 4 poses (parada, correndo, pulando, planando/nadando), com roupa da loja e aura da transformação; plataformas com volume nas cores de cada capítulo e acabamento volumétrico em inimigos, amigos e chefes.
 - Gameplay, maré, HUD lateral, tutorial temporário, caixa da estrela sólida, câmera da paisagem, botões, final 3D, leveza/offline e resolução adaptativa mantidos.
+
+
+## Versão 65 — tela inicial 3D
+- Tela inicial refeita no estilo da arte de Instagram: cenário 3D da Praia das Conchas com farol, mar e cristais, Luma 3D grande, título em destaque e frase curta.
+- Botões principais claros sobre a arte; loja, conquistas, missão, editor, extras, acessibilidade, dificuldade e mapa dos 10 capítulos continuam no menu rolável logo abaixo.
+- Reaproveita artes já incluídas no pacote, sem peso novo; retrato e paisagem ajustados para a arte não ficar coberta pelos botões.
+- A música da tela inicial tenta começar ao abrir e ao voltar para a aba; se o navegador bloquear autoplay, aparece o aviso discreto “♪ Toque na tela para ouvir a música” e ela começa no primeiro toque/tecla em qualquer lugar.
+
+## Versão 67 — tela cheia no PC
+- Botão **⛶ Tela cheia** na tela inicial, na pausa e no HUD durante a fase (no PC); dentro dela o rótulo vira **Sair da tela cheia** e **Esc** também sai.
+- Tecla **T** entra/sai da tela cheia a qualquer momento — a tecla **F** continua sendo a **MARÉ**, sem conflito.
+- No celular o HUD não ganha botão novo (nada aperta os botões dos cantos); no Android o botão do menu/pausa também funciona e onde o navegador não tem tela cheia (iPhone) os botões somem sozinhos.
+- Visual 2.5D, tela inicial 3D, amigos 3D (v66), final 3D, maré, HUD lateral e controles mantidos.
+
+## Versão 68 — corrida/soco animados, expressões, chefes 3D e Onda espetacular
+- Ciclo de corrida 3D com 4 quadros: pernas E braços se movem coordenados, ritmo preso à velocidade, poeira nos pés.
+- Soco animado: arma, estende no acerto e volta, sincronizado com som e impacto.
+- Expressões da Luma 3D: esforço correndo, determinação no chefe/soco, susto no dano, alegria ao pegar cristal e na vitória, poder no especial.
+- Animações revisadas no visual 3D em todos os estados (correr, pular, planar, nadar, socar, especial, dano, vitória/conversa) — sem voltar à sprite antiga.
+- Os 10 chefes agora são artes 3D grandes e imponentes, mantendo ataques, janela de dano (cansado com estrelas) e flash ao apanhar.
+- Especial Onda da Maré espetacular em 2.5D: onda gigante em camadas varrendo a tela, espuma, coluna de luz e cristais orbitando, sem esconder a gameplay; dano/alcance iguais.

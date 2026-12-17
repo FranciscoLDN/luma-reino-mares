@@ -108,7 +108,8 @@
   @keyframes talkPulse{from{scale:1}to{scale:1.07}}
   #dialogue{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;width:min(560px,92vw);background:linear-gradient(160deg,rgba(8,40,60,.94),rgba(16,32,72,.94));border:2px solid rgba(255,255,255,.6);border-radius:16px;padding:9px 12px 8px;box-shadow:0 18px 44px rgba(0,0,0,.5);cursor:pointer;}
   #dlgHead{display:flex;align-items:center;gap:9px}
-  #dlgFace{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,.16);border:3px solid #ffd94d}
+  #dlgFace{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,.16);border:3px solid #ffd94d;overflow:hidden}
+  #dlgFace img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
   #dlgName{font-weight:900;font-size:clamp(15px,3vw,18px);color:#ffd94d;text-shadow:0 2px 3px rgba(0,0,0,.5)}
   #dlgRole{font-size:11px;font-weight:800;opacity:.88}
   #dlgText{min-height:38px;margin:5px 2px 3px;font-size:clamp(14px,3vw,17px);line-height:1.3;font-weight:700;text-shadow:0 2px 3px rgba(0,0,0,.55)}
@@ -303,6 +304,95 @@
     color:#fff;font:900 17px/1 inherit;cursor:pointer;pointer-events:auto;padding:0}
   #toast.tutorial #toastClose{display:block}
   #toastClose:active{transform:scale(.92)}
+
+  /* v65: tela inicial 3D estilo arte de Instagram. Reaproveita a arte
+     da Praia das Conchas (farol, mar e cristais) e a Luma 2.5D já
+     incluídas no pacote — nenhum peso novo. O menu continua rolável
+     para o mapa e todas as funções existentes. */
+  #menu{padding:0;align-items:stretch;justify-content:center;overflow:hidden;
+    background:
+      linear-gradient(90deg,rgba(3,31,54,.88) 0%,rgba(3,42,66,.72) 46%,rgba(3,42,66,.10) 76%,rgba(3,42,66,.05) 100%),
+      linear-gradient(180deg,rgba(3,31,54,.08),rgba(3,31,54,.34)),
+      url('bg-1.webp') center/cover no-repeat}
+  #menu .panel{width:min(1120px,100vw);height:100dvh;max-height:100dvh;
+    border:0;border-radius:0;background:transparent;box-shadow:none;
+    padding:calc(18px + env(safe-area-inset-top)) clamp(18px,4vw,46px) calc(26px + env(safe-area-inset-bottom));
+    text-align:left;scrollbar-width:thin}
+  .menuHero{position:relative;min-height:min(58dvh,520px);display:grid;
+    grid-template-columns:minmax(300px,1.08fr) minmax(240px,.92fr);
+    align-items:center;gap:clamp(8px,3vw,36px)}
+  .menuCopy{position:relative;z-index:2;max-width:620px}
+  #menu .badge{background:rgba(4,54,78,.72);border:1.5px solid rgba(255,255,255,.72);
+    box-shadow:0 5px 18px rgba(0,0,0,.28);backdrop-filter:none}
+  #menu h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(54px,9vw,104px);
+    line-height:.86;letter-spacing:-2px;margin:14px 0 8px;color:#fff;
+    text-shadow:0 3px 0 #0b6f8f,0 7px 0 rgba(4,54,78,.55),0 14px 34px rgba(0,0,0,.55)}
+  #menu h1 .menuKingdom{display:block;font-size:.43em;letter-spacing:.5px;line-height:1.05;
+    color:#b9f4ff;text-shadow:0 2px 0 #075b7c,0 8px 24px rgba(0,0,0,.55)}
+  #menu h1 .gold{color:#ffd94d}
+  #menu .sub{max-width:520px;margin:12px 0 18px;font-size:clamp(15px,2.2vw,19px);
+    line-height:1.42;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.72)}
+  .menuActions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;max-width:650px}
+  #menu .btn{margin:0;min-height:52px;padding:13px 25px}
+  #btnPlay{font-size:clamp(20px,3vw,26px);padding-inline:36px;
+    background:linear-gradient(180deg,#54e07d,#159947);border:2px solid rgba(255,255,255,.9)}
+  .menuArt{position:relative;z-index:1;align-self:end;justify-self:center;
+    width:min(430px,42vw);height:min(54dvh,500px);pointer-events:none}
+  .menuArt img{position:absolute;right:0;bottom:0;width:100%;height:100%;
+    object-fit:contain;object-position:center bottom;
+    filter:drop-shadow(0 22px 18px rgba(0,0,0,.42))}
+  .menuCrystal{position:absolute;z-index:2;color:#bffcff;font-size:clamp(24px,4vw,46px);
+    text-shadow:0 0 18px #35e8ff,0 3px 8px rgba(0,0,0,.45);animation:menuCrystalFloat 2.8s ease-in-out infinite alternate}
+  .menuCrystal.c1{right:8%;top:8%}.menuCrystal.c2{right:72%;top:25%;animation-delay:-1.2s;font-size:clamp(18px,3vw,32px)}
+  @keyframes menuCrystalFloat{from{transform:translateY(5px) rotate(-4deg)}to{transform:translateY(-9px) rotate(5deg)}}
+  .menuTools{position:relative;z-index:2;margin-top:4px;padding:14px;
+    background:linear-gradient(150deg,rgba(5,43,68,.82),rgba(10,32,72,.78));
+    border:2px solid rgba(255,255,255,.42);border-radius:22px;
+    box-shadow:0 16px 42px rgba(0,0,0,.34)}
+  #menu .menuTools .diffRow{justify-content:flex-start;margin:0 0 8px}
+  #menu .worldTag{color:#dff8ff;text-shadow:0 2px 6px rgba(0,0,0,.65)}
+  #menu #saveInfo{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.65)}
+  #menu .mapWrap{max-width:none;margin-top:12px}
+  #menu .mapChapter{background:linear-gradient(150deg,rgba(8,58,86,.86),rgba(255,255,255,.10))}
+  @media (orientation:portrait){
+    #menu{background:
+      linear-gradient(180deg,rgba(3,31,54,.76) 0%,rgba(3,42,66,.52) 42%,rgba(3,31,54,.88) 78%),
+      url('bg-1.webp') 64% center/cover no-repeat}
+    #menu .panel{padding-inline:16px}
+    .menuHero{min-height:64dvh;grid-template-columns:minmax(0,1.18fr) minmax(128px,.82fr);
+      align-items:start;padding-top:8px}
+    #menu h1{font-size:clamp(50px,15vw,72px)} #menu h1 .menuKingdom{white-space:nowrap;font-size:.36em}
+    #menu .sub{font-size:15px;max-width:250px}
+    .menuArt{width:190px;height:330px;margin-top:38px;margin-left:-34px}
+    .menuActions{gap:8px;max-width:270px}
+    #menu .btn{min-height:48px;padding:11px 18px;font-size:16px}
+    #btnPlay{width:100%;font-size:21px}
+    .menuTools{margin-top:-8px;padding:12px}
+    #menu .menuTools .diffRow{gap:6px}
+    #menu .diffBtn{padding:8px 11px;font-size:13px}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    #menu .panel{padding-top:calc(10px + env(safe-area-inset-top))}
+    .menuHero{min-height:76dvh}
+    #menu h1{font-size:clamp(48px,11vh,72px);margin-top:8px}
+    #menu .sub{margin:8px 0 12px;font-size:15px}
+    .menuArt{height:72dvh}
+    #menu .btn{min-height:46px;padding:10px 20px}
+  }
+  #menuSoundHint{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));z-index:12;
+    padding:7px 12px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;
+    background:rgba(4,43,68,.72);color:#eafaff;font-size:12.5px;font-weight:900;
+    box-shadow:0 8px 22px rgba(0,0,0,.32);pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.menuCrystal{animation:none}}
+  /* v67: tela cheia no PC — botao no menu, na pausa e no HUD.
+     No celular (toque) o botao do HUD some p/ nao apertar a coluna;
+     menu/pausa continuam (Android entra, iPhone sem API esconde). */
+  #hudBtns{flex-wrap:wrap}
+  #hudBtns #btnFsHud{flex:1 1 100%;min-width:0;height:auto;min-height:32px;
+    font-size:11px;font-weight:900;letter-spacing:.3px;line-height:1.15;
+    white-space:normal;padding:5px 2px}
+  body.fs-on #btnFsHud,body.fs-on #btnFsMenu,body.fs-on #btnFsPause{border-color:#ffd94d}
+  @media (pointer:coarse){#btnFsHud{display:none}}
 </style>
 </head>
 <body>
@@ -315,6 +405,7 @@
   <div id="hudBtns">
     <button class="iconBtn" id="btnSound" title="Som (M)">🔊</button>
     <button class="iconBtn" id="btnPause" title="Pausa (P)">⏸️</button>
+    <button class="iconBtn" id="btnFsHud" title="Tela cheia (T)">⛶ TELA CHEIA</button>
   </div>
 </div>
 <div id="stageLabel" class="hidden">
@@ -352,15 +443,28 @@
 </div>
 
 <div class="overlay" id="menu">
+  <div id="menuSoundHint" class="hidden" role="status">♪ Toque na tela para ouvir a música</div>
   <div class="panel">
-    <span class="badge">JWJ Produções</span>
-    <h1>🦊 Luma e o<br>Reino das <span class="gold">Marés</span></h1>
-    <p class="sub">Luma, a guardiã do farol, vê o mar recuar quando o <b>Lorde Vórtex</b> rouba os <b>Cristais da Maré</b>. Atravesse <b>10 capítulos</b> de praias, florestas, cavernas e castelos com <b>🦊 5 vidas</b> e <b>❤️ 5 corações</b>: toque o <b>🔔 Sino da Maré</b> para fazer o mar subir e descer, <b>nade</b> na maré alta, plane com o <b>echarpe</b>, vença o chefe de cada capítulo e <b>faça amizades pelo caminho</b> — cada novo amigo ajuda a revelar um pedaço da história e a seguir viagem. Uma aventura de coragem, amizade e magia para recuperar os Cristais e salvar o <b>Reino das Marés</b>.</p>
-    <button class="btn" id="btnPlay">▶ Jogar</button>
-    <button class="btn alt" id="btnHow">Como jogar</button>
-    <button class="btn blue" id="btnRestartZero">🔄 Recomeçar do zero</button>
-    <button class="btn blue" id="btnIntro">🎬 História</button>
-    <button class="btn blue hidden" id="btnFinale">🎬 Final da história</button>
+    <section class="menuHero" aria-label="Luma e o Reino das Marés">
+      <div class="menuCopy">
+        <span class="badge">JWJ Produções</span>
+        <h1>LUMA<span class="menuKingdom">e o Reino das <span class="gold">Marés</span></span></h1>
+        <p class="sub">Recupere os <b>Cristais da Maré</b>, toque o <b>Sino</b> para mover o mar e salve o Reino em <b>10 capítulos</b>.</p>
+        <div class="menuActions">
+          <button class="btn" id="btnPlay">▶ Jogar</button>
+          <button class="btn alt" id="btnHow">Como jogar</button>
+          <button class="btn blue" id="btnIntro">🎬 História</button>
+          <button class="btn blue hidden" id="btnFinale">🎬 Final da história</button>
+          <button class="btn blue" id="btnRestartZero">🔄 Recomeçar do zero</button>
+          <button class="btn blue" id="btnFsMenu">⛶ Tela cheia</button>
+        </div>
+      </div>
+      <div class="menuArt" aria-hidden="true">
+        <span class="menuCrystal c1">💎</span><span class="menuCrystal c2">💎</span>
+        <img src="luma25-1.webp" alt="">
+      </div>
+    </section>
+    <div class="menuTools">
     <div class="diffRow">
       <button class="diffBtn" id="btnShop">🐚 Loja</button>
       <button class="diffBtn" id="btnAch">🏆 Conquistas</button>
@@ -379,6 +483,7 @@
     <div class="worldTag">🗺️ MAPA DO REINO · 10 CAPÍTULOS</div>
     <div id="levels" class="mapWrap"></div>
     <button class="diffBtn" id="btnResetSave" style="font-size:12px;opacity:.85">🗑️ Apagar salvamento</button>
+    </div>
   </div>
 </div>
 
@@ -398,7 +503,7 @@
       ✨ <b>Especial Onda da Maré:</b> a barrinha enche sozinha; cheia, toque <b>ESPECIAL</b> para varrer os inimigos da tela.<br>
       🎈 <b>Bônus:</b> o balão muda de lugar em cada fase e leva à fase bônus. O checkpoint do meio da fase marca o retorno e enche os corações, sem objeto na tela. Progresso salvo sozinho.<br>
       📱 <b>Celular:</b> ◀ ▶ · PULAR · SOCO · BOLHA · MARÉ · CORRER · ESPECIAL.<br>
-      ⌨️ <b>PC:</b> setas/A,D · Espaço pula/plana/nada · <b>J</b> soco · <b>X</b> bolha · <b>F</b> maré · Shift corre · <b>C</b> especial · E conversa.<br>
+      ⌨️ <b>PC:</b> setas/A,D · Espaço pula/plana/nada · <b>J</b> soco · <b>X</b> bolha · <b>F</b> maré · Shift corre · <b>C</b> especial · E conversa · <b>T</b> tela cheia (Esc sai).<br>
       🔔 <b>Portão do Sino:</b> alguns segredos ficam atrás de um portão de coral — toque <b>MARÉ</b> para abrir (o desenho mostra se abre na maré alta 🌊 ou baixa 🏖️). Explore a <b>rota alta</b> para achar caches dourados ✨.<br>
       🐢🐋 <b>Plataformas vivas:</b> tartarugas e baleias carregam a Luma em algumas fases. Cuidado com a <b>correnteza</b> e o <b>redemoinho</b> nadando!<br>
       💨 <b>Esquiva:</b> botão <b>ESQUIVA</b> (tecla <b>L</b>) · 🧗 <b>pulo na parede:</b> encoste na parede e pule de novo · 🏊 <b>nadando</b>, segure <b>CORRER</b> para nadar rápido.<br>
@@ -425,6 +530,7 @@
     <button class="btn alt" id="btnHowPause">Como jogar / rever tutorial</button><br>
     <button class="btn alt" id="btnRestart">Reiniciar fase</button><br>
     <button class="btn blue" id="btnPhoto">📸 Modo foto</button><br>
+    <button class="btn blue" id="btnFsPause">⛶ Tela cheia</button><br>
     <button class="btn blue" id="btnMenu">Menu</button><br>
     <button class="btn alt" id="btnRestartZeroPause">🔄 Recomeçar do zero</button>
   </div>
@@ -1003,7 +1109,7 @@ function sfx(name){if(!AC||muted)return;const t=AC.currentTime;
  else if(name==='tideDown'){tone(1568,t,.3,'sine',.13);tone(1046,t+.1,.38,'sine',.12);noise(t,.8,.07,650);tone(784,t,.65,'sine',.06,392);}
  else if(name==='die'){[392,330,262,196].forEach((f,i)=>tone(f,t+i*.16,.22,'triangle',.16));}
 }
-function startMusic(trackIdx,mode){audio();if(!AC)return;if(AC.state==='suspended')AC.resume();
+function startMusic(trackIdx,mode){audio();if(!AC)return;if(AC.state==='suspended'){const rp=AC.resume();if(rp&&rp.catch)rp.catch(()=>{});}
  musicList=(mode===true||mode==='bonus')?BONUS_TRACKS_ALL:mode==='special'?SPECIAL_TRACKS_ALL:PHASE_TRACKS;
  curTrack=((trackIdx%musicList.length)+musicList.length)%musicList.length;step=0;nextNote=AC.currentTime+.06;
  if(musicTimer)clearInterval(musicTimer);
@@ -1467,8 +1573,8 @@ function npcLines(npc){
     a mesma fala não se repete igual na aventura */
  const pick=(arr,extra)=>arr.length?arr[((ch*3+levelIdx+(extra||0))%arr.length+arr.length)%arr.length]:'';
  const line=(who,role,icon,col,text)=>({who,role,icon,col,text});
- const npcLine=t=>line(def.name,def.role,def.icon,def.col,t);
- const lumaLine=t=>line('Luma','guardiã do farol','🦊','#ffb03c',t);
+ const npcLine=t=>{const l=line(def.name,def.role,def.icon,def.col,t);l.img='friend-'+def.kind+'.webp';return l;};
+ const lumaLine=t=>{const l=line('Luma','guardiã do farol','🦊','#ffb03c',t);l.img='luma25-0.webp';return l;};
  if(save.talked.includes(id))
   return[npcLine(pick(chat.repeat,npc.slot)||('A gente já conversou, Luma! '+(L.bossPhase?'Cuidado com o '+lv.boss+', ele está logo ali na frente!':'Segue em frente: o Cristal está no fim da fase!')))];
  const lines=[];
@@ -1495,7 +1601,7 @@ function npcLines(npc){
 }
 function showDialogueLine(){
  const line=dialogue.lines[dialogue.i];
- $('dlgFace').textContent=line.icon;$('dlgFace').style.borderColor=line.col;
+ $('dlgFace').innerHTML=line.img?'<img src="'+line.img+'" alt="">':line.icon;$('dlgFace').style.borderColor=line.col;
  $('dlgName').textContent=line.who;$('dlgRole').textContent=line.role;
  $('dlgText').textContent='';dialogue.shown=0;
  $('dlgNext').textContent=dialogue.i>=dialogue.lines.length-1?'Terminar ✓':'Continuar ▶';
@@ -3133,6 +3239,15 @@ const FINALE_IMGS=[1,2,3,4,5].map(n=>{const im=new Image();im.src='finale-'+n+'.
    Se alguma arte não carregar, volta ao desenho procedural. */
 const V64_BG=[1,2,3,4,5,6,7,8,9,10].map(n=>{const im=new Image();im.src='bg-'+n+'.webp';return im;});
 const V64_SPRITES=[0,1,2,3].map(n=>{const im=new Image();im.src='luma25-'+n+'.webp';return im;});
+/* v66: amigos em 3D (artes próprias recortadas), mesmo idioma da Luma */
+const V66_FRIENDS={};['turtle','crab','owl','frog','bat','firefly','gargoyle','crow'].forEach(k=>{const im=new Image();im.src='friend-'+k+'.webp';V66_FRIENDS[k]=im;});
+/* v68: ciclo de corrida 3D (pernas E braços), soco animado e
+   chefes 3D — artes próprias no mesmo idioma da Luma 2.5D */
+const V68_RUN=[0,1,2,3].map(n=>{const im=new Image();im.src='luma-run-'+n+'.webp';return im;});
+const V68_PUNCH=[0,1].map(n=>{const im=new Image();im.src='luma-punch-'+n+'.webp';return im;});
+const V68_BOSSES={};['shark','owl','spider','mistking','octopus','mushroom','bat','knight','golem','vortex'].forEach(k=>{const im=new Image();im.src='boss-'+k+'.webp';V68_BOSSES[k]=im;});
+let v68ExprT=0,v68Expr=''; /* expressão temporária (cristal/alívio) */
+function v68SetExpr(e,t){v68Expr=e;v68ExprT=t||1.6;}
 function v64ChapterIdx(){
  if(!L)return 0;
  if(L.idx>=TOTAL_LEVELS)return[2,5,6,9][clamp(L.idx-TOTAL_LEVELS,0,3)]; /* secretas: gruta/jardim/câmara/salão */
@@ -3215,34 +3330,69 @@ function drawV64Luma(){
  const p=player;
  const speed=Math.abs(p.vx);
  const seated=state==='play'&&L&&L.special&&['boat','balloon','rails','plane','sub','rocket'].includes(L.special.type);
- let pose=0;
- if(p.gliding||p.swimming)pose=3;
- else if(!p.onGround&&!seated)pose=p.vy<60?2:3;
- else if(speed>30&&!seated)pose=1;
- const im=V64_SPRITES[pose];
- if(!im||!im.complete||!im.naturalWidth)return false;
+ const run=p.onGround&&speed>30&&!seated&&!p.swimming;
+ const punch=(p.punchT||0)>0&&(state==='play'||state==='bonus');
+ const special=specialFxT>0;
+ const hurt=(p.hurtFxT||0)>0;
+ const victory=state==='victory'||state==='chapter'||state==='finale';
+ let im=null,pose=0;
+ if(punch){
+  /* soco animado sincronizado: arma -> estende (acerto) -> volta */
+  const pr=1-(p.punchT/.22); /* 0..1 */
+  im=V68_PUNCH[pr<.28?0:1];pose=9;
+ }else if(run){
+  /* ciclo de corrida: 4 quadros com pernas e braços coordenados,
+     ritmo preso à velocidade (sem deslizar) */
+  im=V68_RUN[Math.floor(p.anim/(Math.PI/2))%4];pose=1;
+ }else{
+  if(p.gliding||p.swimming)pose=3;
+  else if(!p.onGround&&!seated)pose=p.vy<60?2:3;
+  else if(victory)pose=2;
+  im=V64_SPRITES[pose];
+ }
+ if(!im||!im.complete||!im.naturalWidth){
+  im=V64_SPRITES[pose===9?1:pose];
+  if(!im||!im.complete||!im.naturalWidth)return false;
+ }
  ctx.save();
- if(p.invuln>0&&Math.floor(time*14)%2===0&&state==='play')ctx.globalAlpha=.55;
- const run=p.onGround&&speed>30&&!seated;
- const bob=run?Math.abs(Math.sin(p.anim))*4:Math.sin(time*2.4)*1.4;
+ if(p.invuln>0&&Math.floor(time*14)%2===0&&state==='play'&&!hurt)ctx.globalAlpha=.55;
+ /* animações por estado no visual 3D */
+ let bob=run?Math.abs(Math.sin(p.anim*2))*2.6:Math.sin(time*2.4)*1.4;
+ let rot=run?clamp(speed/345,0,1)*.06:(p.gliding?.10:clamp(p.vy/4000,-.06,.08));
+ let sx=1,sy=1,lift=0;
+ if(punch){const pr=1-(p.punchT/.22),ext=Math.sin(Math.min(1,pr*1.15)*Math.PI);
+  rot+=ext*.10;lift=ext*2;}
+ if(special){const t=1-specialFxT/specialFxMax;
+  lift=Math.sin(Math.min(1,t*1.6)*Math.PI)*26;rot+=Math.sin(t*Math.PI*2)*.05;}
+ if(hurt){rot-=Math.sin((p.hurtFxT/.65)*Math.PI)*.16;sx=1.06;sy=.94;}
+ if(victory){bob=Math.abs(Math.sin(time*5.2))*10;rot=Math.sin(time*5.2)*.05;}
+ if(p.swimming){rot=.38+Math.sin(time*3.1)*.07;bob=Math.sin(time*3.1)*3;}
+ if(p.gliding){rot=.16+Math.sin(time*2.2)*.04;bob=Math.sin(time*2.2)*2.4;}
+ if(!p.onGround&&!seated&&!p.gliding&&!p.swimming){
+  /* pulo: estica subindo, achata caindo */
+  const st=clamp(-p.vy/2400,-.07,.10);sy=1+st;sx=1-st*.6;}
  const squash=p.crouch?.78:1;
  const H=(seated?88:106)*squash,Wd=H*im.naturalWidth/im.naturalHeight;
- const cx=p.x+p.w/2,feet=p.y+p.h+5-bob;
- /* aura da Transformação da Maré atrás da sprite */
- if((p.transformT||0)>0){
+ const cx=p.x+p.w/2,feet=p.y+p.h+5-bob-lift;
+ if((p.transformT||0)>0||special){
   const ag=ctx.createRadialGradient(cx,p.y+22,6,cx,p.y+22,62);
   ag.addColorStop(0,'rgba(77,232,255,.45)');ag.addColorStop(1,'rgba(77,232,255,0)');
   ctx.fillStyle=ag;circ(cx,p.y+22,62);
  }
- /* sombra de contato */
  const airH=p.onGround||seated?1:.55;
  ctx.fillStyle='rgba(8,30,48,'+(.32*airH)+')';
  ctx.beginPath();ctx.ellipse(cx,p.y+p.h+7,30*airH+10,7,0,0,6.29);ctx.fill();
- ctx.translate(cx,feet);ctx.scale(p.face,1);
- ctx.rotate(run?clamp(speed/345,0,1)*.06:(p.gliding?.10:clamp(p.vy/4000,-.06,.08)));
- if((p.punchT||0)>0)ctx.translate(7,0);
+ /* poeira da corrida atrás dos pés */
+ if(run&&speed>120){
+  for(let i=0;i<3;i++){const ph=((p.anim*2+i*2.1)%6.28)/6.28;
+   ctx.fillStyle='rgba(240,230,210,'+(.30*(1-ph))+')';
+   ctx.beginPath();ctx.ellipse(cx-p.face*(16+ph*30),p.y+p.h+4-ph*7,5+ph*8,3+ph*4,0,0,6.29);ctx.fill();}
+ }
+ ctx.translate(cx,feet);ctx.scale(p.face*sx,sy);
+ ctx.rotate(rot);
+ if(punch){const pr=1-(p.punchT/.22);ctx.translate(Math.sin(Math.min(1,pr*1.2)*Math.PI)*8,0);}
  ctx.drawImage(im,-Wd/2,-H,Wd,H);
- /* roupa da loja: faixa do echarpe na cor escolhida + acessório */
+ /* roupa da loja */
  const outfit=(typeof V51_OUTFITS!=='undefined'&&typeof save!=='undefined'&&save&&V51_OUTFITS[save.outfit])||null;
  if(outfit&&save.outfit!=='classica'){
   ctx.fillStyle=outfit.scarf;
@@ -3251,6 +3401,55 @@ function drawV64Luma(){
   ctx.quadraticCurveTo(-Wd*.18,-H*.44,-Wd*.02,-H*.54);ctx.closePath();ctx.fill();
   const hat={flor:'🌸',concha:'🐚',coroa:'👑',estrela:'⭐'}[outfit.hat];
   if(hat){ctx.font=Math.round(H*.24)+'px sans-serif';ctx.textAlign='center';ctx.fillText(hat,0,-H*.94);}
+ }
+ /* ---- EXPRESSÕES da Luma 3D (visíveis no tamanho de jogo) ---- */
+ let expr='';
+ if(hurt)expr='hurt';
+ else if(v68ExprT>0)expr=v68Expr;
+ else if(victory)expr='joy';
+ else if(special)expr='power';
+ else if(L&&L.boss&&L.bossActive&&!L.boss.dead)expr='determ';
+ else if(run&&speed>250)expr='effort';
+ else if(punch)expr='determ';
+ if(expr){
+  const fx=Wd*.16,fy=-H*.80; /* rosto (virado p/ frente do sprite) */
+  ctx.save();ctx.lineCap='round';
+  if(expr==='effort'||expr==='determ'){
+   /* sobrancelha de esforço/determinação + gotinha de suor no esforço */
+   ctx.strokeStyle='rgba(90,40,5,.92)';ctx.lineWidth=3.4;
+   ctx.beginPath();ctx.moveTo(fx-9,fy-9);ctx.lineTo(fx+7,fy-4);ctx.stroke();
+   if(expr==='effort'){ctx.fillStyle='rgba(140,220,255,.95)';
+    const dy=Math.sin(time*9)*2;
+    ctx.beginPath();ctx.ellipse(fx-16,fy-2+dy,3.4,5,0,0,6.29);ctx.fill();}
+   if(expr==='determ'){ctx.strokeStyle='rgba(90,40,5,.85)';ctx.lineWidth=2.6;
+    ctx.beginPath();ctx.moveTo(fx+8,fy+13);ctx.lineTo(fx+17,fy+11);ctx.stroke();}
+  }else if(expr==='hurt'){
+   /* susto: olho arregalado, boca aberta, estrelas girando */
+   ctx.fillStyle='#fff';circ(fx+3,fy,6.4);
+   ctx.fillStyle='#123';circ(fx+4.4,fy,3);
+   ctx.fillStyle='rgba(120,40,20,.95)';
+   ctx.beginPath();ctx.ellipse(fx+13,fy+13,4.6,6,0,0,6.29);ctx.fill();
+   ctx.font='900 15px sans-serif';ctx.textAlign='center';
+   for(let i=0;i<3;i++){const a=time*7+i*2.1;
+    ctx.fillText('★',fx+Math.cos(a)*17,fy-18+Math.sin(a)*5);}
+  }else if(expr==='joy'){
+   /* alegria/alívio: olho fechado feliz, sorriso, corações */
+   ctx.strokeStyle='rgba(90,40,5,.92)';ctx.lineWidth=3.2;
+   ctx.beginPath();ctx.arc(fx+3,fy+1,6,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+   ctx.beginPath();ctx.arc(fx+11,fy+9,7,.15,Math.PI*.62);ctx.stroke();
+   ctx.font='900 15px sans-serif';ctx.textAlign='center';
+   for(let i=0;i<3;i++){const yy=fy-20-((time*22+i*13)%26);
+    ctx.globalAlpha=.95-((time*22+i*13)%26)/30;
+    ctx.fillText(i%2?'💛':'✨',fx-8+i*13,yy);}
+   ctx.globalAlpha=1;
+  }else if(expr==='power'){
+   ctx.strokeStyle='rgba(90,40,5,.92)';ctx.lineWidth=3.4;
+   ctx.beginPath();ctx.moveTo(fx-9,fy-10);ctx.lineTo(fx+7,fy-5);ctx.stroke();
+   ctx.font='900 16px sans-serif';ctx.textAlign='center';
+   for(let i=0;i<4;i++){const a=time*5+i*1.57;
+    ctx.fillText('✨',fx+Math.cos(a)*24,fy-8+Math.sin(a)*16);}
+  }
+  ctx.restore();
  }
  ctx.restore();ctx.globalAlpha=1;
  return true;
@@ -3315,6 +3514,7 @@ function gameOver(){sfx('die');stopMusic();bossMusic=false;resetBossEncounter();
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
  if([' ','arrowup','arrowleft','arrowright'].includes(k))e.preventDefault();
  if(k==='m')toggleSound();
+ if(k==='t'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))toggleFullscreen(); /* v67: F e a mare */
  if((k==='p'||k==='escape')&&(state==='play'||state==='pause'))togglePause();
  if((k==='enter'||k==='escape')&&state==='intro'&&introT>1.5)finishIntro();
  if(state==='finale'&&(k==='enter'||k===' '))nextFinale();
@@ -3415,7 +3615,8 @@ function toggleSound(){muted=!muted;try{localStorage.setItem('luma2d-muted',mute
  if(!muted&&state==='play'&&L&&L.v51)v51Ambience(L.v51.identity.amb);
  if(!muted&&state==='play'){if(L&&L.special)startMusic(levelIdx,'special');
   else startMusic(levelIdx);}
- if(!muted&&state==='bonus'&&bonus)startMusic(bonus.music,true);}
+ if(!muted&&state==='bonus'&&bonus)startMusic(bonus.music,true);
+ if(state==='menu')tryMenuMusic();}
 function togglePause(){if(state==='play'){state='pause';$('pauseOv').classList.remove('hidden');}
  else if(state==='pause'){state='play';$('pauseOv').classList.add('hidden');}}
 $('btnSound').onclick=()=>{audio();toggleSound();};
@@ -3423,6 +3624,35 @@ $('toastClose').addEventListener('pointerdown',e=>{e.preventDefault();e.stopProp
 let howReturn='menu';
 function openHow(from){howReturn=from;$('menu').classList.add('hidden');$('pauseOv').classList.add('hidden');$('how').classList.remove('hidden');}
 $('btnPause').onclick=()=>togglePause();
+/* v67: TELA CHEIA no PC — F ja e a MARE, entao a tecla e T (Esc sai,
+   pelo navegador). Botoes no menu, na pausa e no HUD; o rotulo vira
+   "Sair da tela cheia" dentro dela. Sem API (iPhone Safari) os
+   botoes somem e nada quebra. resizeSoon reajusta o canvas. */
+const fsRoot=document.documentElement;
+const fsSupported=!!(fsRoot.requestFullscreen||fsRoot.webkitRequestFullscreen);
+function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function fsRefresh(){const on=fsActive();document.body.classList.toggle('fs-on',on);
+ const lbl=on?'⛶ Sair da tela cheia':'⛶ Tela cheia';
+ const m=$('btnFsMenu'),p=$('btnFsPause'),h=$('btnFsHud');
+ if(m)m.textContent=lbl;if(p)p.textContent=lbl;
+ if(h){h.textContent=on?'⛶ SAIR':'⛶ TELA CHEIA';
+  h.title=on?'Sair da tela cheia (T ou Esc)':'Tela cheia (T)';}
+ resizeSoon();}
+function toggleFullscreen(){
+ try{
+  if(fsActive()){const p=document.exitFullscreen?document.exitFullscreen()
+    :(document.webkitExitFullscreen&&document.webkitExitFullscreen());
+   if(p&&p.catch)p.catch(()=>{});}
+  else if(fsSupported){const p=fsRoot.requestFullscreen
+    ?fsRoot.requestFullscreen():fsRoot.webkitRequestFullscreen();
+   if(p&&p.catch)p.catch(()=>toast('⛶ O navegador bloqueou a tela cheia — clique de novo ou aperte F11'));}
+ }catch(e){toast('⛶ Tela cheia não disponível aqui — no PC, F11 tambem funciona');}}
+if(fsSupported){['btnFsMenu','btnFsPause','btnFsHud'].forEach(id=>{const b=$(id);
+  if(b)b.addEventListener('click',()=>{audio();toggleFullscreen();});});
+ document.addEventListener('fullscreenchange',fsRefresh);
+ document.addEventListener('webkitfullscreenchange',fsRefresh);fsRefresh();}
+else{['btnFsMenu','btnFsPause','btnFsHud'].forEach(id=>{const b=$(id);
+  if(b)b.classList.add('hidden');});}
 $('btnResume').onclick=()=>togglePause();
 $('btnHowPause').onclick=()=>openHow('pause');
 $('btnRestart').onclick=()=>startLevel(levelIdx);
@@ -3593,6 +3823,51 @@ function drawSpecialFx(){
   ctx.lineTo(r*.55,r*.55);ctx.lineTo(0,r*2);ctx.lineTo(-r*.55,r*.55);
   ctx.lineTo(-r*2,0);ctx.lineTo(-r*.55,-r*.55);ctx.closePath();ctx.fill();ctx.restore();}
  ctx.globalAlpha=1;
+ /* v68: ONDA GIGANTE 3D varrendo a tela a partir da Luma —
+    camadas translúcidas com crista de espuma, cristais orbitando
+    e coluna de luz; gameplay continua visível por baixo */
+ for(const dir of[-1,1]){
+  for(let layer=0;layer<3;layer++){
+   const pr=clamp(t*1.25-layer*.10,0,1);if(pr<=0)continue;
+   const front=cx+dir*pr*(VIEW.w*.78);
+   const baseY=VIEW.h+30,hgt=VIEW.h*(.62-layer*.13)*Math.sin(Math.min(1,pr*1.15)*Math.PI*.72);
+   const wg=ctx.createLinearGradient(0,baseY-hgt,0,baseY);
+   wg.addColorStop(0,'rgba(190,245,255,'+(.50*fade)+')');
+   wg.addColorStop(.35,'rgba(53,182,255,'+(.42*fade)+')');
+   wg.addColorStop(1,'rgba(10,80,160,'+(.30*fade)+')');
+   ctx.fillStyle=wg;ctx.beginPath();
+   ctx.moveTo(front-dir*VIEW.w*.55,baseY);
+   for(let i=0;i<=14;i++){const u=i/14;
+    const x=front-dir*VIEW.w*.55+dir*u*VIEW.w*.55;
+    const y=baseY-hgt*Math.pow(Math.sin(u*Math.PI*.62),1.4)+Math.sin(time*7+u*9+layer*2)*7;
+    ctx.lineTo(x,y);}
+   /* crista enrolando na frente da onda */
+   ctx.quadraticCurveTo(front+dir*46,baseY-hgt*.98,front+dir*8,baseY-hgt*.72);
+   ctx.quadraticCurveTo(front-dir*30,baseY-hgt*.52,front-dir*6,baseY);
+   ctx.closePath();ctx.fill();
+   /* espuma na crista */
+   ctx.fillStyle='rgba(255,255,255,'+(.75*fade)+')';
+   for(let i=0;i<9;i++){const u=i/8;
+    const x=front-dir*VIEW.w*.55+dir*u*VIEW.w*.55;
+    const y=baseY-hgt*Math.pow(Math.sin(u*Math.PI*.62),1.4)+Math.sin(time*7+u*9+layer*2)*7;
+    circ(x,y,4+((i+layer)%3)*2.4);}
+  }
+ }
+ /* coluna de luz + cristais orbitando a Luma */
+ {const lg2=ctx.createLinearGradient(0,cy-VIEW.h*.7,0,cy+80);
+  lg2.addColorStop(0,'rgba(190,245,255,0)');
+  lg2.addColorStop(.6,'rgba(190,245,255,'+(.34*fade)+')');
+  lg2.addColorStop(1,'rgba(255,246,190,'+(.42*fade)+')');
+  ctx.fillStyle=lg2;
+  ctx.beginPath();ctx.moveTo(cx-26,cy+70);ctx.lineTo(cx-64,cy-VIEW.h*.7);
+  ctx.lineTo(cx+64,cy-VIEW.h*.7);ctx.lineTo(cx+26,cy+70);ctx.closePath();ctx.fill();
+  for(let i=0;i<7;i++){const a=time*3.4+i*(6.283/7);
+   const ox=cx+Math.cos(a)*(58+Math.sin(time*4+i)*10),oy=cy-16+Math.sin(a)*44;
+   ctx.save();ctx.translate(ox,oy);ctx.rotate(a);ctx.globalAlpha=fade;
+   ctx.fillStyle=i%2?'#4de8ff':'#ffd94d';
+   ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(7,0);ctx.lineTo(0,13);ctx.lineTo(-7,0);ctx.closePath();ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,.85)';circ(-2,-4,2.4);ctx.restore();}
+  ctx.globalAlpha=1;}
  /* nome do especial */
  const pop=t<.22?t/.22:t>.78?Math.max(0,(1-t)/.22):1;
  ctx.save();ctx.translate(VIEW.w/2,VIEW.h*.30);ctx.scale(.75+.35*pop,.75+.35*pop);
@@ -3974,7 +4249,7 @@ function updatePlatforms(dt){
 }
 function chapterSpeed37(){return Math.min(90,Math.floor(levelIdx/5)*9);}
 function update(dt){
- time+=dt;if(state!=='play')v51Update(dt);player.hurtFxT=Math.max(0,(player.hurtFxT||0)-dt);player.punchT=Math.max(0,(player.punchT||0)-dt);player.punchCd=Math.max(0,(player.punchCd||0)-dt);player.bubbleCd=Math.max(0,(player.bubbleCd||0)-dt);player.dashT=Math.max(0,(player.dashT||0)-dt);player.dashCd=Math.max(0,(player.dashCd||0)-dt);
+ time+=dt;if(state!=='play')v51Update(dt);player.hurtFxT=Math.max(0,(player.hurtFxT||0)-dt);v68ExprT=Math.max(0,v68ExprT-dt);player.punchT=Math.max(0,(player.punchT||0)-dt);player.punchCd=Math.max(0,(player.punchCd||0)-dt);player.bubbleCd=Math.max(0,(player.bubbleCd||0)-dt);player.dashT=Math.max(0,(player.dashT||0)-dt);player.dashCd=Math.max(0,(player.dashCd||0)-dt);
  shake=Math.max(0,shake-dt*26); /* v32: tremor sempre diminui, em qualquer tela — antes só diminuía jogando e congelava na animação do capítulo (tela tremendo sem parar ao vencer o chefe) */
  updateHudDim(); /* caixa do topo transparente atrás da Luma */
  areaTitleT=Math.max(0,areaTitleT-dt); /* barrinha do especial enche sozinha */
@@ -4223,7 +4498,7 @@ function update(dt){
   toast('⚔️ '+L.boss.name+' — '+CHAPTER_BOSSES[L.boss.chapter].attackHint+'! Espere ele cansar, pule na cabeça ou dê um soco — e observe as fases!');updateBossBar();}
  if(L.boss&&!L.boss.dead)updateBoss(dt);
  if(L.crystal){const c=L.crystal;c.ph+=dt*3;
-  if(Math.abs(c.x-(p.x+18))<52&&Math.abs(c.y-(p.y+24))<62){L.crystal=null;burst(c.x,c.y,'#4de8ff',36,240);levelComplete();}}
+  if(Math.abs(c.x-(p.x+18))<52&&Math.abs(c.y-(p.y+24))<62){L.crystal=null;v68SetExpr('joy',2.2);burst(c.x,c.y,'#4de8ff',36,240);levelComplete();}}
  v51Update(dt);
  let targetX=p.x+p.w/2-VIEW.w/2+p.face*70;
  if(L.bossActive){const aMin=L.arenaX+20,aMax=Math.max(aMin,L.arenaX+1100-VIEW.w);
@@ -5806,7 +6081,7 @@ function drawFinale(W){
 let lumaPose='none',lumaPoseT=0,lumaRot=0;
 function seatedScale(){const p=player;const seated=state==='play'&&(!!p.seated||!!(typeof L!=='undefined'&&L&&L.special&&['boat','balloon','rails','plane'].includes(L.special.type)));return seated?.84:.92;} /* v41: Luma menor, em proporção com a fase */
 function drawLuma(){
- if((state==='play'||state==='pause'||state==='end'||state==='bonus')&&drawV64Luma())return; /* v64: Luma 3D de lado */
+ if(state!=='menu'&&drawV64Luma())return; /* v68: Luma 3D em todos os estados da história */
  const p=player;
  ctx.globalAlpha=1; /* nunca herda transparência de outro desenho */
  if(p.invuln>0&&Math.floor(time*14)%2===0&&state==='play')ctx.globalAlpha=.55;
@@ -6497,6 +6772,27 @@ function drawNpcs(){
   ctx.save();ctx.translate(npc.x,npc.y+groundDy);
   v53SoftShadow(v53Profile().dirX*5,3-groundDy,32,7.6,.36); /* v53: contato do amigo */
   ctx.scale(face,1);
+  const fim=V66_FRIENDS[k];
+  if(fim&&fim.complete&&fim.naturalWidth){
+   const fh=k==='turtle'||k==='crab'?92:112,fw=fh*fim.naturalWidth/fim.naturalHeight;
+   const hover=(k==='bat'||k==='firefly')?Math.sin(time*3+npc.ph)*5:Math.sin(time*2+npc.ph)*1.5;
+   if(k==='firefly'){const gl=ctx.createRadialGradient(0,-46,4,0,-46,58);gl.addColorStop(0,'rgba(255,240,160,.55)');gl.addColorStop(1,'rgba(255,240,160,0)');ctx.fillStyle=gl;ctx.fillRect(-60,-104,120,120);}
+   ctx.drawImage(fim,-fw/2,-fh+4+hover,fw,fh);
+   ctx.restore();
+   ctx.save();ctx.translate(npc.x,npc.y);
+   ctx.font='900 14px "Trebuchet MS",sans-serif';ctx.textAlign='center';
+   const label2=npc.def.name,tw2=ctx.measureText(label2).width+22;
+   ctx.fillStyle='rgba(8,40,60,.72)';rr(-tw2/2,-132,tw2,24,12);ctx.fill();
+   ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.6;rr(-tw2/2,-132,tw2,24,12);ctx.stroke();
+   ctx.fillStyle='#fff';ctx.fillText(label2,0,-115);
+   const by2=-154+Math.sin(time*3+npc.ph)*4;
+   ctx.fillStyle=talked?'rgba(62,207,110,.92)':'#fff';
+   ctx.beginPath();ctx.ellipse(26,by2,17,13,0,0,6.29);ctx.fill();
+   ctx.beginPath();ctx.moveTo(16,by2+9);ctx.lineTo(10,by2+22);ctx.lineTo(26,by2+11);ctx.closePath();ctx.fill();
+   ctx.font='900 14px sans-serif';ctx.fillStyle=talked?'#fff':'#1479c9';
+   ctx.fillText(talked?'✓':'💬',26,by2+5);
+   ctx.restore();continue;
+  }
   if(k==='turtle'){
    ctx.fillStyle='#7ac74f';ell(-16,-8,10,7);ell(18,-8,10,7);
    const g=ctx.createRadialGradient(-8,-42,6,0,-30,38);g.addColorStop(0,'#5ec46e');g.addColorStop(1,'#247a44');
@@ -6923,6 +7219,25 @@ function drawBoss(b){
   ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=6;
   ctx.strokeText('!',b.x+b.w/2,b.y-16);ctx.fillText('!',b.x+b.w/2,b.y-16);}
  if(b.enraged&&!b.dead){ctx.fillStyle='rgba(255,90,90,.16)';circ(b.x+b.w/2,b.y+b.h/2,b.w*.7+Math.sin(time*6)*6);}
+ /* v68: chefe 3D grande e imponente (ataques/janela de dano iguais) */
+ {const bim=V68_BOSSES[b.kind];
+  if(bim&&bim.complete&&bim.naturalWidth){
+   const tiredB=b.state==='tired';
+   const bw=b.w*1.85,bh=bw*bim.naturalHeight/bim.naturalWidth;
+   const bobB=Math.sin(b.ph*2.2)*5;
+   ctx.save();
+   ctx.translate(b.x+b.w/2,b.y+b.h+8+bobB);
+   ctx.scale(b.face,1);
+   if(tiredB)ctx.rotate(Math.sin(time*9)*.05);
+   if(b.flash>0)ctx.filter='brightness(2.1) saturate(.4)';
+   else if(b.enraged)ctx.filter='saturate(1.35) contrast(1.08)';
+   ctx.drawImage(bim,-bw/2,-bh,bw,bh);
+   ctx.filter='none';
+   if(tiredB){ctx.fillStyle='#ffd94d';ctx.font='900 26px sans-serif';ctx.textAlign='center';
+    for(let i=0;i<3;i++){const a=time*4+i*2.1;ctx.fillText('★',Math.cos(a)*b.w*.34,-bh+Math.sin(a)*9);}}
+   ctx.restore();
+   return;
+  }}
  ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h/2);ctx.scale(b.face*(b.w/104),b.w/104); /* v41: desenho acompanha o tamanho imponente */
  if(b.flash>0){ctx.shadowColor='#fff';ctx.shadowBlur=34;}
  const tired=b.state==='tired';
@@ -7301,8 +7616,7 @@ function v51StartLevel(idx){v51Ensure();
   const step=save.tutorial;
   tutorialToastTimer=setTimeout(()=>{tutorialToastTimer=0;
    if(state==='play'&&levelIdx===0&&save.tutorial===step)tutorialToast(V51_TUTORIAL[step]);},700);}}
-function v51ToMenu(){v51StopAmbience();
- if(save.menuMusic&&AC&&!muted)startMusic(0);}
+function v51ToMenu(){v51StopAmbience();tryMenuMusic();}
 function v51LevelComplete(){v51Ensure();
  save.stats.finishes++;v51GainXP(L&&L.bossPhase?90:35);
  const secs=Math.max(1,Math.round((performance.now()-v51LevelStart)/1000));
@@ -7796,7 +8110,7 @@ function v51PanelAction(act,k){v51Ensure();audio();
   toast(save.coop?'👥 Cooperativo ligado: P2 anda com A/D, pula com W, bate com H':'👥 Cooperativo desligado');
   v51Extras();return;}
  if(act==='menumusic'){save.menuMusic=!save.menuMusic;persist();
-  if(save.menuMusic)startMusic(0);else stopMusic();v51Extras();return;}
+  if(save.menuMusic)tryMenuMusic();else{stopMusic();updateMenuSoundHint();}v51Extras();return;}
  if(act==='secretboss'){v51SecretBoss();return;}
  if(act==='altfinale'){v51AltFinale();return;}
  if(act==='ngplus'){save.ngPlus=save.ngPlus?0:1;persist();
@@ -7834,6 +8148,31 @@ function v51Init(){v51Ensure();
   v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,V51_ACH,V51_OUTFITS,V51_PETS});}
 v51Init();
 
+
+/* v65: música da tela inicial o mais imediato possível. Tenta ao
+   abrir e ao voltar para a aba; se o navegador bloquear autoplay,
+   mostra aviso discreto e começa no primeiro toque/tecla em
+   qualquer lugar. Não promete autoplay proibido. */
+function updateMenuSoundHint(){
+ const el=$('menuSoundHint');if(!el)return;
+ const waiting=state==='menu'&&save.menuMusic&&!muted&&(!AC||AC.state!=='running');
+ el.classList.toggle('hidden',!waiting);}
+function tryMenuMusic(){
+ if(state!=='menu'||!save.menuMusic||muted){updateMenuSoundHint();return;}
+ audio();
+ if(!AC){updateMenuSoundHint();return;}
+ const begin=()=>{if(state==='menu'&&save.menuMusic&&!muted&&AC&&AC.state==='running'&&curTrack<0)startMusic(0);updateMenuSoundHint();};
+ if(AC.state==='running'){begin();return;}
+ updateMenuSoundHint();
+ try{const rp=AC.resume();if(rp&&rp.then)rp.then(begin).catch(updateMenuSoundHint);else begin();}
+ catch(e){updateMenuSoundHint();}
+ setTimeout(updateMenuSoundHint,350);}
+addEventListener('pointerdown',()=>{if(state==='menu')tryMenuMusic();},true);
+addEventListener('keydown',()=>{if(state==='menu')tryMenuMusic();},true);
+addEventListener('focus',()=>{if(state==='menu')tryMenuMusic();});
+addEventListener('pageshow',()=>{if(state==='menu')tryMenuMusic();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state==='menu')tryMenuMusic();});
+
 /* ---------------- laço principal ---------------- */
 let last=performance.now();
 /* v56: menu redesenha a 30fps (atrás do painel não precisa de 60) e a
@@ -7857,12 +8196,12 @@ function frame(now){requestAnimationFrame(frame);
  let dt=Math.min(.033,rawMs/1000);
  if(padConnected||frameNo%15===0)pollGamepad();
  update(dt);draw();}
-L=genLevel(0);buildMenu();$('btnSound').textContent=muted?'🔇':'🔊';
+L=genLevel(0);buildMenu();$('btnSound').textContent=muted?'🔇':'🔊';tryMenuMusic();
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
 window.__LUMA__={get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
- warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
+ warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},toggleFullscreen,fsActive,loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
 </script>
 </body>
