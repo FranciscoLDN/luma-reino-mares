@@ -1,4 +1,7 @@
-# Luma e o Reino das Marés — Versão 56 (2D) · JWJ Produções
+# Luma e o Reino das Marés — Versão 62 (2D) · JWJ Produções
+
+> Final da história em 5 slides grandes (v62): ao derrotar o Lorde Vórtex na fase final, artes grandes no estilo da gameplay contam o desfecho com texto embaixo de cada desenho — Cristais recuperados, maré em equilíbrio, farol acendendo, festa do Reino e Luma guardiã. Botões PRÓXIMO/PULAR (Enter/Espaço avança, Esc pula, controle A avança), tela final com Jogar de novo/Final alternativo/New Game+/Menu. Rever pelo botão 🎬 Final da história do menu. Cache `luma-reino-mares-v62-final-slides`.
+>
 
 > Atualização de ícone do app: tela inicial restaurada ao visual anterior aprovado; novo ícone PWA (192/512/maskable/apple-touch) para a foto do app no celular. Cache `luma-reino-mares-v61-icone-app`.
 
