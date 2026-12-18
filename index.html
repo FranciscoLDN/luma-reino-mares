@@ -739,6 +739,10 @@ resize();
 const camFrac=()=>effectiveVertical?.58:.50;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+/* v77: superficie de um apoio num x — plataforma comum usa o topo;
+   terreno continuo (slope) interpola entre a ponta esquerda e a
+   direita, para a Luma correr subindo/descendo a encosta */
+function platSurfY(pl,cx){return pl.slope?pl.yL+(pl.yR-pl.yL)*clamp((cx-pl.x)/Math.max(1,pl.w),0,1):pl.y;}
 const $=id=>document.getElementById(id);
 
 /* ---------------- mundos, fases, chefes ---------------- */
@@ -1310,7 +1314,7 @@ function v70AssistPlatforms(){
     plataforma móvel no extremo favorável */
  const span=pl=>{let x0=pl.x,x1=pl.x+pl.w;
   if(pl.move&&pl.move.axis==='x'){x0-=pl.move.amp;x1+=pl.move.amp;}return[x0,x1];};
- const topY=pl=>pl.raft?pl.y-70:(pl.move&&pl.move.axis==='y'?pl.y-pl.move.amp:pl.y);
+ const topY=pl=>pl.slope?Math.min(pl.yL,pl.yR):pl.raft?pl.y-70:(pl.move&&pl.move.axis==='y'?pl.y-pl.move.amp:pl.y);
  /* envelope do salto: vy inicial 835, gravidade 1850, corrida
     ~380px/s com margem de pouso; pulo duplo soma altura/distância,
     planar só ajuda caindo */
@@ -1331,7 +1335,7 @@ function v70AssistPlatforms(){
   const[ax0,ax1]=span(a),[bx0,bx1]=span(b);
   const lo=Math.min(ax1,bx1),hi=Math.max(ax0,bx0);
   if(hi<=lo)return false; /* intervalos se sobrepõem: sem vão */
-  return plats.some(c=>c!==a&&c!==b&&!c.oneWay&&c.h>120
+  return plats.some(c=>c!==a&&c!==b&&!c.oneWay&&!c.slope&&c.h>120
    &&c.x<hi&&c.x+c.w>lo&&c.y<topY(a)-172&&c.y<topY(b)-24);};
  const edge=(a,b)=>{
   const[ax0,ax1]=span(a),[bx0,bx1]=span(b);
@@ -1391,7 +1395,7 @@ function v70PowerPuzzle(){
  if(!plats.length)return;
  const pl=plats[Math.floor(plats.length/2)];
  const high=['double','glide','wall','scarf'].includes(pw.key);
- L.powerPuzzle={x:pl.x+pl.w/2,y:pw.key==='swimfast'?442:pl.y-(high?168:84),
+ L.powerPuzzle={x:pl.x+pl.w/2,y:pw.key==='swimfast'?442:platSurfY(pl,pl.x+pl.w/2)-(high?168:84),
   key:pw.key,icon:pw.icon,done:false,ph:Math.random()*6};}
 function v70UpdatePuzzle(){
  const pz=L&&L.powerPuzzle;if(!pz||pz.done||state!=='play')return;
@@ -2685,118 +2689,167 @@ function genLevel(idx){
  const arenaX=roomX[rooms-1]+roomWs[rooms-1];
  const solid=(x,y,w,h,k)=>plats.push({x,y,w,h:h||26,ground:1,kind:k||kind,solid:true});
  const float=(x,y,w,k,opts)=>plats.push(Object.assign({x,y,w,h:24,float:1,oneWay:1,kind:k||'wood',solid:true,raft:!(opts&&(opts.move||opts.vanish)),baseY:y,dx:0,dy:0},opts||{}));
- const mv=(x,y,w,axis,amp,speed,phase)=>float(x,y,w,'wood',{move:{axis,amp,speed,phase},baseX:x,baseY:y,dx:0,dy:0,mt:0});
- const vn=(x,y,w,phase)=>float(x,y,w,'crystal',{vanish:{phase}});
  const sh=(x,y)=>shells.push({x,y,taken:false,ph:R()*6});
  const arc=(x,y,n,span,h)=>{for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);sh(x+t*span,y-Math.sin(t*Math.PI)*(h||56));}};
  const refill=(x,y)=>noveltyItems.push({kind:'refill',x,y,taken:false,ph:R()*6,cd:0});
  const spike=(x,y,w)=>hazards.push({x,y,w:w||96});
- const spring=(x,topY)=>springs.push({x:x-8,y:topY-24,w:56,h:24,sq:0}); /* v47: trampolim maior */
+ const spring=(x,topY)=>springs.push({x:x-8,y:topY-24,w:56,h:24,sq:0});
  const pool=ENEMY_POOL[world];
  const foe=(r,x,topY)=>{const type=pool[(idx+r*2)%pool.length];
   const e=mkEnemy(type,x,topY,Math.min(19,chapter+4),R,110);
   e.species=speciesFor(idx);e.spiky=!!e.species.spiky;e.variant=r;e.arch=e.fly?'flyer':['lunger','armored','spitter','brute','patrol'][(r+chapter)%5];
   e.hp=(e.arch==='brute'||e.arch==='armored')?2:1;enemies.push(e);};
  const slot=idx%5;
- /* v47: balão bônus muda de sala/lugar/altura/cor em cada fase */
  const balloonRoom=secret?(idx*2+1)%6:(chapter+[0,2,0,4,1][slot])%6;
  const balloonColors=['#35b6ff','#ff5a7a','#ffb03c','#7c4dff','#2ee6a8','#ff7ad9'];
- /* perfil de terreno único da fase dentro do capítulo */
  const profile=(chapter*3+slot)%8;
- const profY=(t)=>{ /* t=0..1 ao longo da fase */
-  if(profile===0)return 460-t*240;            /* subida longa */
-  if(profile===1)return 220+t*240;            /* descida longa */
-  if(profile===2)return 460-Math.sin(t*Math.PI)*240; /* pico no meio */
-  if(profile===3)return 220+Math.sin(t*Math.PI)*240; /* vale no meio */
-  if(profile===4)return (Math.round(t*rooms)%2)?250:440; /* zigue-zague */
-  if(profile===5)return 250+Math.sin(t*9+idx)*35;  /* platô alto ondulado */
-  if(profile===6)return 440-Math.sin(t*7+idx)*30;  /* caminho baixo */
-  return 340+Math.sin(t*12.6+idx*2)*110;};    /* ondas */
+ const profY=(t)=>{
+  if(profile===0)return 460-t*240;
+  if(profile===1)return 220+t*240;
+  if(profile===2)return 460-Math.sin(t*Math.PI)*240;
+  if(profile===3)return 220+Math.sin(t*Math.PI)*240;
+  if(profile===4)return (Math.round(t*rooms)%2)?250:440;
+  if(profile===5)return 250+Math.sin(t*9+idx)*35;
+  if(profile===6)return 440-Math.sin(t*7+idx)*30;
+  return 340+Math.sin(t*12.6+idx*2)*110;};
  const heights=[];for(let r=0;r<=rooms;r++)heights.push(clamp(Math.round(profY(r/rooms)/10)*10,220,460));
- const startY=heights[0];
- /* sequência de desafios sem repetir dentro da fase, embaralhada
-    por fase: nenhuma fase do capítulo joga igual à outra */
- const patSeq=[0,1,2,3,4,5,6,7,8,9];
- for(let i=patSeq.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[patSeq[i],patSeq[j]]=[patSeq[j],patSeq[i]];}
- const feature=idx%6; /* elemento temático: 0 molas,1 móveis,2 somem,3 espinhos,4 conchas altas,5 guardas */
- solid(-160,startY,560); /* chão inicial: plats[0] */
- let checkpoint={x:roomX[4]+120,y:heights[4],on:false};
- for(let r=0;r<rooms;r++){
-  const x0=roomX[r],yIn=heights[r],yOut=heights[r+1];
-  const pat=patSeq[r];
-  const J=()=>Math.round(R()*72-36);       /* posição própria */
-  const W=(base)=>base+Math.floor(R()*4)*14; /* largura própria */
-  const entryW=210+Math.floor(R()*5)*26;
-  const exitSolid=(off,y)=>solid(x0+off,y,clamp(roomWs[r]-off+36,110,250),640-y); /* v49: saída sem sobrepor a entrada da sala seguinte */
-  solid(x0,yIn,entryW,640-yIn);
-  if(r===0){ /* abertura com a cara da fase */
-   if(slot===0){arc(x0+120,yIn-66,4,150,44);}
-   else if(slot===1){foe(0,x0+238,yIn);arc(x0+90,yIn-120,4,170,50);}
-   else if(slot===3){spike(x0+232,yIn,74);arc(x0+205,yIn-96,5,150,58);}
-   else if(slot===4){foe(0,x0+225,yIn);arc(x0+300,yIn-120,5,180,54);} /* v49: sem trampolim na abertura do chefe */
-   else{arc(x0+110,yIn-90,5,190,60);}}
-  if(r===4)checkpoint={x:x0+110+Math.floor(R()*3)*40,y:yIn,on:false};
-  if(r===2||r===5){const def=friendFor(idx,r===2?0:1);
-   /* v50: amigo SEMPRE com os pés no chão da entrada da sala —
-      antes ele nascia em x0+150..258, mas a plataforma de entrada
-      tem só 210..314 de largura: em 25 dos 88 amigos ele ficava
-      pendurado na borda ou flutuando sem chão embaixo */
-   const npcX=x0+clamp(118+Math.floor(R()*3)*34,86,entryW-86);
-   npcs.push({x:npcX,y:yIn,slot:r===2?0:1,def,ph:R()*6});}
-  if(r===balloonRoom){const bx=x0+190+((idx*137+chapter*61)%390);
-   const by=Math.max(70,Math.min(yIn,yOut)-(205+((idx*53+chapter*29)%80)));
-   balloons.push({x:bx,y:by,baseY:by,ph:(idx%7)*.9,popped:false,col:balloonColors[idx%balloonColors.length],room:r});}
-  arc(x0+300+Math.floor(R()*4)*36,Math.min(yIn,yOut)-56-Math.floor(R()*3)*26,4+Math.floor(R()*3),150+Math.floor(R()*3)*40,44+Math.floor(R()*3)*18);
-  if(pat===0){ /* escadaria precisa */
-   float(x0+330+J(),yIn-78,W(118));float(x0+500+J(),yIn-156,W(118));
-   exitSolid(660,yOut);refill(x0+565,yIn-205);spike(x0+350,560,260);}
-  else if(pat===1){ /* buraco largo + recarga no meio */
-   spike(x0+310,520,330);refill(x0+470,Math.min(yIn,yOut)-40);
-   exitSolid(660,yOut);float(x0+420+J(),yIn-120,W(110));}
-  else if(pat===2){ /* parede alta */
-   solid(x0+430+J(),Math.min(yIn,yOut)-190,54,640-(Math.min(yIn,yOut)-190),'stone');
-   float(x0+520+J(),Math.min(yIn,yOut)-150,W(118));
-   exitSolid(680,yOut);refill(x0+585,Math.min(yIn,yOut)-200);}
-  else if(pat===3){ /* molas em cadeia */
-   spring(x0+270+J(),yIn);float(x0+400,yIn-190,W(114)); /* v49: um trampolim só, sem cadeia */
-   float(x0+575+J(),Math.min(yIn,yOut)-120,W(114));exitSolid(720,yOut);}
-  else if(pat===4){ /* plataformas móveis */
-   mv(x0+350+J(),yIn-70,W(128),'x',95+Math.floor(R()*3)*18,0.9+R()*.5,r);
-   mv(x0+565+J(),yOut-40,W(128),'y',48+Math.floor(R()*3)*14,0.95+R()*.5,r*1.3);
-   exitSolid(720,yOut);spike(x0+330,545,330);}
-  else if(pat===5){ /* plataformas que somem */
-   vn(x0+330+J(),yIn-72,W(122),r*.6);vn(x0+505+J(),yIn-150,W(122),r*.6+1.1);
-   exitSolid(675,yOut);refill(x0+570,yIn-200);}
-  else if(pat===6){ /* corredor de espinhos */
-   solid(x0+300,460,460,180);spike(x0+380+J(),460,105);spike(x0+560+J(),460,105);
-   float(x0+455+J(),340,W(118));exitSolid(720,yOut);foe(r,x0+650,460);}
-  else if(pat===7){ /* zigue-zague vertical */
-   float(x0+340+J(),yIn-95,W(112));float(x0+610+J(),Math.min(yIn,yOut)-95,W(112)); /* v49: duas plataformas, sem a do meio */
-   exitSolid(745,yOut);refill(x0+500,yIn-150);}
-  else if(pat===8){ /* inimigo guardando a passagem */
-   solid(x0+330,460,430,180);foe(r,x0+520+J(),460);
-   float(x0+430+J(),335,W(128));
-   /* v50: caixa da estrela MAIS ALTA — antes o fundo dela ficava
-      a só 86px da plataforma (a cabeça da Luma quase encostava,
-      "caixinha muito baixa"); agora são 141px, altura clássica
-      de bater pulando da plataforma, sem bater a cabeça andando */
-   blocks.push({x:x0+476,y:146,w:48,h:48,hit:false,kind:'star',bump:0,solid:true});
-   exitSolid(720,yOut);}
-  else{ /* descida controlada com recargas */
-   float(x0+330+J(),Math.min(yIn,yOut)-60,W(114));refill(x0+470,Math.min(yIn,yOut)+10);
-   float(x0+540+J(),yOut-95,W(114));exitSolid(705,yOut);spike(x0+360,555,260);}
-  /* v49: elemento temático UMA vez por fase (antes em 4 salas:
-     excesso de plataformas/trampolins poluindo a tela) */
-  if(r===3){
-   if(feature===0)spring(x0+180+Math.floor(R()*3)*40,yIn);
-   else if(feature===1)mv(x0+250+J(),Math.min(yIn,yOut)-215,W(104),'y',42,1.15,r+idx);
-   else if(feature===2)vn(x0+260+J(),Math.min(yIn,yOut)-215,W(104),r+idx*.7);
-   else if(feature===3&&yIn>=430)spike(x0+150,yIn,82);
-   else if(feature===4)arc(x0+180,Math.min(yIn,yOut)-235,6,260,70);
-   else if(feature===5)foe(r+20,x0+300+J(),yIn);}
-  if(pat!==6&&pat!==8&&r%2===1)foe(r,x0+120+Math.floor(R()*4)*34,yIn);
-  if(r%2===0)props.push({kind:['palm','tree','crystal','lamp'][(world+r+slot)%4],x:x0+56+Math.floor(R()*5)*42,y:yIn+2,s:.78+R()*.42}); /* v49: cenário limpo, metade dos enfeites */
+ /* ===== v77: TERRENO CONTÍNUO (pedido do Francisco) =====
+    As fases normais de todos os capítulos deixam de ser salas de
+    plataformas enfileiradas: agora é um caminho direto que sobe e
+    desce — encostas, rochas grandes do chão até o alto, platôs,
+    vales, degraus de pedra e vãos curtos — com a paisagem mudando
+    dentro da fase (material do terreno e cenário por trecho, fundo
+    emendando para o capítulo seguinte). Plataforma flutuante só
+    como desvio opcional de conchas (2-3 por fase) e ponte/jangada
+    ocasional sobre vão. Fases especiais NÃO mudam (genSpecial).
+    Regras de passagem sem poder nenhum: encosta até ~0,58 de
+    inclinação (anda), degrau até 88 (pulo simples), vão até ~168
+    pousando no máximo 42 acima (pulo simples) — capítulo 1 não
+    trava sem pulo duplo, e nenhum capítulo exige poder futuro. */
+ const waterPhase=!secret&&idx%5===1;
+ const kindsAll=['sand','leaf','cave','stone'];
+ const zoneKinds=[kind,kindsAll[(world+1)%4],kindsAll[(world+3)%4]];
+ const zoneAt=x=>clamp(Math.floor(x/Math.max(1,arenaX)*3),0,2);
+ const terrain=[],gaps=[];
+ const seg=(x0,x1,y0,y1,rock)=>{
+  const pl={x:x0,y:Math.min(y0,y1),yL:y0,yR:y1,w:x1-x0,h:660-Math.min(y0,y1),
+   ground:1,slope:1,terrain:1,rock:!!rock,kind:zoneKinds[zoneAt((x0+x1)/2)],solid:true};
+  plats.push(pl);terrain.push(pl);return pl;};
+ const groundYAt=x=>{for(const t of terrain)
+  if(x>=t.x&&x<=t.x+t.w)return platSurfY(t,x);return null;};
+ const findGround=(x,span)=>{for(let d=0;d<=(span||460);d+=30)
+  for(const xx of[x+d,x-d]){const gy=groundYAt(xx);
+   if(gy!==null)return{x:xx,y:gy};}return{x,y:460};};
+ let ty=waterPhase?452:clamp(heights[0],338,458);
+ const startY=ty;
+ seg(-160,430,ty,ty); /* chão inicial: plats[0] */
+ let tx=430,guard=0;
+ while(tx<arenaX-1700&&guard++<48){ /* v77: sobra encosta final longa, sem parede no fim */
+  const roll=R();
+  if(roll<.13&&tx>900){ /* vão curto: pula (ou ponte/jangada) */
+   const gw=waterPhase?140+Math.floor(R()*3)*18:116+Math.floor(R()*3)*16;
+   const ly=clamp(ty+(R()*76-46),Math.max(232,ty-32),472);
+   gaps.push({x:tx,w:gw,y:ty,landY:ly});
+   if(!waterPhase)spike(tx+6,562,gw-12);
+   if(R()<.4)float(tx+4,Math.min(ty,ly)-4,gw+58,waterPhase?'raft':'wood',
+    waterPhase?{}:{raft:false});
+   tx+=gw;ty=ly;
+   const len=280+Math.floor(R()*3)*60;
+   const ny=clamp(ty+(R()*120-60),waterPhase?372:222,472);
+   seg(tx,tx+len,ty,ny);tx+=len;ty=ny;continue;}
+  if(roll<.26){ /* rocha grande: sobe do chão até o alto e desce */
+   const upLen=300+Math.floor(R()*3)*45;
+   const topY=Math.max(clamp(ty-(165+R()*70),208,362),ty-upLen*.58);
+   seg(tx,tx+upLen,ty,topY,true);tx+=upLen;ty=topY;
+   const topLen=230+Math.floor(R()*3)*55;
+   seg(tx,tx+topLen,ty,ty,true);tx+=topLen;
+   const dnLen=300+Math.floor(R()*3)*45;
+   const ny=Math.min(clamp(ty+150+R()*90,300,472),ty+dnLen*.58);
+   seg(tx,tx+dnLen,ty,ny,true);tx+=dnLen;ty=ny;continue;}
+  if(roll<.37&&ty>300){ /* degrau de pedra: pula para cima */
+   const ny=clamp(ty-(68+Math.floor(R()*3)*10),218,460);
+   if(ty-ny>=44){solid(tx,ny,38,ty-ny,'stone');tx+=38;ty=ny;
+    const len=300+Math.floor(R()*3)*60;
+    const ny2=clamp(ty+(R()*90-30),218,472);
+    seg(tx,tx+len,ty,ny2);tx+=len;ty=ny2;continue;}}
+  /* encosta / vale / platô: caminho direto subindo e descendo */
+  const len=280+Math.floor(R()*4)*55;
+  let dy;
+  if(ty<265)dy=55+R()*105;
+  else if(ty>425)dy=-(55+R()*115);
+  else dy=(R()*2-1)*(40+R()*105);
+  if(waterPhase)dy*=.55;
+  dy=clamp(dy,-len*.46,len*.46);
+  const ny=clamp(ty+dy,waterPhase?372:214,472);
+  seg(tx,tx+len,ty,ny);tx+=len;ty=ny;
+  if(R()<.42){const plen=210+Math.floor(R()*3)*60;
+   seg(tx,tx+plen,ty,ty);tx+=plen;}
  }
+ seg(tx,arenaX-40,ty,460); /* descida/subida final até a arena */
+ for(let r=0;r<=rooms;r++)heights[r]=findGround(roomX[Math.min(r,rooms-1)]+140).y;
+ const cpG=findGround(roomX[4]+150);
+ let checkpoint={x:cpG.x,y:cpG.y,on:false};
+ const usedX=[80,checkpoint.x];
+ const clearOf=(x,d)=>usedX.every(u=>Math.abs(u-x)>d);
+ /* amigos com os pés no terreno */
+ for(const r of[2,5]){const def=friendFor(idx,r===2?0:1);
+  const g=findGround(roomX[r]+190);
+  npcs.push({x:g.x,y:g.y,slot:r===2?0:1,def,ph:R()*6});usedX.push(g.x);}
+ if(balloonRoom<rooms){const bx=roomX[balloonRoom]+260+((idx*137+chapter*61)%340);
+  const bg=findGround(bx);
+  const by=Math.max(70,bg.y-(235+((idx*53+chapter*29)%80)));
+  balloons.push({x:bx,y:by,baseY:by,ph:(idx%7)*.9,popped:false,
+   col:balloonColors[idx%balloonColors.length],room:balloonRoom});}
+ /* abertura com a cara da fase */
+ arc(140,startY-68,4,160,44);
+ if(slot===1||slot===4){const g=findGround(820);foe(0,g.x,g.y);usedX.push(g.x);}
+ /* conchas acompanhando o terreno */
+ for(let x=640;x<arenaX-260;x+=540+R()*190){
+  const g=findGround(x);arc(g.x-70,g.y-64,4+Math.floor(R()*3),150,46);}
+ /* inimigos guardando o caminho, sobre o terreno */
+ {let n=1;
+  for(let x=1050;x<arenaX-420;x+=740+R()*280){
+   const g=findGround(x);
+   if(!clearOf(g.x,230))continue;
+   foe(n++,g.x,g.y);usedX.push(g.x);}}
+ /* espinhos em trechos planos: pula por cima, conchas no arco */
+ {const flats=terrain.filter(t=>Math.abs(t.yR-t.yL)<30&&t.w>250&&
+    t.x>760&&t.x<arenaX-640);
+  let placedSpikes=0;
+  for(const t of flats){if(placedSpikes>=3)break;
+   const mx=t.x+t.w/2;
+   if(!clearOf(mx,330))continue;
+   spike(mx-48,platSurfY(t,mx),96);
+   arc(mx-72,platSurfY(t,mx)-92,5,144,52);
+   usedX.push(mx);placedSpikes++;}}
+ /* trampolins: antes de rocha grande / vão, coluna livre (v73) */
+ {let placedSprings=0;
+  for(const t of terrain){if(placedSprings>=2)break;
+   if(t.rock&&t.yR<t.yL-120&&t.x>700){
+    const g=findGround(t.x-110);
+    if(clearOf(g.x,180)){spring(g.x,g.y);usedX.push(g.x);placedSprings++;}}}
+  if(!placedSprings){const g=findGround(arenaX*.45);
+   spring(g.x,g.y);usedX.push(g.x);}}
+ /* desvios opcionais altos (poucas plataformas, só conchas) */
+ for(const frac of[.24,.55,.82]){
+  const g=findGround(arenaX*frac);
+  float(g.x-64,g.y-172,128,R()<.5?'wood':'crystal',{raft:false});
+  arc(g.x-52,g.y-214,4,104,30);}
+ /* recargas de energia ao longo do caminho */
+ for(const frac of[.3,.62,.88]){
+  const g=findGround(arenaX*frac);refill(g.x,g.y-92);}
+ /* cenário mudando por trecho da fase */
+ {const zoneProps=[
+   [['palm','tree','crystal','lamp'][world],'rock'],
+   [world===1?'falls':world===0?'reeds':world===2?'crystal':'tower',
+    world===1?'mushroom':'rock'],
+   ['rock',['lamp','tree','crystal','tower'][world]]];
+  for(let x=540;x<arenaX-160;x+=430+R()*230){
+   const g=findGround(x);if(g.y>486)continue;
+   const zp=zoneProps[zoneAt(g.x)];
+   const pk=zp[Math.floor(R()*zp.length)];
+   props.push({kind:pk,x:g.x,y:g.y+2,
+    s:(pk==='falls'?.52:.82)+R()*.36});}}
  /* v59: caixa da estrela garantida e bem visível em toda fase de
     plataforma (normal, chefe e secreta), não só quando o padrão
     8 aparece. Fica sobre a entrada de duas salas, com o fundo a
@@ -2804,10 +2857,10 @@ function genLevel(idx){
     a 180px, alcançável para pousar/subir nela no pulo normal. */
  for(const r of[1,6]){
   if(r>=rooms)continue;
-  const supportY=heights[r];
   for(const off of[132,176,92]){
-   const bx=roomX[r]+off,by=supportY-180;
-   const overlaps=plats.some(pl=>bx<pl.x+pl.w&&bx+48>pl.x&&by<pl.y+pl.h&&by+48>pl.y&&pl.y!==supportY)
+   const bx=roomX[r]+off;
+   const supportY=findGround(bx+24).y,by=supportY-180;
+   const overlaps=plats.some(pl=>!pl.slope&&bx<pl.x+pl.w&&bx+48>pl.x&&by<pl.y+pl.h&&by+48>pl.y)
     ||blocks.some(b=>Math.abs(b.x-bx)<64&&Math.abs(b.y-by)<64);
    if(!overlaps){blocks.push({x:bx,y:by,w:48,h:48,hit:false,kind:'star',bump:0,solid:true});break;}
   }
@@ -2818,23 +2871,27 @@ function genLevel(idx){
   const picks=[];for(let i=0;i<6&&supports.length;i++)
    picks.push(supports[Math.min(supports.length-1,Math.floor((i+.5)*supports.length/6))]);
   const seenX=new Set();
+  let structNov=0;
   for(const pl of picks){if(seenX.has(pl.x))continue;seenX.add(pl.x);
-   const cx=pl.x+pl.w/2;
-   if(novelty.kind==='shellrain')arc(cx-130,pl.y-120,6,260,64);
-   else if(novelty.kind==='springs')spring(cx,pl.y);
-   else if(novelty.kind==='blocks')blocks.push({x:cx-24,y:pl.y-180,w:48,h:48,hit:false,kind:'star',bump:0,solid:true});
-   else if(novelty.kind==='platforms'){float(cx-70,pl.y-150,140,'crystal');arc(cx-56,pl.y-196,4,112,30);}
-   else if(novelty.kind==='speedpads')noveltyItems.push({kind:'speedpads',x:cx,y:pl.y,taken:false,ph:R()*6,cd:0});
-   else noveltyItems.push({kind:novelty.kind,x:cx,y:pl.y-86,taken:false,ph:R()*6.28});}}
+   const cx=pl.x+pl.w/2,cy=platSurfY(pl,cx); /* v77: novidade sobre o terreno */
+   if(['springs','blocks','platforms'].includes(novelty.kind)&&++structNov>2){
+    arc(cx-110,cy-110,5,220,54);continue;} /* poucas plataformas/caixas */
+   if(novelty.kind==='shellrain')arc(cx-130,cy-120,6,260,64);
+   else if(novelty.kind==='springs')spring(cx,cy);
+   else if(novelty.kind==='blocks')blocks.push({x:cx-24,y:cy-180,w:48,h:48,hit:false,kind:'star',bump:0,solid:true});
+   else if(novelty.kind==='platforms'){float(cx-70,cy-150,140,'crystal',{raft:false});arc(cx-56,cy-196,4,112,30);}
+   else if(novelty.kind==='speedpads')noveltyItems.push({kind:'speedpads',x:cx,y:cy,taken:false,ph:R()*6,cd:0});
+   else noveltyItems.push({kind:novelty.kind,x:cx,y:cy-86,taken:false,ph:R()*6.28});}}
  /* descida final até a arena/cristal */
  solid(arenaX-40,460,1160,180,world===0?'sand':world===1?'leaf':world===2?'crystal':'stone');
  plats[plats.length-1].arena=1;
- if(secret)for(let i=0;i<6;i++){arc(500+i*850,300,6,220,60);foe(i,700+i*850,460);}
- const breakables=[{x:roomX[5]+620,y:heights[5]-168,w:36,h:168,hp:3,dead:false}];
+ if(secret)for(let i=0;i<6;i++){const g=findGround(700+i*850);arc(500+i*850,g.y-150,6,220,60);foe(i,g.x,g.y);}
+ const bwG=findGround(roomX[5]+620);
+ const breakables=[{x:bwG.x,y:bwG.y-168,w:36,h:168,hp:3,dead:false}];
  const gates=[],levers=[]; /* v45: sem alavanca, manivelas nem portões nas fases */
  const shortcut=null; /* v43: sem círculos verdes de atalho nas fases */
  const relic=(!secret&&idx%5===3&&!save.relics.includes(chapter))
-  ?{x:roomX[3]+585,y:Math.min(heights[3],heights[4])-215,chapter,name:RELICS[chapter],taken:false,ph:0}:null;
+  ?{x:roomX[3]+585,y:findGround(roomX[3]+585).y-196,chapter,name:RELICS[chapter],taken:false,ph:0}:null;
  const benches=[]; /* v44: sem farol de descanso nas fases */
  const eco=save.eco&&save.eco.level===idx?Object.assign({},save.eco):null;
  /* v73: trampolim nunca debaixo de caixa de estrela (nem de
@@ -2851,7 +2908,7 @@ function genLevel(idx){
    return obstacles.some(o=>{
     const gapY=s.y-(o.y+o.h);
     return gapY>-60&&gapY<400&&o.x<cx+72&&o.x+o.w>cx-72;});};
-  const supportAt=(cx,s)=>plats.some(pl=>Math.abs(pl.y-(s.y+24))<3&&cx>pl.x+10&&cx<pl.x+pl.w-10);
+  const supportAt=(cx,s)=>plats.some(pl=>Math.abs(platSurfY(pl,cx)-(s.y+24))<14&&cx>pl.x+10&&cx<pl.x+pl.w-10);
   const hazardAt=(cx,s)=>hazards.some(hz=>Math.abs(hz.y-(s.y+24))<30&&cx+28>hz.x&&cx-28<hz.x+hz.w);
   for(const s of springs){
    const cx0=s.x+28,hadSupport=supportAt(cx0,s);
@@ -2868,7 +2925,7 @@ function genLevel(idx){
     if(best)s.x=best.cx-28;}
    placed.push(s);}}
  const minY=Math.min(...plats.map(p=>p.y)),maxY=460;
- return{idx,world,chapter:chapter+1,bossPhase,elevAt:()=>0,minY,maxY,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,
+ return{idx,world,chapter:chapter+1,bossPhase,elevAt:()=>0,minY,maxY,terrain,gaps,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,
   wind:(chapter===6||chapter===9)?.7:0,arenaX,checkpoint,novelty,noveltyItems,paletteIdx:chapter,phaseHue:(idx*47)%360,
   breakables,gates,levers,shortcut,relic,benches,eco,boss:null,bossActive:false,bossDead:false,
   v51:v51GenPhase(idx,chapter,world,secret,bossPhase,roomX,roomWs,heights,plats,shells,gates,breakables),
@@ -3661,26 +3718,39 @@ function v64ChapterIdx(){
  if(L.idx>=TOTAL_LEVELS)return[2,5,6,9][clamp(L.idx-TOTAL_LEVELS,0,3)]; /* secretas: gruta/jardim/câmara/salão */
  return clamp((L.chapter||1)-1,0,9);
 }
-let v64BgCache={key:'',cv:null,dw:0,dh:0};
+let v64BgCache={}; /* v77: cache por capitulo (emenda de paisagem) */
 function drawV64Background(chOverride){
- const ch=chOverride==null?v64ChapterIdx():chOverride,im=V64_BG[ch];
- if(!im||!im.complete||!im.naturalWidth)return false;
- const iw=im.naturalWidth,ih=im.naturalHeight;
- const sc=Math.max(VIEW.w/iw,VIEW.h/ih)*1.05,dw=iw*sc,dh=ih*sc;
- const y=(VIEW.h-dh)/2-clamp(cam.y*.03,-60,60);
- const key=ch+'|'+Math.round(dw)+'x'+Math.round(dh);
- if(v64BgCache.key!==key){
-  const k=Math.min(1.25,Math.max(.6,DPR*scaleF()));
-  const cv=document.createElement('canvas');
-  cv.width=Math.max(2,Math.round(dw*2*k));cv.height=Math.max(2,Math.round(dh*k));
-  const g=cv.getContext('2d');g.scale(k,k);
-  g.drawImage(im,0,0,dw,dh);
-  g.save();g.translate(dw*2,0);g.scale(-1,1);g.drawImage(im,0,0,dw,dh);g.restore();
-  v64BgCache={key,cv,dw,dh};
- }
- let off=-((cam.x*.055)%(dw*2));if(off>0)off-=dw*2;
+ const ch=chOverride==null?v64ChapterIdx():chOverride;
+ const drawOne=(c,alpha)=>{
+  const im=V64_BG[c];
+  if(!im||!im.complete||!im.naturalWidth)return false;
+  const iw=im.naturalWidth,ih=im.naturalHeight;
+  const sc=Math.max(VIEW.w/iw,VIEW.h/ih)*1.05,dw=iw*sc,dh=ih*sc;
+  const y=(VIEW.h-dh)/2-clamp(cam.y*.03,-60,60);
+  const key=c+'|'+Math.round(dw)+'x'+Math.round(dh);
+  if(!v64BgCache[key]){
+   const k=Math.min(1.25,Math.max(.6,DPR*scaleF()));
+   const cv=document.createElement('canvas');
+   cv.width=Math.max(2,Math.round(dw*2*k));cv.height=Math.max(2,Math.round(dh*k));
+   const g=cv.getContext('2d');g.scale(k,k);
+   g.drawImage(im,0,0,dw,dh);
+   g.save();g.translate(dw*2,0);g.scale(-1,1);g.drawImage(im,0,0,dw,dh);g.restore();
+   v64BgCache[key]={cv,dw,dh};
+  }
+  const ent=v64BgCache[key];
+  let off=-((cam.x*.055)%(dw*2));if(off>0)off-=dw*2;
+  ctx.save();ctx.globalAlpha=alpha;
+  for(let x=off;x<VIEW.w;x+=dw*2)ctx.drawImage(ent.cv,x,y,dw*2,dh);
+  ctx.restore();return true;};
+ if(!drawOne(ch,1))return false;
+ /* v77: a paisagem muda DENTRO da fase — na segunda metade o fundo
+    emenda suavemente para o cenario do capitulo seguinte, junto
+    com o material do terreno e o cenario por trecho */
+ if(chOverride==null&&L&&!L.special&&L.length>VIEW.w){
+  const prog=clamp(cam.x/Math.max(1,L.length-VIEW.w),0,1);
+  const blend=clamp((prog-.58)/.36,0,1);
+  if(blend>0)drawOne((ch+1)%10,blend*.58);}
  ctx.save();
- for(let x=off;x<VIEW.w;x+=dw*2)ctx.drawImage(v64BgCache.cv,x,y,dw*2,dh);
  /* véu de profundidade: luz dourada no topo e escurecimento suave
     embaixo — plataformas, espinhos e inimigos continuam saltando */
  const lg=ctx.createLinearGradient(0,0,0,VIEW.h);
@@ -4658,12 +4728,18 @@ function collide(e,dt){
     cima, bate dos lados e não atravessa pulando. */
  const solids=L.plats.concat(L.blocks||[],(L.breakables||[]).filter(b=>!b.dead),(L.gates||[]).filter(g=>!g.open));
  e.wallDir=0;e.x+=e.vx*dt;
- for(const p of solids){if(p.oneWay||!platSolid(p))continue;
+ for(const p of solids){if(p.oneWay||p.slope||!platSolid(p))continue; /* v77: encosta nao e parede */
   if(e.x+e.w>p.x&&e.x<p.x+p.w&&e.y+e.h>p.y+4&&e.y<p.y+p.h-4){
    if(e.vx>0){e.x=p.x-e.w;e.wallDir=1;}else if(e.vx<0){e.x=p.x+p.w;e.wallDir=-1;}}}
  const prevBottom=e.y+e.h;
  e.y+=e.vy*dt;e.onGround=false;e.groundPlat=null;
  for(const p of solids){if(!platSolid(p))continue;
+  if(p.slope){ /* v77: pouso/corrida sobre o terreno inclinado */
+   const cx=e.x+e.w/2;
+   if(cx>p.x-4&&cx<p.x+p.w+4){const surf=platSurfY(p,cx);
+    if(e.vy>=0&&prevBottom<=surf+26&&e.y+e.h>=surf-24&&e.y+e.h*.5<surf+12){
+     e.y=surf-e.h;e.vy=0;e.onGround=true;e.groundPlat=p;}}
+   continue;}
   if(e.x+e.w>p.x+2&&e.x<p.x+p.w-2&&e.y+e.h>p.y&&e.y<p.y+p.h){
    if(e.vy>=0&&prevBottom<=p.y+22){e.y=p.y-e.h;e.vy=0;e.onGround=true;e.groundPlat=p;}
    else if(!p.oneWay&&e.vy<0&&p.y+p.h-e.y<30){
@@ -5120,8 +5196,8 @@ function update(dt){
       empilhava plataformas e o inimigo subia num frame só) */
    let support=null,supportD=1e9;
    for(const pl of L.plats)if(platSolid(pl)&&e.x+20>pl.x&&e.x+20<pl.x+pl.w){
-    const d=Math.abs(pl.y-prevFeet);if(d<64&&d<supportD){supportD=d;support=pl;}}
-   if(support)e.y=support.y-e.h-(e.beh==='hop'?Math.abs(Math.sin(e.ph*2.2))*34:0);
+    const d=Math.abs(platSurfY(pl,e.x+20)-prevFeet);if(d<64&&d<supportD){supportD=d;support=pl;}}
+   if(support)e.y=platSurfY(support,e.x+20)-e.h-(e.beh==='hop'?Math.abs(Math.sin(e.ph*2.2))*34:0);
    else e.vx*=-1; /* borda do apoio: vira, não flutua sobre o vão */}
   if(e.beh==='throw'||e.arch==='spitter'){e.throwT-=dt; /* atirador telegrafa e dispara */
    if(e.throwT<=0&&Math.abs(e.x-p.x)<520&&Math.abs(e.y-p.y)<260){
@@ -5220,7 +5296,7 @@ function damageBoss(n){const b=L.boss;if(!b||b.dead||b.invuln>0)return;
  b.hp-=n;b.invuln=.38;b.flash=.22;b.stagger=(b.stagger||0)+n;sfx('bossHit');shake=Math.max(shake,6);
  /* v74: reação ao ser atingido — recuo para longe da Luma, tremida,
     estrela de impacto e 💢 (nada pintado sobre o rosto da arte 3D) */
- b.hurtT=.6;b.recoil=(b.x+b.w/2>=player.x+18?1:-1);
+ b.hurtT=.9;b.recoil=(b.x+b.w/2>=player.x+18?1:-1);
  burst(b.x+b.w/2+b.recoil*10,b.y+b.h*.38,'#ffffff',12,220);
  burst(b.x+b.w/2,b.y+b.h*.30,'#ffd94d',8,170);
  if(b.hp>0)floater(b.x+b.w/2,b.y-52,'💢','#ff8a7a');
@@ -5285,7 +5361,7 @@ function updateBoss(dt){const b=L.boss,p=player;b.ph+=dt*3;b.animT=(b.animT||0)+
   if(b.hover){b.x+=dir*spd*1.15*dt;b.y=lerp(b.y,b.baseY+Math.sin(b.ph)*34,dt*3);}
   else{b.x+=dir*spd*dt;b.y=groundY-Math.abs(Math.sin(b.ph*1.6))*8;}
   if(b.timer<=0){const list=BOSS_ATTACKS[b.kind];const [atk,name]=list[b.atkIdx%list.length];b.atkIdx++;
-   b.attack=atk;b.teleName=name;b.state='tele';b.atkT=0;b.timer=Math.max(.34,.62-ch*.07);sfx('roar');
+   b.attack=atk;b.teleName=name;b.state='tele';b.atkT=0;b.timer=Math.max(.55,.85-ch*.07); /* v76: aviso maior, gesto do chefe aparece */sfx('roar');
    floater(b.x+b.w/2,b.y-30,name,'#ffd94d');}}
  else if(b.state==='tele'){ /* aviso do ataque: hora de se preparar */
   if(b.hover)b.y=lerp(b.y,b.baseY-46,dt*4);
@@ -5580,7 +5656,7 @@ function v53SupportY(cx,fromY,exclude){
  let best=Infinity;
  if(L&&L.plats)for(const q of L.plats){
   if(q===exclude||q.vanish&&!platSolid(q))continue;
-  if(cx>q.x-6&&cx<q.x+q.w+6&&q.y>=fromY-6&&q.y<best)best=q.y;}
+  if(cx>q.x-6&&cx<q.x+q.w+6){const sy=platSurfY(q,cx);if(sy>=fromY-6&&sy<best)best=sy;}}
  if(L&&!L.special&&typeof tideSurfaceY==='function'){
   const sy=tideSurfaceY();
   if(sy>=fromY-6&&sy<best&&tide.level>.12)best=sy;}
@@ -6330,9 +6406,116 @@ function drawPlatformCached(p,W){
     ctx.fillStyle=wg;ctx.fillRect(p.x,sy-4,p.w,20);}
    ctx.restore();}}
 }
+
+/* v77: desenho do terreno continuo — poligono inclinado com volume
+   2.5D (face recuada), estratos seguindo a encosta, faixa de topo
+   na cor do material do trecho e enfeites esparsos na superficie */
+function drawTerrainSegment(p,W){
+ const KC=KIND_COLORS[p.kind]||W;
+ const x0=p.x,x1=p.x+p.w,y0=p.yL,y1=p.yR,bot=680;
+ ctx.save();
+ /* face superior recuada (volume) */
+ ctx.fillStyle='rgba(10,20,40,.35)';
+ ctx.beginPath();ctx.moveTo(x0+16,y0-13);ctx.lineTo(x1+16,y1-13);
+ ctx.lineTo(x1+16,bot);ctx.lineTo(x0+16,bot);ctx.closePath();ctx.fill();
+ ctx.fillStyle=KC.top2;
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0+16,y0-13);
+ ctx.lineTo(x1+16,y1-13);ctx.lineTo(x1,y1);ctx.closePath();ctx.fill();
+ /* corpo */
+ const g=ctx.createLinearGradient(0,Math.min(y0,y1),0,bot);
+ g.addColorStop(0,KC.dirt);g.addColorStop(1,KC.dirt2);
+ ctx.fillStyle=g;
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);
+ ctx.lineTo(x1,bot);ctx.lineTo(x0,bot);ctx.closePath();ctx.fill();
+ ctx.save();
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);
+ ctx.lineTo(x1,bot);ctx.lineTo(x0,bot);ctx.closePath();ctx.clip();
+ v53PlatformTexture(p); /* textura do material do trecho */
+ /* estratos acompanhando a encosta */
+ ctx.lineWidth=3;
+ for(const off of[38,74,116,164,220,284]){
+  ctx.strokeStyle='rgba(0,0,0,.15)';
+  ctx.beginPath();ctx.moveTo(x0-10,y0+off);
+  ctx.quadraticCurveTo((x0+x1)/2,(y0+y1)/2+off+7,x1+10,y1+off);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.10)';
+  ctx.beginPath();ctx.moveTo(x0-10,y0+off+16);
+  ctx.quadraticCurveTo((x0+x1)/2,(y0+y1)/2+off+23,x1+10,y1+off+16);ctx.stroke();}
+ /* pedrinhas e rachaduras deterministicas */
+ const Rt=rng(Math.floor(Math.abs(x0))*11+29);
+ for(let i=0;i<p.w/38;i++){
+  const sx=x0+12+Rt()*(p.w-24),sy=platSurfY(p,sx)+30+Rt()*230;
+  ctx.fillStyle=Rt()<.5?'rgba(0,0,0,.16)':'rgba(255,255,255,.14)';
+  ell(sx,sy,3+Rt()*7,2+Rt()*4);}
+ ctx.strokeStyle='rgba(40,26,14,.38)';ctx.lineWidth=2.2;ctx.lineCap='round';
+ for(let i=0;i<p.w/280;i++){let cx2=x0+26+Rt()*(p.w-52),cy2=platSurfY(p,cx2)+30;
+  ctx.beginPath();ctx.moveTo(cx2,cy2);
+  for(let k=0;k<4;k++){cx2+=(Rt()-.5)*26;cy2+=16+Rt()*20;ctx.lineTo(cx2,cy2);}
+  ctx.stroke();}
+ if(p.rock){ /* facetas da rocha grande */
+  ctx.strokeStyle='rgba(255,255,255,.20)';ctx.lineWidth=3;
+  for(let i=1;i<4;i++){const fx=x0+p.w*i/4,fy=platSurfY(p,fx);
+   ctx.beginPath();ctx.moveTo(fx,fy+8);ctx.lineTo(fx-24,fy+150);ctx.stroke();}}
+ ctx.restore();
+ /* faixa de topo seguindo a encosta */
+ ctx.lineCap='butt';
+ ctx.strokeStyle=KC.top2;ctx.lineWidth=27;
+ ctx.beginPath();ctx.moveTo(x0-3,y0+8);ctx.lineTo(x1+3,y1+8);ctx.stroke();
+ ctx.strokeStyle=KC.top;ctx.lineWidth=17;
+ ctx.beginPath();ctx.moveTo(x0-3,y0+2);ctx.lineTo(x1+3,y1+2);ctx.stroke();
+ ctx.lineCap='round';
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(x0-2,y0-5);ctx.lineTo(x1+2,y1-5);ctx.stroke();
+ /* enfeites esparsos na superficie, pelo mundo */
+ const Rd=rng(Math.floor(Math.abs(x0))*3+7);
+ for(let x=x0+30;x<x1-18;x+=118+Rd()*96){
+  const y=platSurfY(p,x),r=Rd();
+  if(L.world===0){if(r<.45){ctx.fillStyle='#fff';ell(x,y-11,7,4.4);
+    ctx.fillStyle='#ffb3c8';ell(x,y-12,4,2.6);}
+   else{ctx.strokeStyle='#2fae5f';ctx.lineWidth=3;
+    for(let b=-1;b<2;b++){ctx.beginPath();ctx.moveTo(x+b*5,y-8);
+     ctx.quadraticCurveTo(x+b*8,y-20,x+b*12,y-24);ctx.stroke();}}}
+  else if(L.world===1){ctx.strokeStyle='#2f9e44';ctx.lineWidth=3;
+   for(let b=-2;b<3;b++){ctx.beginPath();ctx.moveTo(x+b*4,y-8);
+    ctx.quadraticCurveTo(x+b*6,y-19,x+b*9,y-23);ctx.stroke();}
+   if(r<.4){ctx.fillStyle='#ff5a7a';circ(x+14,y-16,4);}}
+  else if(L.world===2){if(r<.6)drawCrystalProp(x,y-6,.3+Rd()*.26);
+   else{ctx.fillStyle='rgba(120,240,255,.9)';circ(x,y-14,3);}}
+  else{if(r<.5){ctx.fillStyle='#8a76b8';rr(x-8,y-22,16,14,3);ctx.fill();}
+   else{ctx.fillStyle='#ffd94d';circ(x,y-17,4);}}}
+ ctx.restore();
+}
+function drawTerrainCached(p,W){
+ /* v77: terreno em cache fora da tela (como as plataformas v56) —
+    desenha uma vez por trecho e depois so cola a imagem */
+ const k0=DPR*scaleF(),pad=26;
+ const key='terr|'+L.world+'|'+(L.paletteIdx??0)+'|'+p.kind+'|'+k0.toFixed(2);
+ if(!p._tc||p._tc.key!==key){
+  let k=k0;const maxPx=1100000;
+  const px=(p.w+pad*2)*(p.h+pad*2)*k*k;
+  if(px>maxPx)k*=Math.sqrt(maxPx/px);
+  const c=document.createElement('canvas');
+  c.width=Math.max(2,Math.round((p.w+pad*2)*k));
+  c.height=Math.max(2,Math.round((p.h+pad*2)*k));
+  const mainCtx=ctx;ctx=c.getContext('2d');
+  ctx.setTransform(k,0,0,k,(pad-p.x)*k,(pad-p.y)*k);
+  try{drawTerrainSegment(p,W);}finally{ctx=mainCtx;}
+  p._tc={key,cv:c,pad,w:p.w+pad*2,h:p.h+pad*2};}
+ const tc=p._tc;
+ ctx.drawImage(tc.cv,p.x-tc.pad,p.y-tc.pad,tc.w,tc.h);
+ /* parte submersa na mare (dinamica, por cima do cache) */
+ if(L&&!L.special&&tide.level>.10){const sy=tideSurfaceY(),bot=680;
+  if(sy<bot){ctx.save();
+   ctx.beginPath();ctx.moveTo(p.x,p.yL);ctx.lineTo(p.x+p.w,p.yR);
+   ctx.lineTo(p.x+p.w,bot);ctx.lineTo(p.x,bot);ctx.closePath();ctx.clip();
+   ctx.fillStyle='rgba(16,90,150,.25)';
+   ctx.fillRect(p.x,Math.max(Math.min(p.yL,p.yR),sy),p.w,
+    bot-Math.max(Math.min(p.yL,p.yR),sy));
+   ctx.restore();}}
+}
 function drawPlatforms(W){
  for(const p of L.plats){
   if(p.x+p.w<cam.x-60||p.x>cam.x+VIEW.w+120)continue;
+  if(p.slope){drawTerrainCached(p,W);continue;} /* v77: terreno continuo */
   if(p.vanish&&!platSolid(p)){ctx.save();ctx.globalAlpha=.20+Math.sin(time*7)*.06;
    ctx.strokeStyle='#aef4ff';ctx.lineWidth=3;ctx.setLineDash([9,8]);rr(p.x,p.y,p.w,p.h,13);ctx.stroke();
    ctx.setLineDash([]);ctx.restore();continue;}
@@ -7973,40 +8156,40 @@ function drawBoss(b){
   if(rig&&rig.base.complete&&rig.base.naturalWidth&&rig.head.complete&&rig.armL.complete&&rig.armR.complete){
    const tiredB=b.state==='tired',dyingB=!!b.dying;
    const bw=b.w*1.85,bh=bw; /* artes quadradas 440x440 */
-   const at=b.animT||0,hurtK=clamp((b.hurtT||0)/.6,0,1);
+   const at=b.animT||0,hurtK=clamp((b.hurtT||0)/.9,0,1);
    const flyer=!!b.hover;
    const CAST=['wave','feathers','web','spiral','summon','ink','spores','echo','swordwave','featherrain','webrain','rockfall','debrisrain','tidewall','mistveil','teleport','pull'];
    const isCast=CAST.includes(b.attack);
    /* --- pose das partes por estado --- */
-   let aL=.14+Math.sin(at*2.3)*.13,aR=-.14-Math.sin(at*2.3+.7)*.13; /* idle: bracos balancam */
-   let hRot=Math.sin(at*1.6)*.055,hDy=Math.sin(at*2.6)*3,expr=null,glow=0;
+   let aL=.22+Math.sin(at*3.1)*.42,aR=-.22-Math.sin(at*3.1)*.42; /* v76 idle: bracos gesticulam alternando, bem visivel */
+   let hRot=Math.sin(at*2.2)*.13,hDy=Math.sin(at*3.4)*7,expr=null,glow=0;
    if(b.state==='chase'&&!flyer){const sw=Math.sin(b.ph*2.6); /* andando: bracos alternam */
-    aL=.14+sw*.5;aR=-.14+sw*.5;hRot+=.07;}
+    aL=.22+sw*.95;aR=-.22-sw*.95;hRot+=.14+Math.sin(b.ph*2.6)*.08; /* v76: marcha com bracos alternando forte */}
    if(flyer&&(b.state==='chase'||b.state==='enter')){const flap=Math.sin(at*7.5); /* asas batendo */
-    aL=.55+flap*.5;aR=-.55-flap*.5;}
-   if(b.state==='enter'){aL=1.25;aR=-1.25;hRot=-.14;expr='angry';} /* rugindo de bracos abertos */
-   if(b.enraged&&!dyingB){expr='angry';aL+=.3;aR-=.3;}
+    aL=.75+flap*.85;aR=-.75-flap*.85;}
+   if(b.state==='enter'){const rw=Math.sin(at*10)*.22;aL=1.85+rw;aR=-1.85-rw;hRot=-.22;expr='angry';} /* rugindo de bracos abertos */
+   if(b.enraged&&!dyingB){expr='angry';aL+=.55+Math.sin(at*8)*.18;aR-=.55+Math.sin(at*8)*.18;}
    if(b.state==='tele'){const k=clamp((b.atkT||0)/.5,0,1),tr=(Math.random()-.5)*.07*k;
-    if(isCast){aL=lerp(aL,1.35,k)+tr;aR=lerp(aR,-1.35,k)-tr;glow=k;} /* maos sobem juntando poder */
-    else{aL=lerp(aL,-.85,k)+tr;aR=lerp(aR,.85,k)-tr;} /* prepara o bote */
-    hRot=lerp(hRot,.16,k);hDy+=8*k;expr='angry';}
+    if(isCast){aL=lerp(aL,2.05,k)+tr;aR=lerp(aR,-2.05,k)-tr;glow=k;} /* maos sobem juntando poder */
+    else{aL=lerp(aL,-1.25,k)+tr;aR=lerp(aR,1.25,k)-tr;} /* prepara o bote */
+    hRot=lerp(hRot,.28,k);hDy+=13*k;expr='angry';}
    if(b.state==='attack'){const t=b.atkT||0;
     if(isCast&&b.attack!=='pull'){const k=clamp(t/.16,0,1),e=1-Math.pow(1-k,3);
-     aL=lerp(1.35,-.62,e);aR=lerp(-1.35,.62,e); /* empurrao das maos para a frente */
-     hRot=.22*e;glow=Math.max(0,1-t*3.4);expr='angry';}
+     aL=lerp(2.05,-1.05,e);aR=lerp(-2.05,1.05,e); /* empurrao das maos para a frente */
+     hRot=.34*e;hDy+=10*e;glow=Math.max(0,1-t*2.2);expr='angry';}
     else if(b.attack==='pull'){aL=Math.sin(at*9)*1.25;aR=-Math.sin(at*9)*1.25;glow=.8;expr='angry';}
-    else{aL=-.8;aR=.8;hRot=.2;expr='angry';}} /* bote: bracos para tras, cabeca na frente */
-   if(tiredB){aL=-.22+Math.sin(time*3)*.05;aR=.22-Math.sin(time*3)*.05;
-    hRot=.3+Math.sin(time*4.5)*.07;hDy+=9;expr='tired';} /* cabeca baixa, bracos moles */
+    else{aL=-1.3;aR=1.3;hRot=.32;hDy+=8;expr='angry';}} /* bote: bracos para tras, cabeca na frente */
+   if(tiredB){aL=-.45+Math.sin(time*3.4)*.14;aR=.45-Math.sin(time*3.4)*.14;
+    hRot=.48+Math.sin(time*4.5)*.12;hDy+=17;expr='tired';} /* cabeca baixa, bracos moles */
    if(hurtK>0){const hk=Math.sin(hurtK*Math.PI); /* apanhou: bracos voam, cabeca recua */
-    aL+=1.45*hk;aR-=1.45*hk;hRot-=.34*hk;hDy-=10*hk;expr='pain';}
+    aL+=2.15*hk;aR-=2.15*hk;hRot-=.55*hk;hDy-=18*hk;expr='pain';}
    if(dyingB){const d=b.dieT||0,fl=Math.max(0,1-d*1.4);
     aL=1.1*fl+Math.sin(d*16)*.5*fl-.15;aR=-1.1*fl-Math.sin(d*16)*.5*fl+.15;
     hRot=.55*clamp(d/.8,0,1);expr='dead';}
    /* --- corpo inteiro: respiracao, passo, recuo, queda --- */
-   let bobB=Math.sin(b.ph*(flyer?3.4:2.2))*(flyer?8:5);
-   let sqX=1+Math.sin(at*2.6)*.02,sqY=1-Math.sin(at*2.6)*.026;
-   let rot=Math.sin(at*1.7)*.03,lean=0,offX=0,offY=bobB,alpha=1;
+   let bobB=Math.sin(b.ph*(flyer?3.4:2.2))*(flyer?13:9)+Math.sin(at*3.4)*4;
+   let sqX=1+Math.sin(at*3.4)*.045,sqY=1-Math.sin(at*3.4)*.055;
+   let rot=Math.sin(at*2.3)*.065,lean=0,offX=0,offY=bobB,alpha=1;
    if(b.state==='chase'&&!flyer){const step=Math.abs(Math.sin(b.ph*2.6));
     offY-=step*7;sqY-=step*.035;sqX+=step*.03;rot+=Math.sin(b.ph*2.6)*.045;}
    if(b.state==='enter'){const k=clamp(1-(b.timer||0)/1.1,0,1),pop=1+Math.sin(k*Math.PI)*.13;
@@ -8025,7 +8208,7 @@ function drawBoss(b){
    if(tiredB){sqY*=.90;sqX*=1.07;rot+=Math.sin(time*9)*.06;lean=.10;
     offY+=Math.abs(Math.sin(time*4.5))*4;}
    if(hurtK>0){const hk=Math.sin(hurtK*Math.PI); /* recuo forte, nao so piscar */
-    offX+=(b.recoil||1)*44*hk;rot+=(b.recoil||1)*.17*hk*(b.face<0?-1:1);
+    offX+=(b.recoil||1)*72*hk;rot+=(b.recoil||1)*.28*hk*(b.face<0?-1:1);
     sqX*=1+.11*hk;sqY*=1-.13*hk;offY-=15*hk;
     offX+=(Math.random()-.5)*9*hk;}
    if(dyingB){const d=b.dieT||0;
@@ -8050,13 +8233,13 @@ function drawBoss(b){
     const bb=rig.meta.bbox[part],pv=rig.meta.pivot[part];
     ctx.save();
     ctx.translate((pv[0]-.5)*bw,(pv[1]-1)*bh+(dy||0));
-    ctx.rotate(ang);
+    ctx.rotate(ang);ctx.scale(part==='head'?1.13:1.22,part==='head'?1.13:1.22); /* v76: cabeca e bracos maiores p/ gesto ler no celular */
     ctx.drawImage(img,(bb[0]-pv[0])*bw,(bb[1]-pv[1])*bh,(bb[2]-bb[0])*bw,(bb[3]-bb[1])*bh);
     ctx.restore();};
    ctx.drawImage(rig.base,-bw/2,-bh,bw,bh);
    drawPart(rig.armL,'armL',aL,0);
-   drawPart(rig.armR,'armR',aR,0);
    drawPart(rig.head,'head',hRot,hDy);
+   drawPart(rig.armR,'armR',aR,0); /* v76: braco da frente por cima, gesto nao some atras da cabeca */
    ctx.filter='none';
    /* expressao no espaco da cabeca, alinhada aos olhos */
    if(expr){const pv=rig.meta.pivot.head;
@@ -8065,7 +8248,7 @@ function drawBoss(b){
     ctx.translate(-(pv[0]-.5)*bw,-(pv[1]-1)*bh);
     ctx.lineCap='round';
     for(const [ex,ey] of rig.meta.eyes){
-     const x=(ex-.5)*bw,y=(ey-1)*bh,r=rig.meta.eyeR*bw,sd=ex<.5?-1:1;
+     const x=(ex-.5)*bw,y=(ey-1)*bh,r=Math.max(rig.meta.eyeR*bw*1.7,bw*.034),sd=ex<.5?-1:1; /* v76: expressao grande, legivel no celular */
      if(expr==='angry'){ /* sobrancelha brava + olho vermelho */
       ctx.strokeStyle='rgba(255,240,220,.9)';ctx.lineWidth=r*.85;
       ctx.beginPath();ctx.moveTo(x-sd*r*2.1,y-r*2.3);ctx.lineTo(x+sd*r*1.7,y-r*.75);ctx.stroke();
@@ -8087,6 +8270,18 @@ function drawBoss(b){
       ctx.strokeStyle='#1c0f0f';ctx.lineWidth=r*.66;
       ctx.beginPath();ctx.moveTo(x-r*1.25,y-r*1.25);ctx.lineTo(x+r*1.25,y+r*1.25);
       ctx.moveTo(x+r*1.25,y-r*1.25);ctx.lineTo(x-r*1.25,y+r*1.25);ctx.stroke();}}
+    /* v76: boca grande conforme emocao, abaixo dos olhos */
+    {const mx=(rig.meta.eyes.reduce((a,e)=>a+e[0],0)/rig.meta.eyes.length-.5)*bw;
+     const my=(Math.max(...rig.meta.eyes.map(e=>e[1]))-1)*bh+bw*.115,mr=bw*.052;
+     ctx.lineWidth=Math.max(4,bw*.018);
+     if(expr==='angry'){ctx.fillStyle='rgba(90,10,16,.92)';ctx.beginPath();ctx.ellipse(mx,my,mr,mr*.62,0,0,6.29);ctx.fill();
+      ctx.fillStyle='#fff';for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(mx+i*mr*.36-mr*.14,my-mr*.5);ctx.lineTo(mx+i*mr*.36+mr*.14,my-mr*.5);ctx.lineTo(mx+i*mr*.36,my-mr*.05);ctx.fill();}}
+     else if(expr==='pain'){ctx.fillStyle='rgba(90,10,16,.92)';ctx.beginPath();ctx.ellipse(mx,my,mr*.72,mr*.95,0,0,6.29);ctx.fill();
+      ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(mx,my+mr*.25,mr*.42,Math.PI*1.15,Math.PI*1.85);ctx.stroke();}
+     else if(expr==='tired'){ctx.strokeStyle='rgba(30,18,18,.9)';ctx.beginPath();ctx.arc(mx,my+mr*.55,mr*.75,Math.PI*1.2,Math.PI*1.8);ctx.stroke();
+      ctx.fillStyle='#bfe9ff';ctx.font='900 '+Math.round(bw*.11)+'px sans-serif';ctx.textAlign='center';
+      ctx.fillText('Z',mx+bw*.20,my-bw*.16+Math.sin(time*3)*4);ctx.fillText('z',mx+bw*.27,my-bw*.23+Math.sin(time*3+1)*4);}
+     else if(expr==='dead'){ctx.strokeStyle='rgba(30,18,18,.9)';ctx.beginPath();ctx.moveTo(mx-mr*.7,my);ctx.lineTo(mx+mr*.7,my);ctx.stroke();}}
     ctx.restore();}
    /* brilho de poder nas maos: junta no aviso, solta no golpe */
    if(glow>0){const handPos=(part,ang,sd)=>{
@@ -9131,7 +9326,7 @@ function frame(now){requestAnimationFrame(frame);
  update(dt);draw();}
 L=genLevel(0);buildMenu();$('btnSound').textContent=muted?'🔇':'🔊';tryMenuMusic();
 requestAnimationFrame(frame);
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(!sessionStorage.getItem('lumaSwReload')){sessionStorage.setItem('lumaSwReload','1');location.reload();}}catch(e){}});}catch(e){}} /* v76: versao nova entra sem ficar presa no cache antigo */
 window.__LUMA__={hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},toggleFullscreen,fsActive,loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
