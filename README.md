@@ -1,4 +1,12 @@
-# Luma e o Reino das Marés — Versão 79 (trampolim com destino, puzzle, amigos e maré com função) · JWJ Produções
+# Luma e o Reino das Marés — Versão 80 (água só no capítulo 9, capacete antigo, armadura encaixada) · JWJ Produções
+
+> **Versão 80 — sem maré sobe/desce** (Francisco jogando a v79: armadura não encaixava e parecia estranha nas costas, contra chefe perdeu coração igual, águas sem sentido).
+> - 🤿 **Um capítulo só de água**: removida a função subir/descer água — botão MARÉ fora do celular, tecla F vira tela cheia, RB sem função. Só o **capítulo 9, Cidade Submersa de Âmbar**, é todo debaixo d'água (5 fases, inclusive o chefe, sem fase de veículo): Luma nada **devagar** com **capacete de mergulhadora antiga** de latão (vigia redonda com o rosto visível, rebites, válvula, mangueira), ar garantido sem fôlego. Água desenhada até o fundo da tela; correnteza/redemoinho no meio da água; inimigos nadam no meio, não boiam na superfície. Fora do cap. 9 não há água de nado nem jangada (pontes viram madeira parada).
+> - 🛡️ **Armadura encaixada e protegendo chefe**: peitoral estreito segmentado seguindo o torso em cada pose (também nadando), ombreira, correia e gema — nada de bolha nas costas. Absorve contato e tiro de chefe sem perder coração; cargas **recarregam no checkpoint e ao entrar na arena** (antes podiam acabar no caminho e o chefe tirava coração).
+> - 🌀 **Trampolim = fase mais alta, especial no topo**: todo trampolim tem rota bem acima (sobe ~530px fora da água; submersa no cap. 9) e **sempre algo especial no fim do topo, atrás do obstáculo** (poder ⭐/coração/escudo/energia, placa "especial no topo" e selo ✨ no item). Puzzle refeito sem maré: cristal do caminho + cristal do topo do trampolim + cristal do fundo; portão do segredo abre chegando perto.
+> - ✅ **Verificação** (Chromium headless, jogo de verdade, celular 844×390): 54 fases geram e desenham sem erro; 55 trampolins = 55 especiais de topo; água só nas fases 41–45 (cap. 9); chefe: contato 8❤️/3🛡️→8❤️/2🛡️, tiro →8❤️/1🛡️, arena e checkpoint recarregam para 3🛡️; nado lento (máx. ~179px/s sem CORRER) com ar garantido; trampolim da fase 1 jogado de verdade até pegar o especial do topo; fotos reais de armadura/capacete/topo/botões sem MARÉ. Sem aparelho físico — validar jogando.
+> - Cache `luma-reino-mares-v80-agua-capitulo9-capacete`. Inclui v79.
+>
 
 > **Versão 79 — tudo com função** (Francisco rejogando: trampolins não levavam a nada, amigos sempre mesma conversa e só moedas, puzzles sem sentido, água subia/descia sem mudar o jogo).
 > - 🌀 **Trampolim com destino**: placa "rota alta", plataformas no céu com conchas, recompensa (coração/energia/escudo/conchas) e o cristal alto do puzzle.

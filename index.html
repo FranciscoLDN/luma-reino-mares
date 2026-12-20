@@ -175,7 +175,7 @@
   /* v54/v55: celular — controles nos cantos, centro livre; TODOS os
      botões bem maiores para o polegar (PC/teclado/controle sem mudança).
      Hierarquia: andar/PULAR maiores, CORRER/SOCO/BOLHA médios-grandes,
-     MARÉ/ESPECIAL/ESQUIVA/FORMA médios. IDs vencem as regras antigas
+     ESPECIAL/ESQUIVA/FORMA médios. IDs vencem as regras antigas
      de tela em pé que seguravam o tamanho em retrato. */
   /* v60: a grade de botões também vale em tela estreita sem toque
      (janela pequena/tablet com mouse) — antes a fileira antiga
@@ -188,9 +188,9 @@
     #touch .tgroup.actions{right:calc(10px + env(safe-area-inset-right));display:grid;
       grid-template-columns:clamp(70px,18vmin,76px) clamp(70px,18vmin,76px) clamp(88px,23vmin,98px);
       grid-template-rows:clamp(62px,16vmin,68px) clamp(70px,18vmin,76px) clamp(88px,23vmin,98px);gap:7px;
-      grid-template-areas:"special heal dodge" "punch bubble form" "run run jump";
+      grid-template-areas:"special special dodge" "punch bubble form" "run run jump"; /* v80: sem MARÉ, ESPECIAL ocupa o espaço */
       align-items:center;justify-items:center}
-    #tSpecial{grid-area:special}#tHeal{grid-area:heal}#tDodge{grid-area:dodge}
+    #tSpecial{grid-area:special}#tDodge{grid-area:dodge}
     #tPunch{grid-area:punch}#tBubble{grid-area:bubble}#tTransform{grid-area:form}
     #tRun{grid-area:run;justify-self:end}#tJump{grid-area:jump}
     .tbtn{display:flex;align-items:center;justify-content:center;text-align:center;
@@ -205,7 +205,7 @@
       background:linear-gradient(180deg,rgba(255,176,60,.58),rgba(240,127,30,.58));
       box-shadow:0 0 10px rgba(255,176,60,.35)}
     #tPunch,#tBubble{width:clamp(70px,18vmin,76px);height:clamp(70px,18vmin,76px);font-size:12px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:clamp(62px,16vmin,68px);height:clamp(62px,16vmin,68px);font-size:11px}
+    #tSpecial,#tDodge,#tTransform{width:clamp(62px,16vmin,68px);height:clamp(62px,16vmin,68px);font-size:11px}
     #tSpecial{opacity:.62;font-size:10.5px}
     #tSpecial.ready{opacity:.96;background:linear-gradient(180deg,rgba(255,176,60,.78),rgba(240,127,30,.78))}
     .tbtn.on{opacity:1;transform:scale(.96);background:rgba(255,176,60,.72)}
@@ -221,7 +221,7 @@
     #tJump{width:clamp(80px,21.5vw,88px);height:clamp(80px,21.5vw,88px);font-size:15.5px}
     #tRun{width:clamp(66px,18vw,74px);height:clamp(66px,18vw,74px);font-size:12.5px}
     #tPunch,#tBubble{width:clamp(62px,17vw,70px);height:clamp(62px,17vw,70px);font-size:11.5px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:clamp(56px,15.5vw,64px);height:clamp(56px,15.5vw,64px);font-size:10.5px}
+    #tSpecial,#tDodge,#tTransform{width:clamp(56px,15.5vw,64px);height:clamp(56px,15.5vw,64px);font-size:10.5px}
     #tSpecial{font-size:10px}
     #talkBtn{bottom:calc(252px + env(safe-area-inset-bottom))}
   }
@@ -234,7 +234,7 @@
     #tJump{width:clamp(82px,23vh,90px);height:clamp(82px,23vh,90px);font-size:15.5px}
     #tRun{width:clamp(68px,19vh,76px);height:clamp(68px,19vh,76px);font-size:12.5px}
     #tPunch,#tBubble{width:clamp(64px,18vh,72px);height:clamp(64px,18vh,72px);font-size:11.5px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:clamp(58px,16vh,64px);height:clamp(58px,16vh,64px);font-size:10.5px}
+    #tSpecial,#tDodge,#tTransform{width:clamp(58px,16vh,64px);height:clamp(58px,16vh,64px);font-size:10.5px}
     #tSpecial{font-size:10px}
     #talkBtn{bottom:calc(264px + env(safe-area-inset-bottom))}
   }
@@ -247,7 +247,7 @@
     #tJump{width:74px;height:74px;font-size:14px}
     #tRun{width:62px;height:62px;font-size:11.5px}
     #tPunch,#tBubble{width:58px;height:58px;font-size:11px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:54px;height:54px;font-size:10px}
+    #tSpecial,#tDodge,#tTransform{width:54px;height:54px;font-size:10px}
     #tSpecial{font-size:9.5px}
     #talkBtn{bottom:calc(224px + env(safe-area-inset-bottom))}
   }
@@ -259,7 +259,7 @@
     #tJump{width:76px;height:76px;font-size:14.5px}
     #tRun{width:64px;height:64px;font-size:12px}
     #tPunch,#tBubble{width:60px;height:60px;font-size:11px}
-    #tSpecial,#tHeal,#tDodge,#tTransform{width:56px;height:56px;font-size:10px}
+    #tSpecial,#tDodge,#tTransform{width:56px;height:56px;font-size:10px}
     #tSpecial{font-size:9.5px}
     #talkBtn{bottom:calc(228px + env(safe-area-inset-bottom))}
   }
@@ -437,7 +437,6 @@
   </div>
   <div class="tgroup actions">
     <button type="button" class="tbtn small" id="tSpecial">🌊 ESPECIAL</button>
-    <button type="button" class="tbtn small" id="tHeal">🔔 MARÉ</button>
     <button type="button" class="tbtn small" id="tPunch">👊 SOCO</button>
     <button type="button" class="tbtn small" id="tBubble">🫧 BOLHA</button>
     <button type="button" class="tbtn small" id="tDodge">💨 ESQUIVA</button>
@@ -454,7 +453,7 @@
       <div class="menuCopy">
         <span class="badge">JWJ Produções</span>
         <h1>LUMA<span class="menuKingdom">e o Reino das <span class="gold">Marés</span></span></h1>
-        <p class="sub">Recupere os <b>Cristais da Maré</b>, toque o <b>Sino</b> para mover o mar e salve o Reino em <b>10 capítulos</b>.</p>
+        <p class="sub">Recupere os <b>Cristais da Maré</b>, atravesse <b>10 capítulos</b> e mergulhe na <b>Cidade Submersa</b> com capacete de mergulhadora antiga.</p>
         <div class="menuActions">
           <button class="btn" id="btnPlay">▶ Jogar</button>
           <button class="btn alt" id="btnHow">Como jogar</button>
@@ -496,10 +495,11 @@
   <div class="panel">
     <h1 style="font-size:clamp(24px,5vw,38px)">Como jogar</h1>
     <p class="how">
-      🎯 <b>Aventura:</b> 10 capítulos fortes × 5 fases (só <b>1 especial</b> de veículo por capítulo). Recupere os Cristais e vença o chefe de cada capítulo.<br>
+      🎯 <b>Aventura:</b> 10 capítulos fortes × 5 fases (<b>1 especial</b> de veículo por capítulo — menos no capítulo 9, que é todo de água). Recupere os Cristais e vença o chefe de cada capítulo.<br>
       🦊❤️ <b>Vidas e corações:</b> <b>5 vidas</b> e <b>5 corações</b>. Dano, espinho e queda tiram <b>1 coração</b>; perder todos custa <b>1 vida</b> e volta ao checkpoint do meio da fase. Chefe vencido = <b>+1 coração</b> · 100 💛 ou 100 🐚 = <b>+1 vida</b>.<br>
-      🌊 <b>Fases de água:</b> a <b>2ª fase de cada capítulo</b> é de água (mar aberto, rio, lago subterrâneo, fosso, mergulho, lagoa luminosa, gruta inundada, canal, Cidade Submersa e Maré do Vórtex) — no mapa elas têm o selo <b>🌊 fase de água</b>. A maré já começa alta: nade, pegue <b>bolhas de ar</b> e o <b>tesouro do fundo</b>.<br>
-      🔔 <b>Maré Viva (o poder da Luma):</b> toque <b>MARÉ</b> (tecla <b>F</b>) e o mar <b>sobe ou desce</b>. Na <b>maré alta</b>, as jangadas flutuam para cima e dá para <b>nadar</b> sobre os espinhos — segure <b>PULAR</b> para nadar para cima e cuidado com o fôlego! Na <b>maré baixa</b>, o caminho de baixo aparece. A maré também levanta jangadas, acende o cristal do puzzle, faz inimigos do chão boiarem devagar e empurra a Luma nadando.<br>
+      🤿 <b>Capítulo de água:</b> só o <b>capítulo 9, Cidade Submersa de Âmbar</b>, é todo debaixo d'água — as 5 fases nadando <b>devagar</b> com <b>capacete de mergulhadora antiga</b> (ar garantido, sem pressa). <b>PULAR</b> nada para cima, <b>↓</b> mergulha. Nos outros capítulos <b>não há botão de maré</b> nem água subindo/descendo.<br>
+      🌀 <b>Trampolim:</b> joga bem alto e <b>aumenta a altura da fase</b> — seguindo as conchas, <b>no topo do obstáculo sempre tem algo especial</b> (poder ⭐, coração, escudo ou energia) e, na primeira rota, o cristal alto do puzzle. Segure <b>PULAR</b> no trampolim para voar ainda mais alto.<br>
+      🛡️ <b>Armadura:</b> encaixada no corpo da Luma, <b>absorve o dano sem perder coração — inclusive contra chefe</b>. As cargas recarregam no checkpoint do meio da fase e ao entrar na arena do chefe.<br>
       🧣 <b>Planar/flutuar</b> (poder do chefe do capítulo 2): no ar, segure <b>PULAR</b> para abrir o echarpe e planar guiando com ◀ ▶. A <b>barrinha azul 🧣</b> embaixo da do especial mostra o fôlego do echarpe: ela gasta flutuando e recarrega pousando no chão.<br>
       🏃 <b>Correr:</b> segure o botão laranja <b>CORRER</b> (à esquerda do <b>PULAR</b>) junto com ◀ ou ▶. No PC é <b>Shift</b>; no controle, botão <b>B</b>.<br>
       👊 <b>Soco:</b> derruba inimigo de frente (até o espinhoso) e quebra parede de cristal. No chefe, soco e pulo na cabeça só funcionam quando ele <b>cansar</b> (estrelinhas girando).<br>
@@ -507,15 +507,15 @@
       ⭐ <b>Estrela da caixa:</b> bata nos blocos dourados por baixo — cada estrela traz um <b>poder diferente</b>: 🔥 Bolha de Fogo (explode em área), ❄️ Bolha de Gelo (congela o inimigo), 🌩️ Bolha de Raio (pula para o vizinho), 🫧 Bolha Tripla, 🧲 ímã de conchas, 🦘 pulo duplo, 🌟 invencível, 🪶 Pena Leve, 👟 botas rápidas ou ⭐ escudo.<br>
       ✨ <b>Especial Onda da Maré</b> (poder do chefe do capítulo 6): a barrinha enche sozinha; cheia, toque <b>ESPECIAL</b> para varrer os inimigos da tela.<br>
       🎈 <b>Bônus:</b> o balão muda de lugar em cada fase e leva à fase bônus. O checkpoint do meio da fase marca o retorno e enche os corações, sem objeto na tela. Progresso salvo sozinho.<br>
-      📱 <b>Celular:</b> ◀ ▶ · PULAR · SOCO · BOLHA · MARÉ · CORRER · ESPECIAL.<br>
-      ⌨️ <b>PC:</b> setas/A,D · Espaço pula/plana/nada · <b>J</b> soco · <b>X</b> bolha · <b>F</b> maré · Shift corre · <b>C</b> especial · E conversa · <b>T</b> tela cheia (Esc sai).<br>
-      🔔 <b>Portão do Sino:</b> alguns segredos ficam atrás de um portão de coral — toque <b>MARÉ</b> para abrir (o desenho mostra se abre na maré alta 🌊 ou baixa 🏖️). Explore a <b>rota alta</b> para achar caches dourados ✨.<br>
-      🐢🐋 <b>Plataformas vivas:</b> tartarugas e baleias carregam a Luma em algumas fases. Cuidado com a <b>correnteza</b> e o <b>redemoinho</b> nadando!<br>
-      💨 <b>Esquiva</b> (chefe do capítulo 3): botão <b>ESQUIVA</b> (tecla <b>L</b>) · 🧗 <b>pulo na parede</b> (chefe do capítulo 4): encoste na parede e pule de novo · 🏊 <b>nado rápido</b> (chefe do capítulo 7): nadando, segure <b>CORRER</b>.<br>
-      🏆 <b>Poderes por chefe:</b> cada chefe derrotado dá <b>+1 coração</b> e um poder novo — 🪽 pulo duplo → 🧣 planar + 🛡️ armadura de penas → 💨 esquiva → 🧗 pulo na parede → 🫧 bolha + 🛡️ armadura reforçada → 🌊 especial → 🏊 nado rápido → ✨ transformação → 🪶 cachecol reforçado → 👑 forma lendária. A armadura (🛡️ no HUD) absorve dano sem perder coração e aparece no corpo da Luma.<br>
-      💎 <b>Puzzle da fase:</b> acenda os <b>3 cristais da maré</b> — um no caminho, um na rota alta do trampolim 🌀 e um que só acende na maré certa (🌊 alta ou 🏖️ baixa). Completar abre a ponte do tesouro. O anel do poder é bônus opcional.<br>
+      📱 <b>Celular:</b> ◀ ▶ · PULAR · SOCO · BOLHA · CORRER · ESPECIAL.<br>
+      ⌨️ <b>PC:</b> setas/A,D · Espaço pula/plana/nada · <b>J</b> soco · <b>X</b> bolha · Shift corre · <b>C</b> especial · E conversa · <b>F/T</b> tela cheia (Esc sai).<br>
+      ✨ <b>Portão do segredo:</b> o portão de coral <b>abre chegando perto dele</b> — atrás ficam conchas douradas e um cache. Explore a <b>rota alta do trampolim</b> para achar o especial do topo.<br>
+      🐢🐋 <b>Plataformas vivas:</b> tartarugas e baleias carregam a Luma em algumas fases. No capítulo 9, cuidado com a <b>correnteza</b> e o <b>redemoinho</b> nadando!<br>
+      💨 <b>Esquiva</b> (chefe do capítulo 3): botão <b>ESQUIVA</b> (tecla <b>L</b>) · 🧗 <b>pulo na parede</b> (chefe do capítulo 4): encoste na parede e pule de novo · 🏊 <b>nado rápido</b> (chefe do capítulo 7): no capítulo 9, nadando, segure <b>CORRER</b> para ir mais rápido.<br>
+      🏆 <b>Poderes por chefe:</b> cada chefe derrotado dá <b>+1 coração</b> e um poder novo — 🪽 pulo duplo → 🧣 planar + 🛡️ armadura de penas → 💨 esquiva → 🧗 pulo na parede → 🫧 bolha + 🛡️ armadura reforçada → 🌊 especial → 🏊 nado rápido → ✨ transformação → 🪶 cachecol reforçado → 👑 forma lendária. A armadura (🛡️ no HUD) absorve dano sem perder coração — inclusive do chefe — e aparece encaixada no corpo da Luma.<br>
+      💎 <b>Puzzle da fase:</b> acenda os <b>3 cristais</b> — um no caminho, um no <b>topo da rota do trampolim</b> 🌀 e um no fundo/caminho de baixo. Completar abre a ponte do tesouro. O anel do poder é bônus opcional.<br>
       🌊 <b>Transformação da Maré:</b> poder do chefe do capítulo 8; tecla <b>G</b> com a barrinha quase cheia (60). No menu: 🐚 loja (roupas/mascotes), 🏆 conquistas, 📅 missão do dia, 🛠️ editor de fases, ✨ extras (cooperativo, chefe secreto, New Game+) e ♿ acessibilidade.<br>
-      🎮 <b>Controle:</b> analógico/setinhas · A pula/confirma · X soco · <b>LT bolha</b> · B corre/volta · <b>RB maré</b> · Y especial · LB esquiva/conversa · <b>Start pausa</b>. Na pausa e nos menus, as setinhas/analógico movem o foco amarelo, <b>A confirma</b> e <b>B ou Start volta</b> (na pausa, despausa).<br>
+      🎮 <b>Controle:</b> analógico/setinhas · A pula/confirma · X soco · <b>LT bolha</b> · B corre/volta · Y especial · LB esquiva/conversa · <b>Start pausa</b>. Na pausa e nos menus, as setinhas/analógico movem o foco amarelo, <b>A confirma</b> e <b>B ou Start volta</b> (na pausa, despausa).<br>
       👋 <b>Tutorial:</b> as dicas da primeira fase são curtas, somem sozinhas em poucos segundos e podem ser fechadas no <b>×</b>. Para rever as instruções, use <b>Como jogar</b> no menu ou na pausa.
     </p>
     <button class="btn blue" id="btnBack">Voltar</button>
@@ -801,7 +801,7 @@ const CHAPTER_SRC=[0,1,2,3,4,5,6,7,10,19];
 const CHAPTER_WORLDS=CHAPTER_SRC.map(src=>src%4);
 const CHAPTER_NAMES=['Praia das Conchas','Floresta Lumina','Caverna do Eco','Castelo da Névoa',
  'Praia do Amanhecer','Bosque das Lanternas','Gruta dos Sussurros','Fortaleza do Eclipse',
- 'Câmara de Âmbar','Trono do Vórtex'];
+ 'Cidade Submersa de Âmbar','Trono do Vórtex'];
 const EXTRA_PHASES=[
  ['Areia do Amanhecer','Farol do Leste','Enseada Serena'],['Lanternas do Bosque','Rio das Luzes','Copa das Lanternas'],
  ['Sussurros da Gruta','Lago Calmo','Pilares do Eco'],['Muralha do Eclipse','Espelhos Negros','Torre do Eclipse'],
@@ -873,20 +873,20 @@ function friendFor(levelId,slot){ /* amigo único: 120 na aventura + secretas, n
  const kind=FRIEND_KINDS[id%8],role=FRIEND_ROLES[id%12];
  const HELP=[['heart','❤️','um coração para seguir firme'],['energy','✨','energia para o seu Especial'],
   ['shield','🛡️','um escudo contra o próximo dano'],['shells','🐚','25 conchas da minha coleção'],
-  ['map','🗺️','o caminho do segredo mais perto'],['courage','🌊','fôlego e coragem: proteção e energia']];
+  ['map','🗺️','o caminho do segredo mais perto'],['courage','🛡️','proteção e energia para seguir firme']];
  const help=HELP[id%6];
  const ROLE_TIP=['quem pesca história sabe: trampolim 🌀 leva à rota alta, siga as conchas no céu.',
-  'colecionador não erra: cristal do puzzle na maré certa brilha mais forte.',
-  'no meu mapa, jangada sobe com a maré alta e vira ponte sobre espinho.',
-  'ouça o ritmo: inimigo do chão boia lento na maré alta, passe nadando.',
+  'colecionador não erra: os 3 cristais do puzzle brilham — caminho, alto do trampolim e fundo.',
+  'no meu mapa, trampolim 🌀 joga bem alto: lá em cima sempre tem algo especial.',
+  'ouça o ritmo: no capítulo de água tudo é mais lento — nade com calma.',
   'cartógrafo avisa: cristal alto fica no fim da rota do trampolim.',
   'minha luzinha mostra: segredo dourado ✨ fica na rota alta.',
-  'vigia das pedras: na maré baixa o caminho de baixo e o cristal aparecem.',
-  'relógio certo: toque MARÉ, espere a água subir e só então pule na jangada.',
+  'vigia das pedras: cristal do fundo fica no caminho de baixo, perto do chão.',
+  'relógio certo: segure PULAR no trampolim para voar ainda mais alto.',
   'contei as estrelas: completar os 3 cristais abre a ponte do tesouro.',
-  'jardineiro de coral: portão de coral abre só na maré do desenho dele.',
+  'jardineiro de coral: portão de coral abre chegando perto dele.',
   'vento de mensageiro: correnteza empurra nadando — use a favor, não contra.',
-  'contador de marés: cristal 🌊 pede maré alta, cristal 🏖️ pede maré baixa.'];
+  'contador de marés: água de verdade só no capítulo 9, com capacete antigo.'];
  return{kind,name,role,icon:['🐢','🦀','🦉','🐸','🦇','✨','🗿','🐦‍⬛'][id%8],
   col:'hsl('+Math.floor(R()*360)+',75%,62%)',hue:Math.floor(R()*360),accessory:id%6,unique:true,
   helpKind:help[0],helpIcon:help[1],helpText:help[2],
@@ -906,17 +906,13 @@ const ALL_BOSSES=[...BASE_BOSSES,...EXTRA_BOSSES];
    fases de água nos dez capítulos; a do cap. 5 (mergulho) e a do
    cap. 9 (Cidade Submersa) ficam, e cada capítulo ganha a sua,
    com tema próprio. */
+const WATER_CHAPTER=8; /* v80: UM capítulo só de água (cap. 9) */
 const WATER_PHASES=[
- {name:'Mar Aberto das Conchas',icon:'🌊',desc:'fase de água: nade entre as ilhas, suba nas jangadas e pegue o tesouro debaixo d\'água'},
- {name:'Rio e Cachoeira da Floresta',icon:'🏞️',desc:'fase de água: a correnteza do rio empurra a Luma — nade a favor e contra ela'},
- {name:'Lago Subterrâneo do Eco',icon:'💧',desc:'fase de água: lago escuro da caverna, bolhas de ar e brilho de cristal debaixo d\'água'},
- {name:'Fosso do Castelo da Névoa',icon:'🏰',desc:'fase de água: nade pelo fosso do castelo, entre torres e portões de coral'},
- {name:'Mergulho do Amanhecer',icon:'🏊',desc:'fase de água: mergulho fundo na Praia do Amanhecer, bolhas de ar e nado rápido com CORRER'},
- {name:'Lagoa Luminosa das Lanternas',icon:'🏮',desc:'fase de água: lagoa que brilha no Bosque das Lanternas, vaga-lumes sobre a água'},
- {name:'Gruta Inundada dos Sussurros',icon:'🫧',desc:'fase de água: gruta cheia de água, redemoinho e tesouro escondido no fundo'},
- {name:'Canal da Fortaleza do Eclipse',icon:'🌑',desc:'fase de água: canal estreito da fortaleza, correnteza forte entre as muralhas'},
- {name:'Cidade Submersa de Âmbar',icon:'🏛️',desc:'fase de água: nade pelas ruínas da Cidade Submersa e pegue bolhas de ar'},
- {name:'Maré do Vórtex',icon:'🌀',desc:'fase de água: a maré brava do Vórtex, redemoinhos e correnteza antes do confronto final'}];
+ {name:'Portão da Cidade Submersa',icon:'🤿',desc:'capítulo de água: capacete de mergulhadora antiga, nade devagar entre as ruínas'},
+ {name:'Rua das Conchas Afundadas',icon:'🐚',desc:'capítulo de água: correnteza leve, tesouro no fundo e inimigos nadando'},
+ {name:'Mercado de Coral',icon:'🪸',desc:'capítulo de água: atravesse o mercado afundado com o capacete de latão'},
+ {name:'Templo do Fundo do Mar',icon:'🏛️',desc:'capítulo de água: redemoinhos e cristais nas ruínas do templo'},
+ {name:'Arena Submersa de Âmbar',icon:'⚔️',desc:'capítulo de água: chefe debaixo d\'água — nade, desvie e acerte quando ele cansar'}];
 const LEVELS=[];
 for(let ch=0;ch<10;ch++){
  const src=CHAPTER_SRC[ch],world=CHAPTER_WORLDS[ch],pair=[['rails','plane','boat','balloon','sub','rocket'][ch%6]];
@@ -926,9 +922,9 @@ for(let ch=0;ch<10;ch++){
    icon:SPECIAL_INFO[type].icon,mech:SPECIAL_INFO[type].mech+' · Nesta: '+mod.name+' · fase longa'+' · Desafio: '+challengeFor(idx).name+' — desafio da fase · música acelerada só desta fase 🎵',
    boss:null,kind:null,special:type,layout:world*3,variant:idx,mod:mod.kind};};
  const mkNormal=(slot,layoutOff)=>{const idx=ch*5+slot;
-  if(slot===1){const w=WATER_PHASES[ch];
+  if(ch===WATER_CHAPTER){const w=WATER_PHASES[slot];
    return{name:w.name,icon:w.icon,water:true,
-    mech:w.desc+' · segure PULAR para nadar para cima, ↓ para mergulhar · inimigo: '+speciesFor(idx).name,
+    mech:w.desc+' · 🤿 capacete antigo: ar sem pressa · PULAR nada para cima, ↓ mergulha, tudo mais lento na água · inimigo: '+speciesFor(idx).name,
     boss:null,kind:null,special:null,layout:layoutOff,variant:idx};}
   return{name:PHASE_PLACES[(ch+slot*7)%20]+' '+PHASE_QUALS[(ch*3+slot*5)%20]+' de '+CHAPTER_NOUNS[src],
    icon:BASE_LEVELS[layoutOff].icon,
@@ -936,10 +932,11 @@ for(let ch=0;ch<10;ch++){
    boss:null,kind:null,special:null,layout:layoutOff,variant:idx};};
  LEVELS.push(mkNormal(0,world*3));
  LEVELS.push(mkNormal(1,world*3+1));
- LEVELS.push(mkSpecial(pair[0],2)); /* v38: SÓ UMA especial por capítulo */
+ if(ch===WATER_CHAPTER)LEVELS.push(mkNormal(2,world*3+2)); /* v80: sem veículo no capítulo de água */
+ else LEVELS.push(mkSpecial(pair[0],2)); /* v38: SÓ UMA especial por capítulo */
  LEVELS.push(mkNormal(3,world*3+2));
- LEVELS.push({name:'Arena de '+bossName,icon:BASE_LEVELS[world*3+2].icon,
-  mech:'Chefe do capítulo: '+bossName+' — '+CHAPTER_BOSSES[src].attackHint+' · fase longa'+' · caminho até ele: '+challengeFor(ch*5+4).name+' · soque ou pule nele quando cansar',
+ LEVELS.push({name:ch===WATER_CHAPTER?WATER_PHASES[4].name:'Arena de '+bossName,icon:ch===WATER_CHAPTER?'🤿':BASE_LEVELS[world*3+2].icon,water:ch===WATER_CHAPTER,
+  mech:'Chefe do capítulo: '+bossName+' — '+CHAPTER_BOSSES[src].attackHint+' · fase longa'+(ch===WATER_CHAPTER?' · 🤿 luta debaixo d\'água com capacete antigo, nado lento':'')+' · caminho até ele: '+challengeFor(ch*5+4).name+' · soque ou pule nele quando cansar',
   boss:bossName,bossHint:CHAPTER_BOSSES[src].attackHint,kind:BOSS_KINDS[src],special:null,layout:world*3+2,variant:ch*5+4});
 }
 const TOTAL_LEVELS=LEVELS.length; /* 50 */
@@ -1279,7 +1276,10 @@ let particles=[],floaters=[],bubbles=[],shots=[];
 /* energia do especial (v16): barra pequena, enche AUTOMATICAMENTE */
 let energy=0,specialFxT=0,specialFxMax=1.7,specialKills=0,areaTitleT=0;
 /* v40 MARÉ VIVA: a identidade da Luma — ela comanda o mar */
-const tide={level:0,target:0,high:false,cd:0,refY:460};let tideWaveT=0; /* v52: animação da onda ao tocar o Sino */
+const tide={level:0,target:0,high:false,cd:0,refY:460};let tideWaveT=0;
+const WATER_SURFACE_Y=150; /* v80: água fixa só no cap. 9, sem subir/descer */
+function isWaterLevelIdx(idx){return idx>=WATER_CHAPTER*5&&idx<WATER_CHAPTER*5+5;}
+function inWaterChapter(){return !!(L&&L.waterChapter);} /* v52: animação da onda ao tocar o Sino */
 /* v78: a superfície da maré é RELATIVA ao terreno onde a Luma está
    (refY = altura do chão local). Antes era fixa (baixa 596, alta
    452, calibrada para o chão antigo a 460); com o terreno contínuo
@@ -1287,7 +1287,7 @@ const tide={level:0,target:0,high:false,cd:0,refY:460};let tideWaveT=0; /* v52: 
    ABAIXO dos pés, dentro da terra — 'apertei MARÉ e a água não
    subiu' (Francisco, 19/12). Agora a alta chega 8px acima do chão
    local em qualquer altura, igual ao comportamento antigo no 460. */
-function tideSurfaceY(){return tide.refY+136-tide.level*144;}
+function tideSurfaceY(){return inWaterChapter()?WATER_SURFACE_Y:9999;}
 /* altura do terreno contínuo sob um x (ou da borda mais perto, se
    for um vão); sem terreno (editor), usa o apoio mais perto */
 function tideGroundRefY(x){
@@ -1327,7 +1327,7 @@ const BOSS_POWERS=[
  {key:'wall',icon:'🧗',name:'Pulo na Parede',tut:'🧗 NOVO PODER: Pulo na Parede! Encoste numa parede no ar e toque PULAR para saltar dela.'},
  {key:'bubble',icon:'🫧',name:'Bolha da Maré',armor:2,tut:'🫧 NOVO PODER: Bolha da Maré! Toque BOLHA (tecla X) para acertar inimigos de longe. 🛡️ Armadura reforçada: 2 danos por fase!'},
  {key:'special',icon:'🌊',name:'Especial Onda da Maré',tut:'🌊 NOVO PODER: Especial Onda da Maré! Quando a barrinha encher, toque ESPECIAL (tecla C) para varrer a tela.'},
- {key:'swimfast',icon:'🏊',name:'Nado Rápido',tut:'🏊 NOVO PODER: Nado Rápido! Nadando, segure CORRER para atravessar a água voando.'},
+ {key:'swimfast',icon:'🏊',name:'Nado Rápido',tut:'🏊 NOVO PODER: Nado Rápido! No capítulo 9, nadando, segure CORRER para ir mais rápido — ainda devagarinho com o capacete antigo.'},
  {key:'transform',icon:'✨',name:'Transformação da Maré',armor:3,tut:'✨ NOVO PODER: Transformação da Maré! Toque FORMA (tecla G) com a barrinha cheia: mais rápida e soco forte. 🛡️ Armadura de Âmbar: 3 danos por fase!'},
  {key:'scarf',icon:'🪶',name:'Cachecol Reforçado',tut:'🪶 NOVO PODER: Cachecol Reforçado! Planar dura o dobro e vai mais longe.'},
  {key:'legend',icon:'👑',name:'Forma Lendária',tut:'👑 NOVO PODER: Forma Lendária! A Transformação dura mais e o Especial carrega com meia barrinha. Você é a guardiã!'}];
@@ -1348,7 +1348,7 @@ function updatePowerButtons(){
  const show=(id,on)=>{const el=$(id);if(el)el.classList.toggle('hidden',!on);};
  show('tBubble',hasPower('bubble')||(player.power&&['fire','ice','bolt','triple'].includes(player.power.kind)));show('tDodge',hasPower('dodge'));
  show('tSpecial',hasPower('special'));show('tTransform',hasPower('transform'));
- show('energyWrap',hasPower('special'));show('glideWrap',hasPower('glide'));}
+ show('energyWrap',hasPower('special'));show('glideWrap',hasPower('glide'));} /* v80: sem botão MARÉ */
 /* plataformas de apoio (v71): enquanto um poder de movimento não
    foi ganho, apoios aparecem SÓ onde o caminho principal exigiria
    esse poder. A auditoria usa o envelope REAL do pulo simples
@@ -1443,6 +1443,7 @@ function v70PowerPuzzle(){
  const ch=Math.floor(levelIdx/5);
  if(ch<1||levelIdx%5===4)return;
  const pw=BOSS_POWERS[ch-1];if(!pw||!hasPower(pw.key))return;
+ if(pw.key==='swimfast'&&ch!==WATER_CHAPTER)return; /* v80: treino de nado só no capítulo de água */
  /* v78: prefere terreno contínuo (chão de verdade embaixo do
     anel — antes podia cair sobre um vão) e o puzzle de nado fica
     na superfície da água local, não mais no y fixo 442, que com o
@@ -1457,9 +1458,9 @@ function v70PowerPuzzle(){
  const hints={double:'pule duas vezes até o anel',glide:'pule e segure PULAR para planar',
   scarf:'pule e segure PULAR para planar',dodge:'use a ESQUIVA no anel',
   wall:'pule na parede até o anel',bubble:'acerte o anel com a BOLHA',
-  special:'use o ESPECIAL perto do anel',swimfast:'MARÉ alta: passe correndo/nadando rápido',
+  special:'use o ESPECIAL perto do anel',swimfast:'segure CORRER nadando rápido pelo anel',
   transform:'use a FORMA no anel',legend:'use a FORMA ou o ESPECIAL no anel'};
- L.powerPuzzle={x:pl.x+pl.w/2,y:pw.key==='swimfast'?surf-26:surf-(high?168:84),
+ L.powerPuzzle={x:pl.x+pl.w/2,y:pw.key==='swimfast'?300:surf-(high?168:84),
   key:pw.key,icon:pw.icon,hint:hints[pw.key]||'',done:false,ph:Math.random()*6};}
 function v70UpdatePuzzle(){
  const pz=L&&L.powerPuzzle;if(!pz||pz.done||state!=='play')return;
@@ -1471,7 +1472,7 @@ function v70UpdatePuzzle(){
  else if(pz.key==='wall')ok=near&&!p.onGround;
  else if(pz.key==='bubble')ok=bubbles.some(b=>Math.hypot(b.x-pz.x,b.y-pz.y)<70);
  else if(pz.key==='special')ok=specialFxT>0&&Math.abs(p.x+18-pz.x)<340;
- else if(pz.key==='swimfast')ok=near&&tide.high&&Math.abs(p.vx)>300; /* v78: na maré local a água fica no tornozelo no terreno plano — vale correr ou nadar rápido */
+ else if(pz.key==='swimfast')ok=near&&p.swimming&&Math.abs(p.vx)>230; /* v78: na maré local a água fica no tornozelo no terreno plano — vale correr ou nadar rápido */
  else if(pz.key==='transform')ok=near&&p.transformT>0;
  else if(pz.key==='legend')ok=near&&(p.transformT>0||specialFxT>0);
  if(!ok)return;
@@ -1504,14 +1505,14 @@ function v79NearestSecret(fromX){
  return best;}
 function v79Start(){
  if(!L||L.special||!L.v79)return;
- const mode=L.v79.tideMode==='high'?'🌊 maré ALTA':'🏖️ maré BAIXA';
  setTimeout(()=>{if(state==='play'&&L&&L.v79&&!L.v79.done)
-  toast('💎 Puzzle da fase: acenda os 3 cristais da maré — caminho, rota alta do trampolim 🌀 e cristal da '+mode+'.',4.2);},1100);}
+  toast('💎 Puzzle da fase: acenda os 3 cristais — caminho, topo do trampolim 🌀 (sempre algo especial lá) e fundo da fase.',4.2);},1100);}
 function v79Reward(kind,x,y){
  const p=player;
  if(kind==='heart'){if(p.hearts<save.maxHearts)p.hearts++;else addShells(15,x,y);floater(x,y-30,'❤️ coração','#ff8aa0');}
  else if(kind==='energy'){gainEnergy(45);floater(x,y-30,'✨ +45 energia','#7fdcff');}
  else if(kind==='shield'){p.shield=true;floater(x,y-30,'🛡️ escudo','#aee9ff');}
+ else if(kind==='star'){applyPower(nextStarPower());floater(x,y-30,'⭐ poder especial!','#ffd94d');}
  else{addShells(25,x,y);floater(x,y-30,'🐚 +25 conchas','#ffd94d');}
  sfx('power');burst(x,y,'#ffd94d',22,190);updateHud();}
 function v79CompletePuzzle(){
@@ -1528,13 +1529,13 @@ function v79CompletePuzzle(){
 function v79Update(dt){
  if(!L||L.special||state!=='play')return;
  const p=player,v=L.v79;
- /* maré muda o jogo: correnteza empurra nadando */
- if(p.swimming&&tide.level>.45){const dir=(Math.floor(levelIdx/5)%2)?-1:1;
+ /* v80: correnteza só no capítulo de água */
+ if(p.swimming&&inWaterChapter()){const dir=(Math.floor(levelIdx/5)%2)?-1:1;
   p.vx+=dir*95*dt;if(Math.random()<dt*2)particles.push({x:p.x+18,y:p.y+30,vx:dir*120,vy:-20,life:.6,t:0,color:'rgba(190,240,255,.8)',r:2.4});}
  /* inimigos do chão boiam lentos na maré alta */
- if(tide.level>.5){const sy=tideSurfaceY();
+ if(inWaterChapter()){const sy=tideSurfaceY();
   for(const e of L.enemies){if(e.dead||e.fly)continue;
-   if(e.y+e.h>sy+6&&e.y<sy+220){e.y+=((sy-e.h+8)-e.y)*Math.min(1,dt*3);e.vx*=(1-dt*1.6);
+   if(e.y+e.h>sy+6&&e.y<sy+300){e.y+=((sy+118)-e.y)*Math.min(1,dt*2.2);e.vx*=(1-dt*1.6);
     if(Math.random()<dt*1.4)particles.push({x:e.x+20,y:sy,vx:0,vy:-46,life:.7,t:0,color:'rgba(190,240,255,.9)',r:2.6});}}}
  if(!v)return;
  if(v.beacon){v.beacon.t-=dt;if(v.beacon.t<=0)v.beacon=null;}
@@ -1543,14 +1544,9 @@ function v79Update(dt){
  for(const c of v.crystals){if(c.got)continue;
   const near=Math.abs(c.x-(p.x+18))<52&&Math.abs(c.y-(p.y+24))<64;
   if(!near)continue;
-  if(c.tide&&((c.tide==='high')!==tide.high)){
-   if(!c.warnT||time-c.warnT>2.4){c.warnT=time;
-    toast(c.tide==='high'?'💎 Este cristal só acende na 🌊 MARÉ ALTA — toque MARÉ!':'💎 Este cristal só acende na 🏖️ MARÉ BAIXA — toque MARÉ!',3);
-    floater(c.x,c.y-52,c.tide==='high'?'🌊 maré alta!':'🏖️ maré baixa!','#7fdcff');}
-   continue;}
   c.got=true;v.got++;v79SaveExtra({crystals:v.got,puzzle:v.got>=3});sfx('crystal');burst(c.x,c.y,'#4de8ff',34,260);
   floater(c.x,c.y-56,'💎 Cristal '+v.got+'/3','#7fdcff');
-  toast('💎 Cristal da maré '+v.got+'/3 aceso!'+(v.got<3?' Faltam '+(3-v.got)+'.':''),3);
+  toast('💎 Cristal '+v.got+'/3 aceso!'+(v.got<3?' Faltam '+(3-v.got)+'.':''),3);
   if(v.got>=3)v79CompletePuzzle();
   updateHud();}}
 function v79Draw(){
@@ -1560,7 +1556,7 @@ function v79Draw(){
   ctx.save();ctx.translate(s.x+28,s.y-34+Math.sin(time*3+s.x)*4);
   ctx.font='900 15px "Trebuchet MS",sans-serif';ctx.textAlign='center';
   ctx.strokeStyle='rgba(8,40,60,.85)';ctx.lineWidth=4;
-  ctx.strokeText('🌀↑ rota alta',0,0);ctx.fillStyle='#ffe9a8';ctx.fillText('🌀↑ rota alta',0,0);
+  ctx.strokeText('🌀↑ especial no topo',0,0);ctx.fillStyle='#ffe9a8';ctx.fillText('🌀↑ especial no topo',0,0);
   ctx.restore();}
  for(const r of v.rewards){if(r.taken||r.x<cam.x-80||r.x>cam.x+VIEW.w+80)continue;
   const bob=Math.sin(time*3.2+r.ph)*6;
@@ -1568,9 +1564,13 @@ function v79Draw(){
   const g=ctx.createRadialGradient(0,0,3,0,0,40);
   g.addColorStop(0,'rgba(255,230,150,.6)');g.addColorStop(1,'rgba(255,230,150,0)');
   ctx.fillStyle=g;circ(0,0,40);ctx.font='30px sans-serif';ctx.textAlign='center';
-  ctx.fillText(r.icon,0,11);ctx.restore();}
+  ctx.fillText(r.icon,0,11);
+  if(r.specialTop&&Math.abs(player.x+18-r.x)<640){ctx.font='900 12px "Trebuchet MS",sans-serif';
+   ctx.strokeStyle='rgba(8,40,60,.85)';ctx.lineWidth=4;
+   ctx.strokeText('✨ especial',0,34);ctx.fillStyle='#ffe9a8';ctx.fillText('✨ especial',0,34);}
+  ctx.restore();}
  for(const c of v.crystals){if(c.x<cam.x-90||c.x>cam.x+VIEW.w+90)continue;
-  const bob=Math.sin(time*2.6+c.ph)*6,active=!c.tide||((c.tide==='high')===tide.high);
+  const bob=Math.sin(time*2.6+c.ph)*6,active=true;
   ctx.save();ctx.translate(c.x,c.y+bob);ctx.globalAlpha=c.got?.35:1;
   const g=ctx.createRadialGradient(0,0,3,0,0,54);
   g.addColorStop(0,c.got?'rgba(120,255,170,.55)':active?'rgba(90,220,255,.65)':'rgba(150,170,190,.35)');
@@ -1583,7 +1583,7 @@ function v79Draw(){
   ctx.moveTo(0,-34);ctx.lineTo(8,-8);ctx.lineTo(0,24);ctx.lineTo(-8,-8);ctx.closePath();ctx.fill();
   ctx.font='900 13px "Trebuchet MS",sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';
   ctx.strokeStyle='rgba(8,40,60,.85)';ctx.lineWidth=4;
-  const label=c.got?'✓ cristal':c.tide?(c.tide==='high'?'💎 🌊 maré alta':'💎 🏖️ maré baixa'):'💎 cristal '+(v.got)+'/3';
+  const label=c.got?'✓ cristal':'💎 cristal '+(v.got)+'/3';
   if(Math.abs(player.x+18-c.x)<560){ctx.strokeText(label,0,54);ctx.fillText(label,0,54);}
   ctx.restore();}
  /* segredos visíveis: placa quando a Luma está perto */
@@ -1596,7 +1596,7 @@ function v79Draw(){
   if(L.relic&&!L.relic.taken)label(L.relic.x,L.relic.y-34,'🏺 relíquia');
   for(const bl of L.balloons)if(!bl.popped)label(bl.x,bl.y-52,'🎈 bônus');
   if(L.v51&&L.v51.gate&&!L.v51.gate.open)
-   label(L.v51.gate.x+17,L.v51.gate.y-52,L.v51.gate.tideMode==='high'?'🔔 segredo: maré alta':'🔔 segredo: maré baixa');}
+   label(L.v51.gate.x+17,L.v51.gate.y-52,'✨ segredo aqui');}
  if(v.beacon){const b=v.beacon,bob=Math.sin(time*5)*8;
   ctx.save();ctx.translate(b.x,b.y-86+bob);ctx.font='34px sans-serif';ctx.textAlign='center';
   ctx.fillText('⬇️',0,0);ctx.restore();}}
@@ -1609,14 +1609,12 @@ function gainEnergy(n){const before=energy;
  updateEnergyBar();}
 function spendEssence(n){if(energy<n)return false;energy-=n;updateEnergyBar();return true;}
 let energyBarLast=-1,healLast=null; /* v56: DOM só quando muda */
-function updateEnergyBar(){const w=$('energyWrap'),b=$('energyBar'),btn=$('tSpecial'),heal=$('tHeal');
+function updateEnergyBar(){const w=$('energyWrap'),b=$('energyBar'),btn=$('tSpecial');
  const pct=Math.round(energy/99*100);
  if(b&&pct!==energyBarLast){energyBarLast=pct;b.style.width=pct+'%';}
  if(w)w.classList.toggle('full',energy>=essenceCap());
  if(btn)btn.classList.toggle('ready',energy>=99);
- if(heal&&healLast!==tide.high){healLast=tide.high;heal.classList.toggle('ready',tide.high);
-  heal.innerHTML=tide.high?'🌊 ALTA':'🔔 MARÉ';
-  heal.setAttribute('aria-label',tide.high?'Maré alta: toque para baixar':'Sino da Maré: toque para subir a maré');}}
+}
 function updateGlideBar(){const w=$('glideWrap'),b=$('glideBar');if(!w||!b)return;
  const v=clamp(player.glideStamina===undefined?100:player.glideStamina,0,100);
  b.style.width=Math.round(v)+'%';w.classList.toggle('low',v<30);}
@@ -1718,7 +1716,7 @@ const NPC_CHATS={
    'Ontem encontrei uma garrafa com um desenho do Vórtex. Alguém anda avisando a gente, Luma.',
    'As gaivotas estão nervosas: elas sentem a maré presa lá longe, esperando para voltar.'],
   tip:[
-   'Toque o sino MARÉ: na maré alta as jangadas sobem e dá para nadar sobre os espinhos!',
+   'No capítulo 9 é tudo debaixo d\'água, com capacete de mergulhadora antiga!',
    'Depois de vencer o chefe do capítulo 2, segure PULAR no ar para planar com o cachecol!',
    'Essência vem de acertar inimigos. Concha é tesouro — 100 conchas viram +1 vida!'],
   bye:[
@@ -1807,7 +1805,7 @@ const NPC_CHATS={
    'Eu já mapeei 300 túneis! Bom... 297. Três deles eu inventei sem querer.'],
   tip:[
    'Esqueleto da caverna para e anda, para e anda. Aproveite a pausa para pular nele!',
-   'Pedra rolante vem rápida: observe o aviso, pule cedo ou use a maré alta e nade por cima.',
+   'Pedra rolante vem rápida: observe o aviso, pule cedo ou use o trampolim e passe por cima.',
    'Vela assombrada pula de um lado para o outro. Acerte o ritmo e pule na cabeça dela!'],
   bye:[
    'Segue os cristais brilhantes, Luma. Meu mapa nunca erra... quase nunca.',
@@ -1930,7 +1928,7 @@ function npcLines(npc){
   'a gruta guarda segredos que só a água conhece','o eclipse deixa a fortaleza em silêncio',
   'a cidade submersa ainda tem sinos debaixo d\'água','o trono do Vórtex faz o mar tremer'];
  const ctxLine='Aqui em '+CHAPTER_NAMES[ch]+', '+CH_CTX[ch]+'. '+
-  (tide.high?'A maré está alta agora: jangadas no alto e inimigos boiando.':'A maré está baixa agora: o caminho de baixo está aberto.')+
+  (inWaterChapter()?'Aqui debaixo d\'água o capacete antigo te deixa nadar sem pressa.':'O trampolim joga bem alto — lá em cima sempre tem algo especial.')+
   (player.hearts<=2?' Você está machucada, Luma — tome cuidado redobrado.':'');
  if(save.talked.includes(id)){
   const pz=L.v79&&!L.v79.done?' Faltam '+(3-L.v79.got)+' cristal(is) do puzzle desta fase.':'';
@@ -1999,8 +1997,8 @@ function endDialogue(){
    else if(hk==='shells'){addShells(25,npc.x,npc.y-80);sfx('shell');fl='🐚 +25 conchas';msg='25 conchas 🐚';}
    else if(hk==='map'){sfx('crystal');fl='🗺️ segredo marcado';msg='o caminho do segredo 🗺️ — siga a seta dourada!';
     const tg=v79NearestSecret(npc.x);if(tg&&L.v79)L.v79.beacon={x:tg.x,y:tg.y,t:10};}
-   else{player.invuln=Math.max(player.invuln,6);player.breath=tideTrait().breath||7;gainEnergy(30);sfx('power');
-    fl='🌊 fôlego + proteção';msg='fôlego e proteção 🌊';}
+   else{player.invuln=Math.max(player.invuln,6);gainEnergy(30);sfx('power');
+    fl='🛡️ proteção + energia';msg='proteção e energia 🛡️';}
    floater(npc.x,npc.y-96,fl,'#ffd94d');
    toast('💬 '+npc.def.name+' te deu '+msg);
    burst(npc.x,npc.y-60,'#ffd94d',18,150);updateHud();
@@ -2933,7 +2931,7 @@ function genLevel(idx){
     inclinação (anda), degrau até 88 (pulo simples), vão até ~168
     pousando no máximo 42 acima (pulo simples) — capítulo 1 não
     trava sem pulo duplo, e nenhum capítulo exige poder futuro. */
- const waterPhase=!secret&&idx%5===1;
+ const waterPhase=!secret&&chapter===WATER_CHAPTER; /* v80 */
  const kindsAll=['sand','leaf','cave','stone'];
  const zoneKinds=[kind,kindsAll[(world+1)%4],kindsAll[(world+3)%4]];
  const zoneAt=x=>clamp(Math.floor(x/Math.max(1,arenaX)*3),0,2);
@@ -3002,7 +3000,7 @@ function genLevel(idx){
  for(const r of[2,5]){const def=friendFor(idx,r===2?0:1);
   const g=findGround(roomX[r]+190);
   npcs.push({x:g.x,y:g.y,slot:r===2?0:1,def,ph:R()*6});usedX.push(g.x);}
- if(balloonRoom<rooms){const bx=roomX[balloonRoom]+260+((idx*137+chapter*61)%340);
+ if(balloonRoom<rooms&&!waterPhase){const bx=roomX[balloonRoom]+260+((idx*137+chapter*61)%340);
   const bg=findGround(bx);
   const by=Math.max(70,bg.y-(235+((idx*53+chapter*29)%80)));
   balloons.push({x:bx,y:by,baseY:by,ph:(idx%7)*.9,popped:false,
@@ -3135,40 +3133,46 @@ function genLevel(idx){
  /* ===== v79: destino do trampolim + puzzle + maré útil ===== */
  const v79={crystals:[],rewards:[],got:0,done:false,beacon:null,
   tideMode:(idx%2?'low':'high'),gate:null};
- {const REWARD_KINDS=[['heart','❤️'],['energy','✨'],['shield','🛡️'],['shells','🐚']];
-  /* trampolim leva a rota alta com recompensa (não é só pular) */
-  springs.slice(0,3).forEach((s,i)=>{
+ {const REWARD_KINDS=[['star','⭐'],['heart','❤️'],['shield','🛡️'],['energy','✨']];
+  /* v80: trampolim = fase mais alta: rota bem acima da tela,
+     com algo ESPECIAL sempre no topo (poder/coração/escudo/energia) */
+  springs.forEach((s,i)=>{
    s.v79route=true;
-   const py=Math.max(96,s.y-282),px=s.x+66;
+   /* v80: no capítulo de água a rota alta fica DEBAIXO d'água
+      (topo acima de y=202, recompensa abaixo da superfície);
+      fora dele, a rota sobe 530px e aumenta a altura da fase.
+      O especial fica no FIM do topo — atrás do obstáculo. */
+   const py=waterPhase?Math.max(292,s.y-215):s.y-360,px=s.x+66;
    float(px,py,158,i%2?'crystal':'wood',{raft:false});
    arc(px+18,py-46,4,120,30);
-   const qx=px+238,qy=Math.max(64,py-44);
+   const qx=px+238,qy=waterPhase?Math.max(202,py-108):py-170;
    float(qx,qy,142,'crystal',{raft:false});
+   arc(qx+16,qy-44,4,110,28);
    const rk=REWARD_KINDS[(idx+i)%4];
-   v79.rewards.push({kind:rk[0],icon:rk[1],x:qx+71,y:qy-42,taken:false,ph:i*1.7});
-   if(i===0)v79.crystals.push({x:qx+71,y:Math.max(40,qy-86),got:false,ph:1.3,tide:null,route:true});
+   v79.rewards.push({kind:rk[0],icon:rk[1],x:qx+112,y:qy-42,taken:false,ph:i*1.7,specialTop:true});
+   if(i===0)v79.crystals.push({x:qx+52,y:qy-(waterPhase?58:96),got:false,ph:1.3,tide:null,route:true});
   });
   /* jangadas da maré sobre vãos e espinhos: sobem e viram ponte */
+  const bridgeKind=waterPhase?'raft':'wood',bridgeOpts=waterPhase?{}:{raft:false};
   for(const gp of gaps.slice(0,3))
-   float(gp.x-16,Math.min(gp.y,gp.landY)-6,gp.w+72,'raft',{});
+   float(gp.x-16,Math.min(gp.y,gp.landY)-6,gp.w+72,bridgeKind,bridgeOpts);
   for(const hz of hazards.filter(h=>h.y<540).slice(0,2))
-   float(hz.x-24,hz.y-16,hz.w+64,'raft',{});
-  /* jangadas garantidas: na maré baixa são degrau, na alta sobem
-     74px e viram ponte para as conchas do alto */
+   float(hz.x-24,hz.y-16,hz.w+64,bridgeKind,bridgeOpts);
+  /* pontes garantidas sobre o caminho (jangada só no cap. de água) */
   for(const frac of[.36,.66]){const g=findGround(arenaX*frac);
-   float(g.x-80,g.y-14,190,'raft',{});
+   float(g.x-80,g.y-14,190,bridgeKind,bridgeOpts);
    arc(g.x-58,g.y-118,4,116,28);}
   /* puzzle: cristal do caminho + cristal da maré certa */
   const g1=findGround(arenaX*.3);
   v79.crystals.unshift({x:g1.x,y:g1.y-58,got:false,ph:0,tide:null});
   const g3=findGround(arenaX*.72);
-  v79.crystals.push({x:g3.x,y:g3.y-58,got:false,ph:2.6,tide:v79.tideMode});
+  v79.crystals.push({x:g3.x,y:g3.y-58,got:false,ph:2.6,tide:null});
   /* ponte do tesouro nasce ao completar (perto do fim, visível) */
   const gg=findGround(arenaX*.86);
   v79.gate={x:gg.x-120,y:Math.max(96,gg.y-176)};
  }
  const minY=Math.min(...plats.map(p=>p.y)),maxY=460;
- return{idx,world,chapter:chapter+1,bossPhase,elevAt:()=>0,minY,maxY,terrain,gaps,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,
+ return{idx,world,chapter:chapter+1,waterChapter:waterPhase,bossPhase,elevAt:()=>0,minY,maxY,terrain,gaps,plats,shells,blocks,springs,enemies,hazards,props,portals,balloons,npcs,
   wind:(chapter===6||chapter===9)?.7:0,arenaX,checkpoint,novelty,noveltyItems,paletteIdx:chapter,phaseHue:(idx*47)%360,
   breakables,gates,levers,shortcut,relic,benches,eco,boss:null,bossActive:false,bossDead:false,
   v51:v51GenPhase(idx,chapter,world,secret,bossPhase,roomX,roomWs,heights,plats,shells,gates,breakables),
@@ -3230,7 +3234,7 @@ function startLevel(idx,spawnBench){deathToken++;
  if(spawnBench&&!L.special&&L.checkpoint.on){player.x=L.checkpoint.x;player.y=L.checkpoint.y-64;player.lastSafe={x:player.x,y:player.y};}
  areaTitleT=2.8;
  particles=[];floaters=[];bubbles=[];shots=[];bossMusic=false;dialogue=null;nearNpc=null;shake=0;
- energy=clamp(energy,0,essenceCap());specialFxT=0;specialKills=0;tide.level=0;tide.target=0;tide.high=false;tide.cd=0;tide.refY=tideGroundRefY(player.x+player.w/2);player.breath=7;player.swimming=false;player.swimAnim=0;player.swimJumpT=0;player.breathWarnT=0;updateEnergyBar();updateGlideBar();
+ energy=clamp(energy,0,essenceCap());specialFxT=0;specialKills=0;const _wc=isWaterLevelIdx(idx);tide.level=_wc?1:0;tide.target=_wc?1:0;tide.high=_wc;tide.cd=0;tide.refY=158;player.breath=999;player.swimming=false;player.swimAnim=0;player.swimJumpT=0;player.breathWarnT=0;updateEnergyBar();updateGlideBar();
  document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');
  state='play';lumaPose='none';lumaRot=0;snapCamToPlayer(); /* v33: já nasce com a câmera nela */
  $('menu').classList.add('hidden');$('how').classList.add('hidden');$('endOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
@@ -3270,13 +3274,13 @@ function nextStarPower(){const kind=STAR_POWER_KINDS[(levelIdx*3+save.starCount)
 function updateHud(){updateEnergyBar();
  /* v58: leitura rápida em coluna lateral — um coração com número,
     sem repetir emoji até atravessar a parte de cima da tela. */
- const extras=(player.swimming?'🫧 '+Math.max(0,(player.breath||7)).toFixed(0)+'s':'')+
+ const extras=(player.swimming?'🤿 ar do capacete':'')+
   (player.shield?(player.swimming?' ':'')+'⭐':'')+
   (player.power?((player.swimming||player.shield)?' ':'')+POWER_INFO[player.power.kind][0]+' '+Math.ceil(player.power.t)+'s':'');
  $('hudLeft').innerHTML=
   '<span class="hudRow"><span>🦊×'+save.lives+'</span><span>❤️ '+Math.max(0,player.hearts)+'/'+save.maxHearts+'</span>'+(armorTier()?'<span>🛡️×'+Math.max(0,player.armorCharges||0)+'</span>':'')+'</span>'+
   '<span class="hudRow"><span>🐚 '+player.shells+'</span><small>/ '+save.totalShells+'</small></span>'+
-  '<span class="hudRow"><span>'+(tide.high?'🌊':'🏖️')+'</span><small>'+(tide.high?'MARÉ ALTA':'maré baixa')+'</small></span>'+
+  (inWaterChapter()?'<span class="hudRow"><span>🤿</span><small>cap. de água · capacete</small></span>':'')+
   (extras?'<span class="hudRow"><span>'+extras+'</span></span>':'')+
   (L&&!L.special?'<span class="hudRow"><small>🎯 Cristal 💎'+(L.v79?' · puzzle '+L.v79.got+'/3':'')+'</small></span>':'');}
 function endScreen(title,text,btns){state='end';document.body.classList.remove('playing');
@@ -4182,21 +4186,105 @@ function drawV64Luma(){
  if(punch){const pr=1-(p.punchT/.22);ctx.translate(Math.sin(Math.min(1,pr*1.2)*Math.PI)*8,0);}
  if(swimming||gliding)ctx.drawImage(im,-Wd/2,-H/2,Wd,H);
  else ctx.drawImage(im,-Wd/2,-H,Wd,H);
- /* v70: armadura equipada visível no corpo (peitoral + ombreiras),
-    cor conforme o tier; some quando as cargas da fase acabam */
- if(armorTier()>0&&(p.armorCharges||0)>0&&!swimming){
-  const cols=[null,['#e8eef4','#9fb4c8'],['#ffd9c4','#e07a4a'],['#ffe9a8','#d99a1e']][armorTier()];
-  ctx.save();
-  ctx.fillStyle=cols[0];ctx.strokeStyle=cols[1];ctx.lineWidth=2.4;
-  ctx.beginPath();ctx.ellipse(Wd*.03,-H*.53,Wd*.105,H*.105,-.12,0,6.29);ctx.fill();ctx.stroke();
-  ctx.fillStyle=cols[1];
-  ctx.beginPath();ctx.ellipse(Wd*.03,-H*.465,Wd*.095,H*.05,-.12,0,Math.PI);ctx.fill();
+ /* v80: armadura ENCAIXADA no torso (antes era uma elipse atrás
+    do corpo, parecendo uma bolha nas costas): peitoral estreito e
+    segmentado seguindo o peito da sprite em cada pose, ombreira
+    no ombro da frente, correia diagonal e gema pequena. Vale
+    também nadando. Some quando as cargas da fase acabam. */
+ if(armorTier()>0&&(p.armorCharges||0)>0){
+  const cols=[null,['#f2f6fa','#b9cbdd','#71879c'],['#ffe3cf','#f2a56b','#b85a2e'],
+   ['#fff0bc','#f2c14e','#a8741a']][armorTier()];
+  const ax=swimming?Wd*.225:Wd*.165, ay=swimming?-H*.02:-H*.525;
+  const aw=swimming?Wd*.23:Wd*.17, ah=swimming?H*.40:H*.24;
+  ctx.save();ctx.lineCap='round';
+  /* correia diagonal por trás do peitoral */
+  ctx.strokeStyle='#5d4028';ctx.lineWidth=4.4;
+  ctx.beginPath();ctx.moveTo(ax-aw*.72,ay-ah*.52);
+  ctx.quadraticCurveTo(ax-aw*.30,ay-ah*.05,ax+aw*.18,ay+ah*.50);ctx.stroke();
+  /* peitoral: topo curvo, laterais afunilando até a cintura */
+  const ag2=ctx.createLinearGradient(ax-aw/2,ay-ah/2,ax+aw/2,ay+ah/2);
+  ag2.addColorStop(0,cols[0]);ag2.addColorStop(.55,cols[1]);ag2.addColorStop(1,cols[2]);
+  ctx.fillStyle=ag2;ctx.strokeStyle=cols[2];ctx.lineWidth=2.2;
+  ctx.beginPath();
+  ctx.moveTo(ax-aw*.50,ay-ah*.34);
+  ctx.quadraticCurveTo(ax,ay-ah*.58,ax+aw*.50,ay-ah*.30);
+  ctx.quadraticCurveTo(ax+aw*.46,ay+ah*.18,ax+aw*.16,ay+ah*.50);
+  ctx.quadraticCurveTo(ax,ay+ah*.58,ax-aw*.20,ay+ah*.48);
+  ctx.quadraticCurveTo(ax-aw*.48,ay+ah*.10,ax-aw*.50,ay-ah*.34);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  /* segmentos horizontais do peitoral */
+  ctx.strokeStyle=cols[2];ctx.lineWidth=1.8;ctx.globalAlpha=.75;
+  for(const fy of[-.16,.08,.30]){
+   ctx.beginPath();ctx.moveTo(ax-aw*.44,ay+ah*fy);
+   ctx.quadraticCurveTo(ax,ay+ah*(fy+.10),ax+aw*.44,ay+ah*fy);ctx.stroke();}
+  ctx.globalAlpha=1;
+  /* vinco central + brilho + gema */
+  ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(ax-aw*.30,ay-ah*.36);
+  ctx.quadraticCurveTo(ax-aw*.38,ay,ax-aw*.22,ay+ah*.34);ctx.stroke();
+  ctx.fillStyle='#35c8ff';circ(ax+aw*.14,ay-ah*.10,2.7);
+  ctx.fillStyle='rgba(255,255,255,.9)';circ(ax+aw*.14-1.1,ay-ah*.10-1.1,1.2);
+  /* ombreira no ombro da frente, em duas lâminas */
+  ctx.fillStyle=cols[1];ctx.strokeStyle=cols[2];ctx.lineWidth=2;
+  ctx.beginPath();ctx.ellipse(ax-aw*.34,ay-ah*.50,aw*.36,ah*.20,-.38,0,6.29);ctx.fill();ctx.stroke();
   ctx.fillStyle=cols[0];
-  ctx.beginPath();ctx.ellipse(-Wd*.06,-H*.63,Wd*.065,H*.05,-.4,0,6.29);ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.ellipse(Wd*.13,-H*.615,Wd*.06,H*.045,.35,0,6.29);ctx.fill();ctx.stroke();
-  ctx.fillStyle='#4de8ff';circ(Wd*.05,-H*.54,3.6);
-  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2;
-  ctx.beginPath();ctx.ellipse(Wd*.03,-H*.53,Wd*.105,H*.105,-.12,Math.PI*1.05,Math.PI*1.55);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(ax-aw*.38,ay-ah*.56,aw*.30,ah*.15,-.38,Math.PI*.95,Math.PI*1.95);ctx.fill();
+  ctx.restore();}
+ /* v80: capacete de mergulhadora antiga no capítulo de água —
+    cúpula de latão com vigia redonda de vidro (rosto visível),
+    rebites, válvula no topo, grade, gola e mangueira para as
+    costas. Acompanha a pose: nadando ou em pé no fundo. */
+ if(inWaterChapter()&&(state==='play'||state==='bonus'||state==='pause'||state==='dialogue')){
+  const hx=swimming?Wd*.25:Wd*.10, hy=swimming?-H*.16:-H*.815;
+  const hrx=swimming?Wd*.195:Math.max(24,Wd*.25), hry=swimming?H*.35:H*.24;
+  const vx=hx+hrx*.20, vy=hy+hry*.18, vr=swimming?H*.185:H*.125;
+  ctx.save();ctx.lineCap='round';
+  /* mangueira de ar para as costas */
+  ctx.strokeStyle='#2c4a5e';ctx.lineWidth=7.5;
+  ctx.beginPath();ctx.moveTo(hx-hrx*.78,hy+hry*.42);
+  ctx.quadraticCurveTo(hx-hrx*1.55,hy+hry*.95,
+   swimming?-Wd*.02:-Wd*.06,swimming?H*.20:-H*.46);ctx.stroke();
+  ctx.strokeStyle='rgba(190,235,255,.55)';ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.moveTo(hx-hrx*.78,hy+hry*.36);
+  ctx.quadraticCurveTo(hx-hrx*1.50,hy+hry*.86,
+   swimming?-Wd*.02:-Wd*.06,swimming?H*.17:-H*.48);ctx.stroke();
+  /* cúpula de latão com a vigia recortada */
+  const hg=ctx.createRadialGradient(hx-hrx*.4,hy-hry*.5,4,hx,hy,hrx*1.25);
+  hg.addColorStop(0,'#ffe9a8');hg.addColorStop(.5,'#d9a441');hg.addColorStop(1,'#8a5f1c');
+  ctx.fillStyle=hg;ctx.strokeStyle='#6e4c14';ctx.lineWidth=2.6;
+  ctx.beginPath();ctx.ellipse(hx,hy,hrx,hry,0,0,6.29);
+  ctx.moveTo(vx+vr,vy);ctx.arc(vx,vy,vr,0,6.29,true);
+  ctx.fill('evenodd');ctx.stroke();
+  /* vidro da vigia + reflexo */
+  ctx.fillStyle='rgba(150,225,255,.20)';circ(vx,vy,vr);
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2.6;
+  ctx.beginPath();ctx.arc(vx,vy,vr*.72,Math.PI*1.08,Math.PI*1.52);ctx.stroke();
+  /* aro da vigia com rebites */
+  ctx.strokeStyle='#7c5518';ctx.lineWidth=4.6;
+  ctx.beginPath();ctx.arc(vx,vy,vr+1.6,0,6.29);ctx.stroke();
+  ctx.fillStyle='#5d3f0e';
+  for(let i=0;i<8;i++){const a=i/8*6.283;
+   circ(vx+Math.cos(a)*(vr+1.6),vy+Math.sin(a)*(vr+1.6),1.7);}
+  /* vigia lateral pequena */
+  const sx2=hx-hrx*.62,sy2=hy+hry*.16,sr=Math.max(5,vr*.42);
+  ctx.fillStyle='rgba(150,225,255,.35)';circ(sx2,sy2,sr);
+  ctx.strokeStyle='#7c5518';ctx.lineWidth=3.4;
+  ctx.beginPath();ctx.arc(sx2,sy2,sr+1,0,6.29);ctx.stroke();
+  /* válvula no topo + grade da frente */
+  ctx.fillStyle='#a8741a';rr(hx-hrx*.34,hy-hry-6,11,9,3);ctx.fill();
+  ctx.fillStyle='#ffe9a8';circ(hx-hrx*.34+5.5,hy-hry-7,3.6);
+  ctx.strokeStyle='#6e4c14';ctx.lineWidth=2.2;
+  for(let i=0;i<3;i++){ctx.beginPath();
+   ctx.moveTo(hx+hrx*.30,hy+hry*(.52+i*.17));
+   ctx.lineTo(hx+hrx*.72,hy+hry*(.46+i*.17));ctx.stroke();}
+  /* rebites da cúpula + gola */
+  ctx.fillStyle='#6e4c14';
+  for(let i=0;i<9;i++){const a=Math.PI*(.12+i*.095);
+   circ(hx+Math.cos(a)*hrx*.93,hy-Math.sin(a)*hry*.93,1.8);}
+  ctx.fillStyle='#8a5f1c';
+  ctx.beginPath();ctx.ellipse(hx,hy+hry*.94,hrx*.78,hry*.20,0,0,Math.PI);ctx.fill();
+  ctx.strokeStyle='#5d3f0e';ctx.lineWidth=2.2;
+  ctx.beginPath();ctx.ellipse(hx,hy+hry*.94,hrx*.78,hry*.20,0,0,Math.PI);ctx.stroke();
   ctx.restore();}
  /* roupa da loja */
  const outfit=(typeof V51_OUTFITS!=='undefined'&&typeof save!=='undefined'&&save&&V51_OUTFITS[save.outfit])||null;
@@ -4374,7 +4462,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagN
  if(k==='escape'&&state==='dialogue'){endDialogue();return;}
  if((k==='x'||k==='k')&&(state==='play'||state==='bonus'))shootBubble();
  if(k==='j'&&!e.repeat)punch();
- if(k==='f'&&!e.repeat)toggleTide();
+ if(k==='f'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)toggleFullscreen(); /* v80: F = tela cheia (MARÉ removida) */
  if((k==='c'||k==='v')&&state==='play'&&!e.repeat)useSpecial();
  if((k===' '||k==='z'||k==='arrowup'||(k==='w'&&!save.coop))&&(state==='play'||state==='bonus')&&!e.repeat)player.jbuf=.13;});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
@@ -4394,7 +4482,7 @@ function padRumble(ms,weak,strong){try{
  if(act&&act.playEffect)act.playEffect('dual-rumble',{duration:ms||160,weakMagnitude:weak||.6,strongMagnitude:strong||.9});
  else if(act&&act.pulse)act.pulse(strong||.9,ms||160);}catch(e){}}
 addEventListener('gamepadconnected',e=>{padId=e.gamepad.id||'';
- toast('🎮 Controle conectado! A pula/confirma · B corre/volta · X soco · LT bolha · RB maré · Y especial · Start pausa · setinhas navegam nos menus');audio();});
+ toast('🎮 Controle conectado! A pula/confirma · B corre/volta · X soco · LT bolha · Y especial · Start pausa · setinhas navegam nos menus');audio();});
 addEventListener('gamepaddisconnected',()=>{padId='';padPrev=[];
  keys['arrowleft']=keys['arrowright']=keys[' ']=keys['shift']=keys['aimup']=keys['aimdown']=keys['h']=false;
  toast('🎮 Controle desconectado');});
@@ -4521,7 +4609,7 @@ function pollGamepad(){
   else if(state==='dialogue')advanceDialogue();}
  if(edge(1)&&root){audio();padBack();} /* B volta (na pausa despausa) */
  else if(edge(1)&&state==='dialogue'){audio();endDialogue();}
- if(edge(5)&&state==='play'){audio();toggleTide();}
+ /* v80: RB sem função (MARÉ removida) */
  if(edge(6)&&(state==='play'||state==='bonus')){audio();shootBubble();} /* LT/L2: bolha */
  if(edge(2)&&(state==='play'||state==='bonus')){audio();punch();}
  if(edge(3)){audio(); /* Y: forma (se pronta) ou especial */
@@ -4553,8 +4641,7 @@ function bindTouch(id,key,action){const el=$(id);if(!el)return;const pointers=ne
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
  el.addEventListener('pointercancel',off);el.addEventListener('contextmenu',e=>e.preventDefault());}
 bindTouch('tLeft','arrowleft');bindTouch('tRight','arrowright');
-bindTouch('tRun','shift');bindTouch('tHeal',null,()=>toggleTide());
-bindTouch('tJump',' ',()=>{if(state==='play'||state==='bonus')player.jbuf=.13;});
+bindTouch('tRun','shift');bindTouch('tJump',' ',()=>{if(state==='play'||state==='bonus')player.jbuf=.13;});
 bindTouch('tBubble',null,()=>{if(state==='play'||state==='bonus')shootBubble();});
 bindTouch('tPunch',null,()=>punch());
 bindTouch('tSpecial',null,()=>{if(state==='play')useSpecial();});
@@ -4578,7 +4665,7 @@ $('toastClose').addEventListener('pointerdown',e=>{e.preventDefault();e.stopProp
 let howReturn='menu';
 function openHow(from){howReturn=from;$('menu').classList.add('hidden');$('pauseOv').classList.add('hidden');$('how').classList.remove('hidden');}
 $('btnPause').onclick=()=>togglePause();
-/* v67: TELA CHEIA no PC — F ja e a MARE, entao a tecla e T (Esc sai,
+/* v67/v80: TELA CHEIA no PC — F e T (Esc sai,
    pelo navegador). Botoes no menu, na pausa e no HUD; o rotulo vira
    "Sair da tela cheia" dentro dela. Sem API (iPhone Safari) os
    botoes somem e nada quebra. resizeSoon reajusta o canvas. */
@@ -4653,7 +4740,7 @@ function buildMenu(){
      ' · 💬 '+talked+'/2'+(talked>=2?' ✓':'')+
      ' · ✨ '+(ex.secret?'segredo ✓':'segredo ?'));
     b.innerHTML=(locked?'🔒':(save.done.includes(idx)?'💎':(i+1)))+
-     '<small>'+LEVELS[idx].icon+' '+LEVELS[idx].name+(i===4?' ⚔️':'')+(i===1?' 🌊 fase de água':'')+
+     '<small>'+LEVELS[idx].icon+' '+LEVELS[idx].name+(i===4?' ⚔️':'')+(ch===WATER_CHAPTER?' 🤿 fase de água':'')+
      '<br>✨ '+phaseNovelty(idx).icon+' '+phaseNovelty(idx).name+miss+'</small>';}
    b.onclick=()=>{audio();if(idx===0&&!introSeen)startIntro(0);else startLevel(idx);};grid.appendChild(b);}
   card.appendChild(grid);box.appendChild(card);}
@@ -4696,27 +4783,7 @@ $('btnResetSave').onclick=()=>{
    No chefe: limpa ajudantes e tiros e tira 3 de vida dele (não mata
    de uma vez, para não pular a luta do capítulo). Nas fases
    especiais, destrói os obstáculos que estão na tela. */
-function toggleTide(){ /* v40: Sino da Maré — o mar obedece à guardiã */
- if(state!=='play'||!L||player.dead||tide.cd>0)return;
- if(L.special){toast('🔔 Na travessia especial, o veículo manda no ritmo!');return;}
- tide.refY=tideGroundRefY(player.x+player.w/2); /* v78: ao tocar, a água sobe até os pés onde ela estiver */
- tide.high=!tide.high;tide.target=tide.high?1:0;tide.cd=.55;audio();sfx(tide.high?'tideUp':'tideDown');
- shake=Math.max(shake,2.5);
- /* v52: onda visível varrendo a tela + respingos na superfície,
-    para o jogador VER a maré responder na hora, em qualquer fase */
- tideWaveT=1;
- for(let i=0;i<26;i++)particles.push({x:player.x+18+(Math.random()-.5)*90,
-  y:player.y+34+Math.random()*22,vx:(Math.random()-.5)*170,vy:-90-Math.random()*170,
-  life:.8,t:0,color:'rgba(190,240,255,.98)',r:2.8+Math.random()*2.4});
- for(let i=0;i<34;i++)particles.push({x:cam.x+Math.random()*VIEW.w,
-  y:tideSurfaceY()+Math.random()*26,vx:(Math.random()-.5)*90,vy:-60-Math.random()*130,
-  life:.75,t:0,color:'rgba(174,233,255,.95)',r:2.6+Math.random()*2.2});
- {const pc=L.v79&&L.v79.crystals.find(c=>c.tide&&!c.got);
-  const pcOn=pc&&((pc.tide==='high')===tide.high);
-  toast((tide.high?'🔔 MARÉ ALTA · '+tideTrait().name+': jangadas sobem, inimigos boiam!':'🔔 MARÉ BAIXA! Caminho de baixo aberto!')
-   +(pcOn?' 💎 O cristal da maré acendeu — pegue ele!':''),3.2);}
- floater(player.x+18,player.y-30,tide.high?'🌊 MARÉ ALTA':'🏖️ MARÉ BAIXA','#7fdcff');
- burst(player.x+18,player.y+10,'#7fdcff',26,220);updateEnergyBar();updateHud();} /* v71: HUD da maré atualiza na hora */
+function toggleTide(){return false;} /* v80: função subir/descer água removida */
 function useSpecial(){ /* v70: Especial é recompensa do chefe 6 */
  if(state!=='play'||!L||player.dead)return;
  if(!hasPower('special')){toast('🌊 O Especial Onda da Maré é o poder do chefe do capítulo 6!');return;}
@@ -5220,18 +5287,13 @@ function updateBonus(dt){
 }
 
 function updatePlatforms(dt){
- tide.cd=Math.max(0,tide.cd-dt);
- tide.level+=(tide.target-tide.level)*Math.min(1,dt*2.1); /* v52: resposta rápida e visível */
- /* v78: a referência acompanha o terreno sob a Luma (suave, mas
-    rápido o bastante para a água não ficar para trás na encosta) */
- {const refTarget=tideGroundRefY(player.x+player.w/2);
-  tide.refY+=(refTarget-tide.refY)*Math.min(1,dt*7);}
+ tide.level=inWaterChapter()?1:0;tide.target=tide.level;tide.high=inWaterChapter();tide.refY=158; /* v80 */
  tideWaveT=Math.max(0,tideWaveT-dt*.8);
  for(const p of L.plats){
   if(p.move){p.mt+=dt;const off=Math.sin(p.mt*p.move.speed*1.7+p.move.phase)*p.move.amp;
    const nx=p.move.axis==='x'?p.baseX+off:p.baseX, ny=p.move.axis==='y'?p.baseY+off:p.baseY;
    p.dx=nx-p.x;p.dy=ny-p.y;p.x=nx;p.y=ny;}
-  else if(p.raft){const ny=p.baseY-tide.level*(tideTrait().deep||74)+Math.sin(time*1.7+p.x*.012)*3.5; /* v52: jangada sobe 74px, bem visível */
+  else if(p.raft){const ny=p.baseY-(inWaterChapter()?26:0)+Math.sin(time*1.7+p.x*.012)*3.5; /* v52: jangada sobe 74px, bem visível */
    p.dx=0;p.dy=ny-p.y;p.y=ny;}
   if(p.vanish){const cyc=(time+p.vanish.phase)%3.4;p.solid=cyc<2.15;p.vanishWarn=cyc>1.65&&cyc<2.15;}
  }
@@ -5293,7 +5355,7 @@ function update(dt){
   else if(Math.ceil(p.power.t)!==Math.ceil(p.power.t+dt))updateHud();}
  p.crouch=false; /* sem abaixar: seta para baixo removida (v14) */
  const speedBoost=p.power&&p.power.kind==='speed'?1.38:1;
- const maxV=(run?398:300)*speedBoost*(p.slowT>0?.52:1)*(p.transformT>0?1.35:1),acc=p.onGround?2900:1900;
+ const maxV=(run?398:300)*speedBoost*(p.slowT>0?.52:1)*(p.transformT>0?1.35:1)*(inWaterChapter()?.60:1),acc=(p.onGround?2900:1900)*(inWaterChapter()?.55:1);
  if(energy<99){energy=Math.min(99,energy+dt*7.5);updateEnergyBar();} /* barrinha enche sozinha */
  p.focusT=0;
  if(p.dashT>0){p.vx=p.dashVx||p.face*760;p.vy=p.dashVy||0;
@@ -5309,8 +5371,8 @@ function update(dt){
     flutuação no quadro seguinte; e o quadro da braçada era
     calculado por time*velocidade, pulando/voltando quadros. */
  p.swimJumpT=Math.max(0,(p.swimJumpT||0)-dt);
- const inWater=!L.special&&tide.level>.45&&p.y+p.h>surfY+12&&p.y<surfY+560; /* v78: vão fundo em terreno alto continua água até embaixo */
- p.swimming=inWater&&p.swimJumpT<=0;
+ const inWater=!L.special&&inWaterChapter()&&p.y+p.h>surfY+12&&p.y<surfY+560; /* v78: vão fundo em terreno alto continua água até embaixo */
+ p.swimming=inWater&&p.swimJumpT<=0&&(p.springT||0)<=0;
  if(p.swimming){p.gliding=false;p.doubleJump=false;
   const swimUp=keys[' ']||keys['z']||keys['arrowup']||(!save.coop&&keys['w']);
   const swimDown=keys['arrowdown']||(!save.coop&&keys['s']);
@@ -5322,32 +5384,21 @@ function update(dt){
   else{
   /* flutuação com equilíbrio na superfície: cabeça fora = boia,
      fundo = empuxo para cima; segurar PULAR sobe, BAIXO mergulha */
-  const targetVy=swimUp?-238:swimDown?196:
-   (p.y<surfY-4?52:p.y>surfY+36?-92:0);
-  p.vy+=(targetVy-p.vy)*Math.min(1,dt*3.4);
-  p.vy=clamp(p.vy,-300,300);
+  const targetVy=swimUp?-168:swimDown?148:
+   (p.y<surfY-4?40:p.y>surfY+36?-66:0);
+  p.vy+=(targetVy-p.vy)*Math.min(1,dt*2.6);
+  p.vy=clamp(p.vy,-220,220);
   /* arrasto da água e teto de velocidade (nado rápido libera) */
   p.vx*=Math.pow(.42,dt);
-  const swimCap=hasPower('swimfast')&&keys['shift']?520:308;
+  const swimCap=hasPower('swimfast')&&keys['shift']?345:205; /* v80: nado lento, capacete pesado */
   if(Math.abs(p.vx)>swimCap)p.vx+=(Math.sign(p.vx)*swimCap-p.vx)*Math.min(1,dt*5);
-  if(keys['shift']&&hasPower('swimfast')){const sd=(left?-1:right?1:p.face);p.vx+=sd*(save.evo>=4?1500:1050)*dt;p.vx=clamp(p.vx,-520,520);if(Math.random()<dt*18)particles.push({x:p.x+18-p.face*24,y:p.y+16,vx:-p.face*180,vy:-30,life:.45,t:0,color:'rgba(190,235,255,.95)',r:2.8});} /* nadar rápido */
+  if(keys['shift']&&hasPower('swimfast')){const sd=(left?-1:right?1:p.face);p.vx+=sd*(save.evo>=4?950:700)*dt;p.vx=clamp(p.vx,-345,345);if(Math.random()<dt*18)particles.push({x:p.x+18-p.face*24,y:p.y+16,vx:-p.face*180,vy:-30,life:.45,t:0,color:'rgba(190,235,255,.95)',r:2.8});} /* nadar rápido */
   const tr=tideTrait();
   if(tr.current)p.vx+=tr.current*dt;
   if(tr.glow)gainEnergy(dt*9);
   if(tr.gold)for(const sh of L.shells)if(!sh.taken&&Math.hypot(sh.x-(p.x+18),sh.y-(p.y+24))<240){sh.x+=(p.x+18-sh.x)*dt*2.4;sh.y+=(p.y+24-sh.y)*dt*2.4;}
-  /* fôlego só gasta com a cabeça submersa; na superfície recupera */
-  const breathMax=tr.breath||7;
-  if(p.y>surfY+16)p.breath=(p.breath===undefined?breathMax:p.breath)-dt;
-  else p.breath=Math.min(breathMax,(p.breath===undefined?breathMax:p.breath)+dt*3.2);
-  /* braçada acumulada: quadro nunca pula nem volta */
-  const strokeHz=2.6+Math.min(4.6,Math.abs(p.vx)/72)+Math.abs(p.vy)/190;
-  p.swimAnim=(p.swimAnim||0)+dt*strokeHz;
-  if(Math.random()<dt*10)particles.push({x:p.x+18+(Math.random()-.5)*30,y:p.y+6,vx:0,vy:-70,life:.6,t:0,color:'rgba(190,235,255,.9)',r:2.6});
-  p.breathWarnT=Math.max(0,(p.breathWarnT||0)-dt);
-  if(p.breath<2.2&&p.y>surfY+16&&p.breathWarnT<=0){p.breathWarnT=2.4;
-   toast('🫧 Fôlego acabando — suba para respirar!');}
-  if(p.breath<=0){p.breath=breathMax;hazardHit();return;}}}
- else{p.breath=tideTrait().breath||7;p.vy=Math.min(p.vy+1850*dt,980);}
+  p.breath=999; /* v80: capacete antigo de mergulhadora — ar garantido */}}
+ else{p.breath=999;p.vy=Math.min(p.vy+1850*dt,980);}
  if(p.power&&p.power.kind==='feather'&&!p.onGround&&p.vy>165&&(p.springT||0)<=0)
   p.vy=Math.max(165,p.vy-2400*dt); /* 🪶 Pena Leve: queda lenta */
  if(p.power&&p.power.kind==='invincible'&&Math.random()<dt*30)
@@ -5366,7 +5417,7 @@ function update(dt){
    p.lastSafe={x:p.x,y:p.y};}
  if(p.jbuf>0&&p.coyote>0){
   p.vy=(p.power&&p.power.kind==='feather')?-920:-835;p.coyote=0;p.jbuf=0;p.springT=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
- else if(p.jbuf>0&&p.springT>.25){p.vy=Math.min(p.vy,-1340);p.jbuf=0;sfx('spring');
+ else if(p.jbuf>0&&p.springT>.25){p.vy=Math.min(p.vy,-1560);p.jbuf=0;sfx('spring');
   burst(p.x+18,p.y+p.h,'#ffd94d',12,130);}
  else if(p.jbuf>0&&!p.onGround&&p.wallDir&&hasPower('wall')){p.vy=-800;p.vx=-p.wallDir*380;p.face=-p.wallDir;p.jbuf=0;sfx('jump');v51Voice('jump');
   burst(p.x+18+p.wallDir*18,p.y+30,'#ffffff',10,120);floater(p.x+18,p.y-16,'🧗 pulo na parede!','#aee9ff');}
@@ -5387,9 +5438,9 @@ function update(dt){
  for(const s of L.springs){s.sq=Math.max(0,s.sq-dt*5);
   if(p.x+p.w>s.x&&p.x<s.x+s.w&&p.y+p.h>s.y-6&&p.y+p.h<s.y+34&&p.vy>=0){
    const boost=jumpKey||p.jbuf>0;
-   p.vy=boost?-1360:-1180;p.springT=.6;p.jbuf=0;p.coyote=0;s.sq=1;sfx('spring');
+   p.vy=boost?-1580:-1420; /* v80: trampolim joga para a rota bem alta */p.springT=.6;p.jbuf=0;p.coyote=0;s.sq=1;sfx('spring');
    burst(p.x+18,s.y,'#ffd94d',12,130);
-   if(s.v79route&&!s.v79said){s.v79said=true;floater(s.x+28,s.y-70,'🌀 Rota alta! Siga as conchas ↑','#ffe9a8');}}}
+   if(s.v79route&&!s.v79said){s.v79said=true;floater(s.x+28,s.y-70,'🌀 Siga as conchas: especial no topo ↑','#ffe9a8');}}}
  for(const b of L.blocks)b.bump=Math.max(0,b.bump-dt*4); /* colisão/estrela em collide() */
  if(L.pickup){const pk=L.pickup;pk.t+=dt;pk.y+=pk.vy*dt;pk.vy+=300*dt;if(pk.vy>26)pk.vy=26;
   if(Math.abs(pk.x-(p.x+18))<42&&Math.abs(pk.y-(p.y+24))<52){const kind=pk.kind||'shield';L.pickup=null;
@@ -5420,8 +5471,8 @@ function update(dt){
     floater(it.x,it.y-34,'💎 +energia do especial','#7fd4ff');burst(it.x,it.y,'#7fd4ff',20,200);}}
   else if(Math.abs(it.x-(p.x+18))<46&&Math.abs(it.y-(p.y+24))<56)noveltyCollect(it);}
  const cp=L.checkpoint;
- if(!cp.on&&Math.abs(p.x+18-cp.x)<70&&Math.abs(p.y+p.h-cp.y)<110){cp.on=true;p.hearts=save.maxHearts;sfx('checkpoint');toast('❤️ Corações cheios · retorno marcado aqui');burst(cp.x,cp.y-70,'#7dffb0',26);updateHud();}
- for(const hz of L.hazards){if(tide.level>.45&&p.y+p.h>tideSurfaceY())break; /* espinho submerso não machuca */if(p.x+p.w>hz.x+6&&p.x<hz.x+hz.w-6&&p.y+p.h>hz.y-16&&p.y+p.h<hz.y+26){
+ if(!cp.on&&Math.abs(p.x+18-cp.x)<70&&Math.abs(p.y+p.h-cp.y)<110){cp.on=true;p.hearts=save.maxHearts;p.armorCharges=Math.max(p.armorCharges||0,armorTier());sfx('checkpoint');toast('❤️ Corações cheios · 🛡️ armadura recarregada · retorno marcado aqui');burst(cp.x,cp.y-70,'#7dffb0',26);updateHud();}
+ for(const hz of L.hazards){if(inWaterChapter()&&p.y+p.h>tideSurfaceY())break; /* espinho submerso não machuca */if(p.x+p.w>hz.x+6&&p.x<hz.x+hz.w-6&&p.y+p.h>hz.y-16&&p.y+p.h<hz.y+26){
    if(p.punchT>0&&p.attackDir==='down'){p.vy=-790;p.airDash=false;p.doubleJump=false;gainEnergy(4);sfx('stomp');}
    else hazardHit();}}
  /* v43: círculos verdes de atalho removidos — sem teleporte invisível */
@@ -5522,6 +5573,7 @@ function update(dt){
    bl.popped=true;burst(bl.x,bl.y,bl.col,30,250);startBonus();return;}}
  if(L.bossPhase&&!L.bossActive&&!L.bossDead&&p.x>L.arenaX+130){
   L.bossActive=true;L.boss=mkBoss(levelIdx);bossMusic=true;startMusic(levelIdx);sfx('roar');shake=9;
+  if(armorTier()>0&&player.armorCharges<armorTier()){player.armorCharges=armorTier();floater(player.x+18,player.y-34,'🛡️ Armadura recarregada para o chefe!','#c8d4de');updateHud();} /* v80 */
   $('bossBarWrap').classList.remove('hidden');$('bossName').textContent='⚔️ '+L.boss.name.toUpperCase();
   toast('⚔️ '+L.boss.name+' — '+(LEVELS[levelIdx].bossHint||'ataca de surpresa')+'! Espere ele cansar, pule na cabeça ou dê um soco — e observe as fases!');updateBossBar();}
  if(L.boss&&L.boss.dying)updateBossDying(dt);else if(L.boss&&!L.boss.dead)updateBoss(dt);
@@ -6172,7 +6224,7 @@ function v53WaterFx(sy,x0,x1,surf){
  ctx.strokeStyle='rgba(200,245,255,'+(pr.flash?.14:.22)+')';ctx.lineWidth=2;
  for(let i=0;i<22;i++){
   const x=x0+((i*173+(pr.flash?0:pr.t*26))%(VIEW.w+160));
-  const y=sy+22+((i*61)%118);
+  const y=sy+22+((i*61)%380);
   ctx.beginPath();ctx.ellipse(x,y,20+(i%4)*7,4.6,0,.2,2.9);ctx.stroke();}
  /* brilho/reflexo do sol ou da lua na superfície */
  const rx=cam.x+pr.sunX;
@@ -6182,9 +6234,9 @@ function v53WaterFx(sy,x0,x1,surf){
   const y=surf(x)+7+((i*23)%30);
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+15+(i%4)*8,y);ctx.stroke();}
  /* profundidade: fundo da água mais escuro e azul */
- const dg=ctx.createLinearGradient(0,sy+60,0,sy+215);
+ const dg=ctx.createLinearGradient(0,sy+60,0,sy+560);
  dg.addColorStop(0,'rgba(8,60,120,0)');dg.addColorStop(1,'rgba(6,44,96,.34)');
- ctx.fillStyle=dg;ctx.fillRect(x0,sy+60,x1-x0,118);
+ ctx.fillStyle=dg;ctx.fillRect(x0,sy+60,x1-x0,560);
  ctx.restore();}
 /* sombra de apoio dos objetos do cenário */
 function v53PropShadow(pr2){
@@ -6334,18 +6386,19 @@ function draw(){
  ctx.fillStyle=vignetteGradient(.55,'rgba(5,12,32,.36)');ctx.fillRect(-VIEW.w*.25,-VIEW.h*.25,VIEW.w*1.5,VIEW.h*1.5);
  ctx.restore();
 }
-function drawTideSea(front){ /* v40 mar da Maré Viva · v52 camada da frente visível */
- const sy=tideSurfaceY(),x0=cam.x-60,x1=cam.x+VIEW.w+60;
+function drawTideSea(front){ /* v80: água fixa só no capítulo 9, até o fundo */
+ if(!inWaterChapter())return;
+ const sy=tideSurfaceY(),x0=cam.x-60,x1=cam.x+VIEW.w+60,yBot=Math.max(700,cam.y+VIEW.h+90);
  const amp=front?6.5:5,waveBoost=tideWaveT*15;
  const surf=x=>sy+Math.sin(x*.021+time*2.6)*amp+Math.sin(x*.008-time*1.7)*3.4
   -Math.sin(clamp((x-cam.x)/Math.max(1,VIEW.w),0,1)*Math.PI)*waveBoost;
- const g=ctx.createLinearGradient(0,sy-16,0,sy+210);
+ const g=ctx.createLinearGradient(0,sy-16,0,yBot);
  if(front){g.addColorStop(0,'rgba(96,214,255,.36)');g.addColorStop(.35,'rgba(46,160,230,.34)');
   g.addColorStop(1,'rgba(10,90,160,.58)');}
  else{g.addColorStop(0,'rgba(64,196,255,.55)');g.addColorStop(1,'rgba(10,90,160,.75)');}
- ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x0,sy+215);
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x0,yBot);
  for(let x=x0;x<=x1;x+=22)ctx.lineTo(x,surf(x));
- ctx.lineTo(x1,sy+215);ctx.closePath();ctx.fill();
+ ctx.lineTo(x1,yBot);ctx.closePath();ctx.fill();
  /* espuma da superfície, grossa e brilhante na camada da frente */
  ctx.strokeStyle=front?'rgba(255,255,255,.96)':'rgba(255,255,255,.85)';
  ctx.lineWidth=front?4.4:3;ctx.lineCap='round';ctx.beginPath();
@@ -6358,7 +6411,7 @@ function drawTideSea(front){ /* v40 mar da Maré Viva · v52 camada da frente vi
  if(front)v53WaterFx(sy,x0,x1,surf); /* v53: reflexo/cáusticas/sombra na água */
  ctx.fillStyle='rgba(255,255,255,.8)';
  for(let i=0;i<16;i++){const bx=x0+((i*173+time*42)%(VIEW.w+120));
-  circ(bx,sy+24+((i*47)%110),2+(i%3));}
+  circ(bx,sy+24+((i*47)%430),2+(i%3));}
  /* respingos onde a onda do Sino passa */
  if(front&&tideWaveT>0){ctx.fillStyle='rgba(255,255,255,.9)';
   for(let i=0;i<22;i++){const bx=cam.x+((i*97+time*180)%VIEW.w);
@@ -8776,24 +8829,24 @@ function drawBoss(b){
    poluir a tela nem repetir a mesma coisa em toda fase.
    ============================================================ */
 const V51_CHAPTERS=[
- {trait:'Maré Calma',weather:'sol',day:'amanhecer',amb:'mar'},
- {trait:'Correnteza da Floresta',weather:'folhas',day:'dia',amb:'floresta'},
- {trait:'Maré Luminosa',weather:'vaga-lumes',day:'noite',amb:'caverna'},
- {trait:'Maré da Névoa',weather:'neblina',day:'noite',amb:'castelo'},
- {trait:'Maré do Amanhecer',weather:'sol',day:'amanhecer',amb:'mar'},
+ {trait:'Praia calma',weather:'sol',day:'amanhecer',amb:'mar'},
+ {trait:'Floresta viva',weather:'folhas',day:'dia',amb:'floresta'},
+ {trait:'Caverna luminosa',weather:'vaga-lumes',day:'noite',amb:'caverna'},
+ {trait:'Névoa do castelo',weather:'neblina',day:'noite',amb:'castelo'},
+ {trait:'Amanhecer dourado',weather:'sol',day:'amanhecer',amb:'mar'},
  {trait:'Chuva das Lanternas',weather:'chuva',day:'entardecer',amb:'floresta'},
  {trait:'Poeira Luminosa',weather:'poeira',day:'noite',amb:'caverna'},
  {trait:'Eclipse',weather:'eclipse',day:'noite',amb:'castelo'},
  {trait:'Brilho de Âmbar',weather:'brilho',day:'entardecer',amb:'caverna'},
  {trait:'Tempestade do Vórtex',weather:'tempestade',day:'noite',amb:'castelo'}];
-const V51_SLOT_ID=['rota alta com segredo','correnteza e caminho da água','travessia especial','portão do Sino da Maré','arena do chefe'];
+const V51_SLOT_ID=['rota alta com segredo','trampolim e rota alta','travessia especial','portão do segredo','arena do chefe'];
 function v51Identity(idx,chapter,secret){
  const c=V51_CHAPTERS[clamp(chapter,0,9)];
  return{chapter:chapter+1,trait:secret?'Segredo do Reino':c.trait,
   weather:secret?'brilho':c.weather,day:secret?'noite':c.day,amb:c.amb,
   slot:secret?'tesouro escondido':V51_SLOT_ID[idx%5],
-  water:!secret&&idx%5===1,submerged:idx===41, /* v52: água em todo capítulo */
-  waterName:!secret&&idx%5===1?WATER_PHASES[clamp(chapter,0,9)].name:''};}
+  water:!secret&&chapter===WATER_CHAPTER,submerged:!secret&&chapter===WATER_CHAPTER,
+  waterName:!secret&&chapter===WATER_CHAPTER?LEVELS[idx].name:''};}
 /* geração dos elementos novos da fase (esparsos, sem repetir):
    portão do Sino guardando o segredo atrás da parede quebrável,
    rota alta com cache dourado, correnteza/redemoinho pontuais,
@@ -8808,7 +8861,7 @@ function v51GenPhase(idx,chapter,world,secret,bossPhase,roomX,roomWs,heights,pla
   const gate={x:bw.x-48,y:bw.y,w:34,h:bw.h,open:false,tideMode:mode,v51gate:true};
   gates.push(gate);v.gate=gate;
   for(let i=0;i<5;i++)shells.push({x:bw.x+86+i*44,y:bw.y+bw.h-56-Math.sin(i/4*Math.PI)*38,taken:false,ph:i,golden:true});
-  v.caches.push({x:bw.x+172,y:bw.y+bw.h-96,taken:false,value:40,label:'segredo do Sino'});}
+  v.caches.push({x:bw.x+172,y:bw.y+bw.h-96,taken:false,value:40,label:'segredo atrás do portão'});}
  /* rota alternativa alta: cache dourado fora do caminho principal */
  v.caches.push({x:roomX[1]+430,y:Math.max(96,heights[1]-318),taken:false,value:25,label:'rota alta'});
  for(let i=0;i<3;i++)shells.push({x:roomX[1]+360+i*70,y:Math.max(110,heights[1]-268-Math.sin(i/2*Math.PI)*30),taken:false,ph:i*2,golden:true});
@@ -8818,22 +8871,22 @@ function v51GenPhase(idx,chapter,world,secret,bossPhase,roomX,roomWs,heights,pla
   if(cand.length){const p=cand[Math.floor(cand.length/2)];
    p.living=(id.water||id.submerged||chapter>=7)?'whale':'turtle';v.living.push(p);}}
  /* correnteza pontual (só age nadando, na maré alta) */
- if(idx%2===0&&!bossPhase&&!id.water)v.currents.push({x:roomX[6]+170,w:380,dir:idx%4?1:-1});
- if(idx%5===3)
-  v.whirlpools.push({x:roomX[6]+560,y:512,r:96,dir:idx%2?1:-1});
+ /* v80: correnteza só no capítulo de água (abaixo) */
+ if(id.water&&idx%5===3)
+  v.whirlpools.push({x:roomX[6]+560,y:380,r:96,dir:idx%2?1:-1});
  if(id.water||id.submerged){
   /* v52: experiência de água de verdade em cada capítulo —
      bolhas de ar pelo caminho todo, correnteza em trechos,
      redemoinho, tesouro e conchas debaixo d'água */
   for(let i=0;i<10;i++)v.airBubbles.push({x:roomX[Math.min(7,Math.floor(i*.8))]+300+(i%2)*190,
-   y:498-(i%3)*38,ph:i*1.3,cd:0});
+   y:300-(i%3)*70,ph:i*1.3,cd:0});
   for(const r of[2,4,6])v.currents.push({x:roomX[r]+150,w:430,dir:(r+chapter)%2?1:-1});
   v.whirlpools.push({x:roomX[5]+520,y:512,r:92,dir:chapter%2?1:-1});
   if(chapter>=6)v.whirlpools.push({x:roomX[3]+480,y:512,r:84,dir:chapter%2?-1:1});
-  v.caches.push({x:roomX[5]+300,y:516,taken:false,value:45,
+  v.caches.push({x:roomX[5]+300,y:430,taken:false,value:45,
    label:'tesouro debaixo d\'água'});
   for(let i=0;i<6;i++)shells.push({x:roomX[4]+260+i*64,
-   y:512-Math.sin(i/5*Math.PI)*34,taken:false,ph:i*1.7,golden:true});
+   y:430-Math.sin(i/5*Math.PI)*34,taken:false,ph:i*1.7,golden:true});
   if(id.submerged||chapter===2||chapter===6)
    for(let i=0;i<(id.submerged?9:5);i++)
     v.ruins.push({x:420+i*760,y:460,w:120+(i%3)*46,h:150+(i%4)*52,kind:i%3});}
@@ -8870,7 +8923,7 @@ const V51_OUTFITS={
 const V51_PETS={
  caranguejo:{name:'Caranguejinho',icon:'🦀',price:180,desc:'pega conchas perto de você'},
  vagalume:{name:'Vaga-lume',icon:'✨',price:260,desc:'enche o ESPECIAL aos poucos'},
- tartaruga:{name:'Tartaruguinha',icon:'🐢',price:380,desc:'fôlego de nado maior'}};
+ tartaruga:{name:'Tartaruguinha',icon:'🐢',price:380,desc:'ajuda a nadar no capítulo de água'}};
 const V51_ACH=[
  ['primeira','Primeira fase','termine uma fase',()=>save.stats.finishes>=1],
  ['chefe','Caçadora de chefes','vença um chefe',()=>save.bossHeartChapters.length>=1],
@@ -8925,7 +8978,7 @@ let v51Amb=null,v51AmbKind='',v51ChirpT=2,v51PhotoFlash=0;
 const V51_TUTORIAL=[
  '👋 Tutorial: ande com ◀ ▶ (ou A/D) e pule com PULAR/Espaço.',
  '👊 Toque SOCO (J) para bater de frente e pule na cabeça dos inimigos.',
- '🔔 Toque MARÉ (F) e olhe a água subir até os pés da Luma! Toque de novo para baixar. As jangadas sobem junto!',
+ '🌀 Trampolim joga bem alto: lá em cima sempre tem algo especial esperando!',
  '🏆 Cada chefe derrotado dá um poder novo e +1 coração. Boa aventura!'];
 function v51Voice(kind){if(!AC||muted)return;const t=AC.currentTime;
  const base=kind==='hurt'?520:kind==='talk'?760:kind==='combo'?980:660;
@@ -8968,9 +9021,8 @@ function v51StartLevel(idx){v51Ensure();
  v51P2.active=!!save.coop;v51P2.x=player.x-70;v51P2.y=player.y;v51P2.vx=0;v51P2.vy=0;
  if(save.coop)save.stats.coopPlayed=true;
  if(L&&L.v51){const id=L.v51.identity;
-  if(id.water){tide.high=true;tide.target=1;tide.level=.88;updateEnergyBar();updateHud();
-   const w=WATER_PHASES[clamp(Math.floor(idx/5),0,9)];
-   setTimeout(()=>{if(state==='play')toast(w.icon+' '+w.name+': maré já alta! Nade com PULAR, pegue bolhas de ar 🫧 e o tesouro do fundo ✨');},600);}
+  if(id.water){tide.high=true;tide.target=1;tide.level=1;updateEnergyBar();updateHud();
+   setTimeout(()=>{if(state==='play')toast('🤿 Capítulo de água: capacete antigo de mergulhadora equipado — nade devagar com PULAR/↓, sem pressa de ar.');},600);}
   else if(idx<50&&!(idx===0&&save.tutorial<V51_TUTORIAL.length))setTimeout(()=>{if(state==='play')toast('🧭 '+CHAPTER_NAMES[id.chapter-1]+' · '+id.trait+' · '+id.weather+' de '+id.day+' · '+id.slot);},500);
   v51Ambience(id.amb);}
  if(save.ngPlus&&L){for(const e of L.enemies){e.hp=(e.hp||1)+save.ngPlus;e.vx*=1+.14*save.ngPlus;}}
@@ -9028,7 +9080,7 @@ function v51Update(dt){v51Ensure();const p=player;
  /* tutorial curto na primeira fase */
  if(levelIdx===0&&save.tutorial<V51_TUTORIAL.length){
   const step=save.tutorial;
-  const done=step===0?p.x>420:step===1?save.stats.punches>0:step===2?tide.high:p.x>1050;
+  const done=step===0?p.x>420:step===1?save.stats.punches>0:step===2?p.x>760:p.x>1050;
   if(done){save.tutorial++;persist();
    if(save.tutorial<V51_TUTORIAL.length)tutorialToast(V51_TUTORIAL[save.tutorial]);
    else toast('🎓 Tutorial concluído — boa aventura, Luma!',2.2);}}
@@ -9037,14 +9089,14 @@ function v51Update(dt){v51Ensure();const p=player;
  if(dead>v51DeadSeen){const n=dead-v51DeadSeen;v51DeadSeen=dead;
   save.stats.kills+=n;v51GainXP(n*6);persist();}
  if(p.swimming){save.stats.swims+=dt;
-  if(save.pet==='tartaruga')p.breath=Math.min((tideTrait().breath||7)+3,(p.breath||7)+dt*.45);}
+  if(save.pet==='tartaruga')gainEnergy(dt*2.2);} /* v80: sem fôlego — capacete garante o ar */
  /* portão do Sino da Maré */
  const v=L.v51;
  if(v&&v.gate&&!L.special){const g=v.gate;
-  const want=g.tideMode==='high'?tide.level>.55:tide.level<.35;
+  const want=Math.abs(p.x+18-(g.x+17))<150; /* v80: portão abre chegando perto */
   const inside=p.x+p.w>g.x&&p.x<g.x+g.w&&p.y+p.h>g.y&&p.y<g.y+g.h;
   if(want&&!g.open){g.open=true;sfx('checkpoint');
-   floater(g.x+17,g.y-24,'🔔 Portão da maré aberto!','#7fdcff');}
+   floater(g.x+17,g.y-24,'✨ Portão do segredo aberto!','#7fdcff');}
   else if(!want&&g.open&&!inside)g.open=false;}
  /* caches secretos / rota alta */
  if(v)for(const c of v.caches){if(c.taken)continue;
@@ -9060,7 +9112,7 @@ function v51Update(dt){v51Ensure();const p=player;
    p.vx+=cu.dir*340*dt;
    if(Math.random()<dt*10)particles.push({x:p.x+18-cu.dir*40,y:p.y+10+Math.random()*34,
     vx:cu.dir*260,vy:0,life:.5,t:0,color:'rgba(190,235,255,.9)',r:2.6});}
-  for(const wp of v.whirlpools){const wpY=tideSurfaceY()+60,dx=wp.x-(p.x+18),dy=wpY-(p.y+24),d=Math.hypot(dx,dy); /* v78 */
+  for(const wp of v.whirlpools){const wpY=302,dx=wp.x-(p.x+18),dy=wpY-(p.y+24),d=Math.hypot(dx,dy); /* v78 */
    if(d<wp.r+70&&d>8){p.vx+=(dx/d*210+(-dy/d)*wp.dir*260)*dt;
     p.vy+=(dy/d*150+(dx/d)*wp.dir*200)*dt;
     if(Math.random()<dt*14)particles.push({x:wp.x+(Math.random()-.5)*90,y:wpY+(Math.random()-.5)*50,
@@ -9068,8 +9120,8 @@ function v51Update(dt){v51Ensure();const p=player;
  /* bolhas de ar da fase de água / cidade submersa */
  if(v)for(const b of v.airBubbles){b.cd=Math.max(0,b.cd-dt);
   if(b.cd<=0&&p.swimming&&Math.abs(b.x-(p.x+18))<46&&Math.abs(b.y-(p.y+24))<56){
-   b.cd=4;p.breath=tideTrait().breath||7;sfx('bubble');
-   floater(b.x,b.y-30,'🫧 ar!','#aee9ff');burst(b.x,b.y,'#aee9ff',14,130);}}
+   b.cd=4;gainEnergy(8);sfx('bubble');
+   floater(b.x,b.y-30,'🫧 +energia','#aee9ff');burst(b.x,b.y,'#aee9ff',14,130);}}
  /* chefe secreto / NG+ reforçam o chefe ao nascer */
  if(L.boss&&!L.boss.dead&&!L.boss.v51boost){
   L.boss.v51boost=true;
@@ -9148,11 +9200,11 @@ function v51DrawWorld(){if(!L||L.special||state==='menu')return;const v=L.v51,p=
     rr(g.x+2+i*8,g.y+((i%2)?10:0),6,g.h-((i%2)?10:0),3);ctx.fill();}
    ctx.fillStyle='#ffd94d';circ(g.x+g.w/2,g.y-16,11);
    ctx.font='900 13px sans-serif';ctx.textAlign='center';
-   ctx.fillText(g.tideMode==='high'?'🌊':'🏖️',g.x+g.w/2,g.y-12);
+   ctx.fillText('✨',g.x+g.w/2,g.y-12);
    ctx.restore();
    if(!g.open){ctx.fillStyle='rgba(255,255,255,.92)';
     ctx.font='900 12px "Trebuchet MS",sans-serif';ctx.textAlign='center';
-    ctx.fillText('🔔 '+(g.tideMode==='high'?'maré alta abre':'maré baixa abre'),g.x+g.w/2,g.y-34);}}
+    ctx.fillText('✨ chegue perto para abrir',g.x+g.w/2,g.y-34);}}
   /* plataformas vivas */
   for(const pl of v.living){const cx=pl.x+pl.w/2,cy=pl.y+16,bob=Math.sin(time*2+pl.x*.01)*3;
    /* v53: sombra e espuma da plataforma viva na água */
@@ -9189,10 +9241,10 @@ function v51DrawWorld(){if(!L||L.special||state==='menu')return;const v=L.v51,p=
   /* correnteza e redemoinho */
   for(const cu of v.currents){if(tide.level<.35)continue;
    ctx.strokeStyle='rgba(190,235,255,.55)';ctx.lineWidth=3;ctx.lineCap='round';
-   for(let i=0;i<4;i++){const y=tideSurfaceY()+68+i*22,x=cu.x+((time*90+i*97)%cu.w); /* v78: na água local */
+   for(let i=0;i<4;i++){const y=252+i*36,x=cu.x+((time*90+i*97)%cu.w); /* v80: correnteza no meio da água */
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+cu.dir*44,y);ctx.stroke();}}
   for(const wp of v.whirlpools){if(tide.level<.35)continue;
-   ctx.save();ctx.translate(wp.x,tideSurfaceY()+60);ctx.rotate(time*2.4*wp.dir); /* v78: na água local */
+   ctx.save();ctx.translate(wp.x,302);ctx.rotate(time*2.4*wp.dir); /* v80: redemoinho no meio da água */
    for(let i=0;i<3;i++){ctx.strokeStyle='rgba(174,233,255,'+(.75-i*.18)+')';ctx.lineWidth=4;
     ctx.beginPath();ctx.arc(0,0,22+i*24,i*2.1,i*2.1+3.6);ctx.stroke();}
    ctx.restore();}
