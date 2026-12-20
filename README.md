@@ -422,3 +422,7 @@ Cada fase de plataforma tem perfil de terreno próprio (subida, descida, pico, v
 - A paisagem muda dentro da fase: material do terreno e cenário por trecho, com o fundo emendando suavemente para o cenário do capítulo seguinte na segunda metade.
 - Fases especiais (veículos/coletar conchas) não mudaram de formato.
 - Poderes por chefe, maré, inimigos, chefes animados, caixa de estrela sólida e trampolins livres preservados. Encosta/degrau/vão dimensionados para pulo simples: capítulo 1 não trava sem pulo duplo e nenhum capítulo exige poder futuro no caminho principal.
+
+## Versão 78 — maré sobe até os pés em qualquer altura do terreno
+- Correção do relato de 19/12 ("apertei MARÉ e a água não subiu"): a superfície da maré era fixa (alta em y=452, calibrada para o chão antigo a 460) e, com o terreno contínuo da v77 subindo até y≈210–370, a água parava dezenas de px abaixo dos pés, dentro da terra. Agora a maré é relativa ao terreno onde a Luma está: a alta chega aos pés em qualquer altura e acompanha a encosta; no chão a 460 o comportamento é o mesmo de antes. Nado em vão fundo em terreno alto também corrigido, e correnteza/redemoinho desenhados na água local.
+- Puzzle do poder: anel sempre sobre terreno de verdade (não sobre vão), dica curta embaixo do anel quando a Luma está perto (ex.: "pule e segure PULAR para planar" — o anel alto não pede a MARÉ) e puzzle de nado rápido na superfície da água local (antes y fixo 442, dentro da terra), resolvível passando correndo/nadando rápido na maré alta.

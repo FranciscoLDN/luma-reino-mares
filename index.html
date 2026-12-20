@@ -1250,8 +1250,31 @@ let particles=[],floaters=[],bubbles=[],shots=[];
 /* energia do especial (v16): barra pequena, enche AUTOMATICAMENTE */
 let energy=0,specialFxT=0,specialFxMax=1.7,specialKills=0,areaTitleT=0;
 /* v40 MARÉ VIVA: a identidade da Luma — ela comanda o mar */
-const tide={level:0,target:0,high:false,cd:0};let tideWaveT=0; /* v52: animação da onda ao tocar o Sino */
-function tideSurfaceY(){return 596-tide.level*144;} /* v52: maré alta a 452, ACIMA do chão inicial (460) — antes parava em 486, abaixo do topo do chão, e a água subia escondida atrás da plataforma: 'aperto MARÉ e não acontece nada' */
+const tide={level:0,target:0,high:false,cd:0,refY:460};let tideWaveT=0; /* v52: animação da onda ao tocar o Sino */
+/* v78: a superfície da maré é RELATIVA ao terreno onde a Luma está
+   (refY = altura do chão local). Antes era fixa (baixa 596, alta
+   452, calibrada para o chão antigo a 460); com o terreno contínuo
+   da v77 subindo até y≈210–370, a maré alta parava dezenas de px
+   ABAIXO dos pés, dentro da terra — 'apertei MARÉ e a água não
+   subiu' (Francisco, 19/12). Agora a alta chega 8px acima do chão
+   local em qualquer altura, igual ao comportamento antigo no 460. */
+function tideSurfaceY(){return tide.refY+136-tide.level*144;}
+/* altura do terreno contínuo sob um x (ou da borda mais perto, se
+   for um vão); sem terreno (editor), usa o apoio mais perto */
+function tideGroundRefY(x){
+ if(L&&L.terrain&&L.terrain.length){
+  let best=null,bestD=1e9;
+  for(const t of L.terrain){
+   if(x>=t.x&&x<=t.x+t.w)return clamp(platSurfY(t,x),214,472);
+   const d=x<t.x?t.x-x:x-(t.x+t.w);
+   if(d<bestD){bestD=d;best=platSurfY(t,clamp(x,t.x,t.x+t.w));}}
+  if(best!==null)return clamp(best,214,472);}
+ if(L&&L.plats){let best=null,bestD=1e9;
+  for(const pl of L.plats){if(pl.float||pl.vanish)continue;
+   const cx=clamp(x,pl.x,pl.x+pl.w),d=Math.abs(cx-x)+Math.abs(platSurfY(pl,cx)-(player.y+player.h))*.25;
+   if(d<bestD){bestD=d;best=platSurfY(pl,cx);}}
+  if(best!==null)return clamp(best,214,472);}
+ return 460;}
 /* v40: cada capítulo tem uma maré com personalidade — nada repetido */
 const TIDE_TRAITS=[
  {name:'Maré Calma',desc:'fôlego longo para nadar',breath:11},
@@ -1391,12 +1414,24 @@ function v70PowerPuzzle(){
  const ch=Math.floor(levelIdx/5);
  if(ch<1||levelIdx%5===4)return;
  const pw=BOSS_POWERS[ch-1];if(!pw||!hasPower(pw.key))return;
- const plats=(L.plats||[]).filter(pl=>pl.w>=110&&pl.x>L.length*.38&&pl.x<L.length*.72);
+ /* v78: prefere terreno contínuo (chão de verdade embaixo do
+    anel — antes podia cair sobre um vão) e o puzzle de nado fica
+    na superfície da água local, não mais no y fixo 442, que com o
+    terreno alto da v77 ficava dentro da terra */
+ const all=(L.plats||[]).filter(pl=>pl.w>=110&&pl.x>L.length*.38&&pl.x<L.length*.72);
+ const terr=all.filter(pl=>pl.slope);
+ const plats=terr.length?terr:all;
  if(!plats.length)return;
  const pl=plats[Math.floor(plats.length/2)];
  const high=['double','glide','wall','scarf'].includes(pw.key);
- L.powerPuzzle={x:pl.x+pl.w/2,y:pw.key==='swimfast'?442:platSurfY(pl,pl.x+pl.w/2)-(high?168:84),
-  key:pw.key,icon:pw.icon,done:false,ph:Math.random()*6};}
+ const surf=platSurfY(pl,pl.x+pl.w/2);
+ const hints={double:'pule duas vezes até o anel',glide:'pule e segure PULAR para planar',
+  scarf:'pule e segure PULAR para planar',dodge:'use a ESQUIVA no anel',
+  wall:'pule na parede até o anel',bubble:'acerte o anel com a BOLHA',
+  special:'use o ESPECIAL perto do anel',swimfast:'MARÉ alta: passe correndo/nadando rápido',
+  transform:'use a FORMA no anel',legend:'use a FORMA ou o ESPECIAL no anel'};
+ L.powerPuzzle={x:pl.x+pl.w/2,y:pw.key==='swimfast'?surf-26:surf-(high?168:84),
+  key:pw.key,icon:pw.icon,hint:hints[pw.key]||'',done:false,ph:Math.random()*6};}
 function v70UpdatePuzzle(){
  const pz=L&&L.powerPuzzle;if(!pz||pz.done||state!=='play')return;
  const p=player,near=Math.hypot(p.x+18-pz.x,p.y+24-pz.y)<86;
@@ -1407,7 +1442,7 @@ function v70UpdatePuzzle(){
  else if(pz.key==='wall')ok=near&&!p.onGround;
  else if(pz.key==='bubble')ok=bubbles.some(b=>Math.hypot(b.x-pz.x,b.y-pz.y)<70);
  else if(pz.key==='special')ok=specialFxT>0&&Math.abs(p.x+18-pz.x)<340;
- else if(pz.key==='swimfast')ok=near&&p.swimming&&Math.abs(p.vx)>300;
+ else if(pz.key==='swimfast')ok=near&&tide.high&&Math.abs(p.vx)>300; /* v78: na maré local a água fica no tornozelo no terreno plano — vale correr ou nadar rápido */
  else if(pz.key==='transform')ok=near&&p.transformT>0;
  else if(pz.key==='legend')ok=near&&(p.transformT>0||specialFxT>0);
  if(!ok)return;
@@ -2109,6 +2144,11 @@ function v70DrawPuzzle(){
  ctx.font='900 13px "Trebuchet MS",sans-serif';ctx.fillStyle='#fff';
  ctx.strokeStyle='rgba(8,40,60,.8)';ctx.lineWidth=4;
  ctx.strokeText('puzzle do poder',0,58);ctx.fillText('puzzle do poder',0,58);
+ /* v78: dica curta de como pegar, só quando a Luma está perto —
+    sem isso o anel alto parecia pedir a MARÉ */
+ if(pz.hint&&Math.abs(player.x+18-pz.x)<560){
+  ctx.font='800 12.5px "Trebuchet MS",sans-serif';ctx.fillStyle='#ffe9a8';
+  ctx.strokeText(pz.hint,0,76);ctx.fillText(pz.hint,0,76);}
  ctx.restore();}
 function drawSpecial(W){
  const sp=L.special,p=player,type=sp.type;
@@ -2987,7 +3027,7 @@ function startLevel(idx,spawnBench){deathToken++;
  if(spawnBench&&!L.special&&L.checkpoint.on){player.x=L.checkpoint.x;player.y=L.checkpoint.y-64;player.lastSafe={x:player.x,y:player.y};}
  areaTitleT=2.8;
  particles=[];floaters=[];bubbles=[];shots=[];bossMusic=false;dialogue=null;nearNpc=null;shake=0;
- energy=clamp(energy,0,essenceCap());specialFxT=0;specialKills=0;tide.level=0;tide.target=0;tide.high=false;tide.cd=0;player.breath=7;player.swimming=false;player.swimAnim=0;player.swimJumpT=0;player.breathWarnT=0;updateEnergyBar();updateGlideBar();
+ energy=clamp(energy,0,essenceCap());specialFxT=0;specialKills=0;tide.level=0;tide.target=0;tide.high=false;tide.cd=0;tide.refY=tideGroundRefY(player.x+player.w/2);player.breath=7;player.swimming=false;player.swimAnim=0;player.swimJumpT=0;player.breathWarnT=0;updateEnergyBar();updateGlideBar();
  document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');
  state='play';lumaPose='none';lumaRot=0;snapCamToPlayer(); /* v33: já nasce com a câmera nela */
  $('menu').classList.add('hidden');$('how').classList.add('hidden');$('endOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
@@ -4449,6 +4489,7 @@ $('btnResetSave').onclick=()=>{
 function toggleTide(){ /* v40: Sino da Maré — o mar obedece à guardiã */
  if(state!=='play'||!L||player.dead||tide.cd>0)return;
  if(L.special){toast('🔔 Na travessia especial, o veículo manda no ritmo!');return;}
+ tide.refY=tideGroundRefY(player.x+player.w/2); /* v78: ao tocar, a água sobe até os pés onde ela estiver */
  tide.high=!tide.high;tide.target=tide.high?1:0;tide.cd=.55;audio();sfx(tide.high?'tideUp':'tideDown');
  shake=Math.max(shake,2.5);
  /* v52: onda visível varrendo a tela + respingos na superfície,
@@ -4968,6 +5009,10 @@ function updateBonus(dt){
 function updatePlatforms(dt){
  tide.cd=Math.max(0,tide.cd-dt);
  tide.level+=(tide.target-tide.level)*Math.min(1,dt*2.1); /* v52: resposta rápida e visível */
+ /* v78: a referência acompanha o terreno sob a Luma (suave, mas
+    rápido o bastante para a água não ficar para trás na encosta) */
+ {const refTarget=tideGroundRefY(player.x+player.w/2);
+  tide.refY+=(refTarget-tide.refY)*Math.min(1,dt*7);}
  tideWaveT=Math.max(0,tideWaveT-dt*.8);
  for(const p of L.plats){
   if(p.move){p.mt+=dt;const off=Math.sin(p.mt*p.move.speed*1.7+p.move.phase)*p.move.amp;
@@ -5051,7 +5096,7 @@ function update(dt){
     flutuação no quadro seguinte; e o quadro da braçada era
     calculado por time*velocidade, pulando/voltando quadros. */
  p.swimJumpT=Math.max(0,(p.swimJumpT||0)-dt);
- const inWater=!L.special&&tide.level>.45&&p.y+p.h>surfY+12&&p.y<surfY+300;
+ const inWater=!L.special&&tide.level>.45&&p.y+p.h>surfY+12&&p.y<surfY+560; /* v78: vão fundo em terreno alto continua água até embaixo */
  p.swimming=inWater&&p.swimJumpT<=0;
  if(p.swimming){p.gliding=false;p.doubleJump=false;
   const swimUp=keys[' ']||keys['z']||keys['arrowup']||(!save.coop&&keys['w']);
@@ -8800,10 +8845,10 @@ function v51Update(dt){v51Ensure();const p=player;
    p.vx+=cu.dir*340*dt;
    if(Math.random()<dt*10)particles.push({x:p.x+18-cu.dir*40,y:p.y+10+Math.random()*34,
     vx:cu.dir*260,vy:0,life:.5,t:0,color:'rgba(190,235,255,.9)',r:2.6});}
-  for(const wp of v.whirlpools){const dx=wp.x-(p.x+18),dy=wp.y-(p.y+24),d=Math.hypot(dx,dy);
+  for(const wp of v.whirlpools){const wpY=tideSurfaceY()+60,dx=wp.x-(p.x+18),dy=wpY-(p.y+24),d=Math.hypot(dx,dy); /* v78 */
    if(d<wp.r+70&&d>8){p.vx+=(dx/d*210+(-dy/d)*wp.dir*260)*dt;
     p.vy+=(dy/d*150+(dx/d)*wp.dir*200)*dt;
-    if(Math.random()<dt*14)particles.push({x:wp.x+(Math.random()-.5)*90,y:wp.y+(Math.random()-.5)*50,
+    if(Math.random()<dt*14)particles.push({x:wp.x+(Math.random()-.5)*90,y:wpY+(Math.random()-.5)*50,
      vx:-wp.dir*120,vy:-40,life:.45,t:0,color:'rgba(174,233,255,.95)',r:2.8});}}}
  /* bolhas de ar da fase de água / cidade submersa */
  if(v)for(const b of v.airBubbles){b.cd=Math.max(0,b.cd-dt);
@@ -8929,10 +8974,10 @@ function v51DrawWorld(){if(!L||L.special||state==='menu')return;const v=L.v51,p=
   /* correnteza e redemoinho */
   for(const cu of v.currents){if(tide.level<.35)continue;
    ctx.strokeStyle='rgba(190,235,255,.55)';ctx.lineWidth=3;ctx.lineCap='round';
-   for(let i=0;i<4;i++){const y=520+i*22,x=cu.x+((time*90+i*97)%cu.w);
+   for(let i=0;i<4;i++){const y=tideSurfaceY()+68+i*22,x=cu.x+((time*90+i*97)%cu.w); /* v78: na água local */
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+cu.dir*44,y);ctx.stroke();}}
   for(const wp of v.whirlpools){if(tide.level<.35)continue;
-   ctx.save();ctx.translate(wp.x,wp.y);ctx.rotate(time*2.4*wp.dir);
+   ctx.save();ctx.translate(wp.x,tideSurfaceY()+60);ctx.rotate(time*2.4*wp.dir); /* v78: na água local */
    for(let i=0;i<3;i++){ctx.strokeStyle='rgba(174,233,255,'+(.75-i*.18)+')';ctx.lineWidth=4;
     ctx.beginPath();ctx.arc(0,0,22+i*24,i*2.1,i*2.1+3.6);ctx.stroke();}
    ctx.restore();}
@@ -9174,7 +9219,7 @@ function v51PlayEditor(){const ed=v51EditorData();v51Ensure();
   invuln:0,shield:false,dead:false,power:null,gliding:false,glideStamina:100,transformT:0,
   lastSafe:{x:80,y:396}});
  particles=[];floaters=[];bubbles=[];shots=[];bonus=null;dialogue=null;nearNpc=null;shake=0;
- tide.level=0;tide.target=0;tide.high=false;energy=clamp(energy,0,99);
+ tide.level=0;tide.target=0;tide.high=false;tide.refY=460;energy=clamp(energy,0,99);
  save.stats.editorPlayed=true;persist();v51CheckAch();
  $('v51Ov').classList.add('hidden');$('menu').classList.add('hidden');
  $('hud').classList.remove('hidden');$('stageLabel').classList.remove('hidden');
@@ -9330,7 +9375,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');n
 window.__LUMA__={hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},toggleFullscreen,fsActive,loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
- hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,padUiFocus:padUiFocusInfo,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
+ hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideGroundRefY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,padUiFocus:padUiFocusInfo,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
 </script>
 </body>
 </html>
