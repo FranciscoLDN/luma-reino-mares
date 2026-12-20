@@ -1,4 +1,13 @@
-# Luma e o Reino das Marés — Versão 75 (chefes de marionete: braços, cabeça e expressões) · JWJ Produções
+# Luma e o Reino das Marés — Versão 79 (trampolim com destino, puzzle, amigos e maré com função) · JWJ Produções
+
+> **Versão 79 — tudo com função** (Francisco rejogando: trampolins não levavam a nada, amigos sempre mesma conversa e só moedas, puzzles sem sentido, água subia/descia sem mudar o jogo).
+> - 🌀 **Trampolim com destino**: placa "rota alta", plataformas no céu com conchas, recompensa (coração/energia/escudo/conchas) e o cristal alto do puzzle.
+> - 💎 **Puzzle claro da fase**: objetivo no HUD e ao entrar; acender 3 cristais da maré (caminho, rota alta do trampolim, cristal que só acende na maré certa 🌊/🏖️) abre a ponte do tesouro com conchas e coração.
+> - 💬 **Amigos de verdade**: conversa muda por capítulo, maré do momento e estado da Luma; cada amigo ajuda diferente (coração, energia, escudo, 25 conchas, mapa do segredo com seta, fôlego+proteção) — não é só moeda.
+> - 🌊 **Maré muda o caminho**: jangadas garantidas sobem 74px e viram ponte, inimigos do chão boiam lentos na maré alta, correnteza empurra nadando, cristal/portão só abrem na maré certa.
+> - 🎯 **Objetivo claro + mapa com o que falta**: cada fase mostra objetivo; mapa mostra por fase 💎 cristais/3, 💬 amigos/2 e ✨ segredo. Segredos ganham placa visível ao chegar perto. Chefe ensina o poder (nome, como usar e treino no anel da fase seguinte). Inimigos diferentes em cada um dos 10 capítulos.
+> - Cache `luma-reino-mares-v79-trampolim-puzzle-mare`. Inclui v78 (maré no terreno).
+>
 
 > **Versão 75 — chefes de marionete** (Francisco jogando contra o Capitão Tubarão: "parece uma estatua, quando é atingido so pisca, mais nao faz nenhuma reacao, quando joga poder a mao nao mexe" — a v74 só transformava a imagem inteira).
 > - 🧵 **Partes de verdade**: cada chefe 3D foi fatiado em corpo, cabeça e braços/asas/tentáculos (`boss-*-base/head/armL/armR.webp`), com o fundo atrás dos membros preenchido e desvanecido — os membros giram no ombro sem deixar borrão.
