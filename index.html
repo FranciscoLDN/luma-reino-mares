@@ -483,6 +483,26 @@
     .menuCrystal{display:none}
     #menu #saveInfo{white-space:normal}
   }
+  /* v85: botão de mergulhar — só no capítulo de água, grande no
+     canto esquerdo acima das setas (centro livre). Antes descer só
+     existia no teclado (↓/S): no celular a Luma boiava na
+     superfície sem jeito de mergulhar (Francisco no aparelho). */
+  #tDive{display:none;position:absolute;z-index:7;
+    left:calc(10px + env(safe-area-inset-left));
+    bottom:calc(118px + env(safe-area-inset-bottom));
+    width:118px;height:64px;border-radius:999px;
+    background:linear-gradient(180deg,rgba(53,182,255,.62),rgba(20,121,201,.62));
+    border:3px solid rgba(174,233,255,.85);font-size:15px;
+    box-shadow:0 0 14px rgba(77,216,255,.45)}
+  body.water-chapter.playing #tDive{display:flex}
+  #tDive.dim{opacity:.25} /* v85: Luma atrás do botão = botão apaga, toque continua */
+  @media (orientation:portrait){
+    #tDive{left:calc(8px + env(safe-area-inset-left));
+      bottom:calc(106px + env(safe-area-inset-bottom));
+      width:112px;height:60px;font-size:14px}}
+  @media (orientation:landscape) and (max-height:420px){
+    #tDive{bottom:calc(112px + env(safe-area-inset-bottom));
+      width:112px;height:58px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -518,8 +538,8 @@
   <div class="tgroup move">
     <button type="button" class="tbtn arrow" id="tLeft" aria-label="Esquerda">◀</button>
     <button type="button" class="tbtn arrow" id="tRight" aria-label="Direita">▶</button>
-    
   </div>
+  <button type="button" class="tbtn" id="tDive" aria-label="Mergulhar">▼ MERGULHAR</button>
   <div class="tgroup actions">
     <button type="button" class="tbtn small" id="tSpecial">🌊 ESPECIAL</button>
     <button type="button" class="tbtn small" id="tPunch">👊 SOCO</button>
@@ -585,7 +605,7 @@
     <p class="how">
       🎯 <b>Aventura:</b> 10 capítulos fortes × 5 fases (<b>1 especial</b> de veículo por capítulo — menos no capítulo 9, que é todo de água). Recupere os Cristais e vença o chefe de cada capítulo.<br>
       🦊❤️ <b>Vidas e corações:</b> <b>5 vidas</b> e <b>5 corações</b>. Dano, espinho e queda tiram <b>1 coração</b>; perder todos custa <b>1 vida</b> e volta ao checkpoint do meio da fase. Chefe vencido = <b>+1 coração</b> · 100 💛 ou 100 🐚 = <b>+1 vida</b>.<br>
-      🤿 <b>Capítulo de água:</b> só o <b>capítulo 9, Cidade Submersa de Âmbar</b>, é todo debaixo d'água — as 5 fases nadando <b>devagar</b> com <b>capacete de mergulhadora antiga</b> (ar garantido, sem pressa). <b>PULAR</b> nada para cima, <b>↓</b> mergulha. Nos outros capítulos <b>não há botão de maré</b> nem água subindo/descendo.<br>
+      🤿 <b>Capítulo de água:</b> só o <b>capítulo 9, Cidade Submersa de Âmbar</b>, é todo debaixo d'água — as 5 fases nadando <b>devagar</b> com <b>capacete de mergulhadora antiga</b> (ar garantido, sem pressa). <b>▲ SUBIR</b> nada para cima, <b>▼ MERGULHAR</b> desce (no PC: Espaço sobe, <b>↓</b> mergulha; no controle: analógico/setas ↑ ↓). Soltando os dois ela fica na profundidade, nadando para os lados em qualquer altura. Nos outros capítulos <b>não há botão de maré</b> nem água subindo/descendo.<br>
       🌀 <b>Trampolim:</b> joga bem alto e <b>aumenta a altura da fase</b> — seguindo as conchas, <b>no topo do obstáculo sempre tem algo especial</b> (poder ⭐, coração, escudo ou energia) e, na primeira rota, o cristal alto do puzzle. Segure <b>PULAR</b> no trampolim para voar ainda mais alto.<br>
       🛡️ <b>Armadura:</b> encaixada no corpo da Luma, <b>absorve o dano sem perder coração — inclusive contra chefe</b>. As cargas recarregam no checkpoint do meio da fase e ao entrar na arena do chefe.<br>
       🧣 <b>Planar/flutuar</b> (poder do chefe do capítulo 2): no ar, segure <b>PULAR</b> para abrir o echarpe e planar guiando com ◀ ▶. A <b>barrinha azul 🧣</b> embaixo da do especial mostra o fôlego do echarpe: ela gasta flutuando e recarrega pousando no chão.<br>
@@ -766,6 +786,11 @@
    v53: luz, sombra e textura nas fases — luz direcional por
    capítulo/clima, sombras projetadas, texturas por material,
    reflexo/cáusticas na água, sem escurecer nem poluir.
+   v85: nado em profundidade — botão ▼ MERGULHAR no celular
+   (só cap. de água; PULAR vira ▲ SUBIR), controle desce/sobe
+   com analógico/setas, flutuação neutra embaixo (soltando os
+   dois ela fica na profundidade), nasce boiando na superfície
+   e o echarpe não abre debaixo d'água.
    v83: finais com jornada — arte nova do slide 5 (nascer do sol
    no farol, sem texto de capa), paisagem em cover com foco e
    menos reserva, uma faixa só nos slides, PULAR com trava de
@@ -1032,7 +1057,7 @@ for(let ch=0;ch<10;ch++){
  const mkNormal=(slot,layoutOff)=>{const idx=ch*5+slot;
   if(ch===WATER_CHAPTER){const w=WATER_PHASES[slot];
    return{name:w.name,icon:w.icon,water:true,
-    mech:w.desc+' · 🤿 capacete antigo: ar sem pressa · PULAR nada para cima, ↓ mergulha, tudo mais lento na água · inimigo: '+speciesFor(idx).name,
+    mech:w.desc+' · 🤿 capacete antigo: ar sem pressa · ▲ SUBIR nada para cima, ▼ MERGULHAR desce, tudo mais lento na água · inimigo: '+speciesFor(idx).name,
     boss:null,kind:null,special:null,layout:layoutOff,variant:idx};}
   return{name:PHASE_PLACES[(ch+slot*7)%20]+' '+PHASE_QUALS[(ch*3+slot*5)%20]+' de '+CHAPTER_NOUNS[src],
    icon:BASE_LEVELS[layoutOff].icon,
@@ -3366,8 +3391,8 @@ function keepPlayerInView(){
  else if(sy>VIEW.h-74)cam.y=p.y-(VIEW.h-74);}
 function startLevel(idx,spawnBench){deathToken++;
  levelIdx=idx;L=genLevel(idx);save.lastLevel=idx;persist();bossZoom=1;applyBossZoom(); /* v84 */
- player.punchT=0;player.punchCd=0;player.armorCharges=armorTier();Object.assign(player,{x:L.special?90:80,y:L.special?L.special.startY:L.plats[0].y-64,w:36,h:50,slowT:0,vx:0,vy:0,face:1,hearts:save.maxHearts,shells:0,invuln:0,springT:0,jbuf:0,coyote:0,shield:false,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false,gliding:false,glideT:0,glideStamina:100,glideLock:false,seated:false,dashT:0,dashCd:0,airDash:false,wallDir:0,focusT:0,lastSafe:{x:80,y:L.plats[0].y-64}});bonus=null;
- if(spawnBench&&!L.special&&L.checkpoint.on){player.x=L.checkpoint.x;player.y=L.checkpoint.y-64;player.lastSafe={x:player.x,y:player.y};}
+ player.punchT=0;player.punchCd=0;player.armorCharges=armorTier();Object.assign(player,{x:L.special?90:80,y:L.special?L.special.startY:(L.waterChapter?132:L.plats[0].y-64), /* v85: na água nasce boiando na superfície */w:36,h:50,slowT:0,vx:0,vy:0,face:1,hearts:save.maxHearts,shells:0,invuln:0,springT:0,jbuf:0,coyote:0,shield:false,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false,gliding:false,glideT:0,glideStamina:100,glideLock:false,seated:false,dashT:0,dashCd:0,airDash:false,wallDir:0,focusT:0,lastSafe:{x:80,y:L.plats[0].y-64}});bonus=null;
+ if(spawnBench&&!L.special&&L.checkpoint.on){player.x=L.checkpoint.x;player.y=L.waterChapter?132:L.checkpoint.y-64;player.lastSafe={x:player.x,y:player.y};}
  areaTitleT=2.8;
  particles=[];floaters=[];bubbles=[];shots=[];impactRings=[];hitStopT=0;camLook=0;bossMusic=false;dialogue=null;nearNpc=null;shake=0;
  energy=clamp(energy,0,essenceCap());specialFxT=0;specialKills=0;const _wc=isWaterLevelIdx(idx);tide.level=_wc?1:0;tide.target=_wc?1:0;tide.high=_wc;tide.cd=0;tide.refY=158;player.breath=999;player.swimming=false;player.swimAnim=0;player.swimJumpT=0;player.breathWarnT=0;updateEnergyBar();updateGlideBar();
@@ -3375,7 +3400,7 @@ function startLevel(idx,spawnBench){deathToken++;
  state='play';lumaPose='none';lumaRot=0;snapCamToPlayer(); /* v33: já nasce com a câmera nela */
  $('menu').classList.add('hidden');$('mapOv').classList.add('hidden');$('how').classList.add('hidden');$('endOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
  $('hud').classList.remove('hidden');$('stageLabel').classList.remove('hidden');
- document.body.classList.add('playing');$('finaleUi').classList.add('hidden');
+ document.body.classList.add('playing');document.body.classList.toggle('water-chapter',_wc);$('tJump').textContent=_wc?'▲ SUBIR':'PULAR'; /* v85 */$('finaleUi').classList.add('hidden');
  $('bossBarWrap').classList.add('hidden');$('bossName').textContent='';
  v70AssistPlatforms();v70PowerPuzzle();v79Start();updatePowerButtons();
  v51StartLevel(idx);updateHud();
@@ -3389,7 +3414,7 @@ function startLevel(idx,spawnBench){deathToken++;
  if(!(idx===0&&save.tutorial<V51_TUTORIAL.length))
   toast(LEVELS[idx].icon+' '+v79Objective()+' · '+LEVELS[idx].mech,4.2);
 }
-function toMenu(){deathToken++;shake=0;state='menu';clearTimeout(tutorialToastTimer);tutorialToastTimer=0;hideToast();v51ToMenu();dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
+function toMenu(){deathToken++;shake=0;state='menu';clearTimeout(tutorialToastTimer);tutorialToastTimer=0;hideToast();v51ToMenu();dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');document.body.classList.remove('water-chapter');$('tJump').textContent='PULAR';$('finaleUi').classList.add('hidden');
  $('hud').classList.add('hidden');$('stageLabel').classList.add('hidden');
  $('pauseOv').classList.add('hidden');$('endOv').classList.add('hidden');$('how').classList.add('hidden');$('mapOv').classList.add('hidden');
  buildMenu();$('menu').classList.remove('hidden');
@@ -4787,7 +4812,7 @@ function pollGamepad(){
  if(!navigator.getGamepads)return;
  const gp=[...navigator.getGamepads()].find(g=>g&&g.connected);
  padConnected=!!gp;
- if(!gp){if(padPrev.length)padPrev=[];padClearFocus();padUiArmed=false;return;}
+ if(!gp){if(padPrev.length)padPrev=[];for(const k in padHeld){if(padHeld[k])keys[k]=false;padHeld[k]=false;}padClearFocus();padUiArmed=false;padConnected=false;return;} /* v85 */
  const btn=i=>!!(gp.buttons[i]&&(gp.buttons[i].pressed||gp.buttons[i].value>.45));
  const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
  const left=btn(14)||ax<-.38,right=btn(15)||ax>.38;
@@ -4852,7 +4877,8 @@ function bindTouch(id,key,action){const el=$(id);if(!el)return;const pointers=ne
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
  el.addEventListener('pointercancel',off);el.addEventListener('contextmenu',e=>e.preventDefault());}
 bindTouch('tLeft','arrowleft');bindTouch('tRight','arrowright');
-bindTouch('tRun','shift');bindTouch('tJump',' ',()=>{if(state==='play'||state==='bonus')player.jbuf=.16 /* v82: buffer de pulo mais generoso */;});
+bindTouch('tRun','shift');
+bindTouch('tDive','arrowdown'); /* v85: mergulhar no celular */bindTouch('tJump',' ',()=>{if(state==='play'||state==='bonus')player.jbuf=.16 /* v82: buffer de pulo mais generoso */;});
 bindTouch('tBubble',null,()=>{if(state==='play'||state==='bonus')shootBubble();});
 bindTouch('tPunch',null,()=>punch());
 bindTouch('tSpecial',null,()=>{if(state==='play')useSpecial();});
@@ -5428,7 +5454,7 @@ function updateGlide(dt,left,right){
  else if(!p.gliding&&!p.glideLock)p.glideStamina=Math.min(100,p.glideStamina+dt*7);
  if(p.glideLock&&p.glideStamina>=55)p.glideLock=false;
  const want=hasPower('glide')&&(keys[' ']||keys['z']||keys['arrowup']||(!save.coop&&keys['w'])) /* v70: planar só depois do chefe 2 */
-   &&!p.onGround&&!p.dead&&p.vy>-130&&(p.springT||0)<=.25&&!p.glideLock&&p.glideStamina>0;
+   &&!p.swimming&&!p.onGround&&!p.dead&&p.vy>-130&&(p.springT||0)<=.25&&!p.glideLock&&p.glideStamina>0; /* v85: nadando, SUBIR é nadar para cima — echarpe não abre debaixo d'água */
  if(want&&!p.gliding){p.gliding=true;p.glideT=0;sfx('glide');
   burst(p.x+18,p.y-6,'#aee9ff',12,120);
   floater(p.x+18,p.y-26,'🧣 planar!','#aee9ff');}
@@ -5602,20 +5628,23 @@ function update(dt){
  const inWater=!L.special&&inWaterChapter()&&p.y+p.h>surfY+12&&p.y<surfY+560; /* v78: vão fundo em terreno alto continua água até embaixo */
  p.swimming=inWater&&p.swimJumpT<=0&&(p.springT||0)<=0;
  if(p.swimming){p.gliding=false;p.doubleJump=false;
-  const swimUp=keys[' ']||keys['z']||keys['arrowup']||(!save.coop&&keys['w']);
-  const swimDown=keys['arrowdown']||(!save.coop&&keys['s']);
+  const swimUp=keys[' ']||keys['z']||keys['arrowup']||keys['aimup']||(!save.coop&&keys['w']);
+  const swimDown=keys['arrowdown']||keys['aimdown']||(!save.coop&&keys['s']); /* v85: botão MERGULHAR (arrowdown) e controle (aimdown) mergulham */
   /* salto para fora da água perto da superfície: durante o salto
      a flutuação não freia a subida */
   if(p.jbuf>0&&p.y+p.h<surfY+88&&!p.onGround){
    p.vy=-800;p.jbuf=0;p.swimJumpT=.34;p.swimming=false;
    sfx('jump');burst(p.x+18,surfY,'#aee9ff',16,180);}
   else{
-  /* flutuação com equilíbrio na superfície: cabeça fora = boia,
-     fundo = empuxo para cima; segurar PULAR sobe, BAIXO mergulha */
-  const targetVy=swimUp?-168:swimDown?148:
-   (p.y<surfY-4?40:p.y>surfY+36?-66:0);
-  p.vy+=(targetVy-p.vy)*Math.min(1,dt*2.6);
-  p.vy=clamp(p.vy,-220,220);
+  /* v85: flutuação NEUTRA em profundidade — soltando SUBIR e
+     MERGULHAR ela fica onde está (antes o empuxo de -66 puxava
+     de volta para a superfície e não dava para nadar embaixo).
+     Perto da superfície boia com a cabeça fora; segurar
+     SUBIR sobe, MERGULHAR desce até o fundo. */
+  const targetVy=swimUp?-185:swimDown?175:
+   (p.y<surfY-4?46:p.y>surfY+40?-10:0);
+  p.vy+=(targetVy-p.vy)*Math.min(1,dt*((swimUp||swimDown)?3.6:2.4));
+  p.vy=clamp(p.vy,-240,240);
   /* arrasto da água e teto de velocidade (nado rápido libera) */
   p.vx*=Math.pow(.42,dt);
   const swimCap=hasPower('swimfast')&&keys['shift']?345:205; /* v80: nado lento, capacete pesado */
@@ -5836,6 +5865,8 @@ function update(dt){
   cam.x=lerp(cam.x,clamp(targetX,0,Math.max(0,L.length-VIEW.w)),1-Math.pow(.0015,dt));
   cam.y=lerp(cam.y,clamp(p.y-VIEW.h*camFrac(),L.minY-190,L.maxY-VIEW.h+270),1-Math.pow(.01,dt));}
  keepPlayerInView(); /* v33: nunca fora da tela */
+ if(inWaterChapter()){const sx=(p.x+18-cam.x)/VIEW.w*VW,sy=(p.y+25-cam.y)/VIEW.h*VH;
+  $('tDive').classList.toggle('dim',sx<150&&sy>VH-230);} /* v85 */
 }
 /* v74: animação de derrota — recua, cai de lado, estrelas girando,
    poeira ao bater no chão e desvanesce; aí o Cristal surge */
@@ -9315,7 +9346,7 @@ function v51StartLevel(idx){v51Ensure();
  if(save.coop)save.stats.coopPlayed=true;
  if(L&&L.v51){const id=L.v51.identity;
   if(id.water){tide.high=true;tide.target=1;tide.level=1;updateEnergyBar();updateHud();
-   setTimeout(()=>{if(state==='play')toast('🤿 Capítulo de água: capacete antigo de mergulhadora equipado — nade devagar com PULAR/↓, sem pressa de ar.');},600);}
+   setTimeout(()=>{if(state==='play')toast('🤿 Capítulo de água: capacete antigo equipado — ▲ SUBIR sobe, ▼ MERGULHAR desce, sem pressa de ar.');},600);}
   else if(idx<50&&!(idx===0&&save.tutorial<V51_TUTORIAL.length))setTimeout(()=>{if(state==='play')toast('🧭 '+CHAPTER_NAMES[id.chapter-1]+' · '+id.trait+' · '+id.weather+' de '+id.day+' · '+id.slot);},500);
   v51Ambience(id.amb);}
  if(save.ngPlus&&L){for(const e of L.enemies){e.hp=(e.hp||1)+save.ngPlus;e.vx*=1+.14*save.ngPlus;}}
