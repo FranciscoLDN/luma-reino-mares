@@ -1,4 +1,9 @@
-# Luma e o Reino das Marés — Versão 83 (finais com jornada e epílogo) · JWJ Produções
+# Luma e o Reino das Marés — Versão 84 (espinhos que machucam e chefe enquadrado) · JWJ Produções
+
+> **Versão 84 — correções do aparelho** (Francisco testando no celular: "há espinhos em cima de plataformas que não causam danos" e "na tela do chefe no celular a parte de cima da tela corta ele e só aparece parte dele").
+> - 🌵 **Espinho visível sempre machuca**: a ponte de madeira sobre espinho de chão saiu — ela ficava 16px acima da base, os espinhos furavam a plataforma no desenho, mas os pés da Luma nunca entravam na zona de dano. Agora espinho de chão se pula por cima (96px, arco de conchas indicando), como era o desenho original. No capítulo 9 de água não nasce mais espinho de chão (submerso ele não machucava). Auditoria nas 54 fases: antes 98 espinhos, 49 deles cobertos pela ponte sem causar dano; agora 89 espinhos, todos causando dano (armadura absorve, escudo protege, invencibilidade breve — padrão do jogo).
+> - 👹 **Chefe inteiro na tela**: na arena, a câmera enquadra a Luma e o chefe inteiro (a arte desenhada é 1,85× a caixa de colisão e a câmera antiga seguia só a Luma — em retrato o chefe ficava quase todo fora pela lateral e, deitado, o topo cortava). O zoom afasta só o necessário enquanto os dois estão longe e volta ao normal fora da arena; o chefe não encolhe nem muda de dificuldade/ataques.
+> - ✅ **Iguais**: menu limpo v81, controle v82, final v83 (slide 5, cartão-jornada, epílogo), 10 capítulos × 5 fases + 4 secretas, 10 chefes/poderes, capítulo 9 de água, salvamento antigo. Sem compressão de imagem/áudio e sem carregamento por partes. Cache `luma-reino-mares-v84-espinhos-chefe-enquadrado`. Inclui a v83.
 
 > **Versão 83 — finais que mostram a jornada** (Francisco autorizou mudar os finais se ficasse melhor; inclui a v82 do controle).
 > - 🌅 **Slide 5 com arte própria**: pintura nova da Luma no alto do farol vendo o sol nascer sobre o mar calmo, sem texto embutido (antes era recorte de capa com "s MARÉS" cortado e sem farol/nascer do sol). Mesma Luma de lenço azul dos slides 1–4.

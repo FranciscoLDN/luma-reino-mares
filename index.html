@@ -801,6 +801,8 @@ let VW=960,VH=540,DPR=1;
    só a nitidez interna cede quando precisa. */
 let qualityStep=0;const QUALITY_STEPS=[1,.85,.7,.55];
 let VIEW={w:960,h:540};
+let VIEWBASE={w:960,h:540},bossZoom=1; /* v84: zoom-out suave só na arena do chefe */
+function applyBossZoom(){VIEW.w=Math.round(VIEWBASE.w*bossZoom);VIEW.h=Math.round(VIEWBASE.h*bossZoom);}
 /* SEM opção de tela (pedido do Francisco): a tela acompanha o celular
    automaticamente pela rotação/bússola do aparelho — em pé fica em pé,
    deitado fica larga. Vários sinais + conferência periódica, porque o
@@ -818,13 +820,14 @@ function resize(){
  effectiveVertical=devicePortrait;
  document.body.classList.toggle('force-vertical',effectiveVertical);
  document.body.classList.toggle('device-portrait',devicePortrait);
- if(effectiveVertical){VIEW.w=520;VIEW.h=Math.round(Math.min(960,Math.max(740,520/Math.max(aspect,.42))));}
+ if(effectiveVertical){VIEWBASE.w=520;VIEWBASE.h=Math.round(Math.min(960,Math.max(740,520/Math.max(aspect,.42))));}
  /* v57: paisagem com câmera mais perto. Antes a altura visível era
     540 unidades numa tela de ~390px: tudo encolhia e a fase parecia
     longe/pequena, com céu demais. Agora são 430 — Luma, plataformas
     e chefe ~26% maiores, sem mudar retrato nem as otimizações v56.
     A largura acompanha a proporção (mín. 760 p/ tablet, máx. 980). */
- else{VIEW.h=430;VIEW.w=Math.round(Math.max(760,Math.min(980,430*aspect)));}}
+ else{VIEWBASE.h=430;VIEWBASE.w=Math.round(Math.max(760,Math.min(980,430*aspect)));}
+ applyBossZoom();}
 function resizeSoon(){resize();requestAnimationFrame(resize);
  setTimeout(resize,120);setTimeout(resize,400);}
 addEventListener('resize',resizeSoon);
@@ -3123,8 +3126,11 @@ function genLevel(idx){
    const g=findGround(x);
    if(!clearOf(g.x,230))continue;
    foe(n++,g.x,g.y);usedX.push(g.x);}}
- /* espinhos em trechos planos: pula por cima, conchas no arco */
- {const flats=terrain.filter(t=>Math.abs(t.yR-t.yL)<30&&t.w>250&&
+ /* espinhos em trechos planos: pula por cima, conchas no arco.
+    v84: no capitulo de agua nao nasce espinho de chao (submerso ele
+    nao machucava — perigo decorativo, regra do Francisco: espinho
+    visivel sempre machuca ou nao existe). */
+ {const flats=waterPhase?[]:terrain.filter(t=>Math.abs(t.yR-t.yL)<30&&t.w>250&&
     t.x>760&&t.x<arenaX-640);
   let placedSpikes=0;
   for(const t of flats){if(placedSpikes>=3)break;
@@ -3258,12 +3264,16 @@ function genLevel(idx){
    v79.rewards.push({kind:rk[0],icon:rk[1],x:qx+112,y:qy-42,taken:false,ph:i*1.7,specialTop:true});
    if(i===0)v79.crystals.push({x:qx+52,y:qy-(waterPhase?58:96),got:false,ph:1.3,tide:null,route:true});
   });
-  /* jangadas da maré sobre vãos e espinhos: sobem e viram ponte */
+  /* pontes sobre vãos (o espinho do fundo do vão continua real:
+     cair nele machuca). v84: a ponte sobre espinho de chão saiu —
+     ela ficava 16px acima da base, os espinhos furavam a plataforma
+     no desenho mas os pés da Luma nunca entravam na zona de dano
+     ("espinhos em cima de plataformas que não causam danos").
+     Agora espinho de chão se pula por cima, como o arco de
+     conchas já indicava. */
   const bridgeKind=waterPhase?'raft':'wood',bridgeOpts=waterPhase?{}:{raft:false};
   for(const gp of gaps.slice(0,3))
    float(gp.x-16,Math.min(gp.y,gp.landY)-6,gp.w+72,bridgeKind,bridgeOpts);
-  for(const hz of hazards.filter(h=>h.y<540).slice(0,2))
-   float(hz.x-24,hz.y-16,hz.w+64,bridgeKind,bridgeOpts);
   /* pontes garantidas sobre o caminho (jangada só no cap. de água) */
   for(const frac of[.36,.66]){const g=findGround(arenaX*frac);
    float(g.x-80,g.y-14,190,bridgeKind,bridgeOpts);
@@ -3310,9 +3320,28 @@ function mkBoss(idx){
    portal de espelho, entrar/sair do bônus). Antes ela voltava
    para longe e a câmera ia atrás devagar: a Luma ficava fora
    da tela — "ela não aparece" (Cap. 4 Fase 3 e todas as outras). */
+/* v84: enquadramento da arena do chefe (Francisco no aparelho:
+   "a parte de cima da tela corta ele e só aparece parte dele").
+   A arte desenhada do chefe é bem maior que a caixa de colisão
+   (largura = 1,85× a caixa, ancorada nos pés) e a câmera antiga
+   seguia só a Luma: em retrato o chefe ficava quase todo fora
+   pela lateral e, deitado, o topo cortava. Agora a câmera
+   enquadra Luma + chefe inteiro (com placa/estrelas), afastando
+   o zoom só o necessário e voltando ao normal fora da arena.
+   Chefe não encolhe: quem afasta é a câmera, e só enquanto os
+   dois estão longe um do outro. */
+function bossFrameTarget(){
+ if(!L||L.special||!L.bossActive||!L.boss||(L.boss.dead&&!L.boss.dying))return null;
+ const b=L.boss,p=player,bw=b.w*1.85,cx=b.x+b.w/2;
+ const left=Math.min(cx-bw/2-92,p.x-54),right=Math.max(cx+bw/2+92,p.x+p.w+54); /* margem p/ o chefe em movimento nao vazar da tela */
+ const top=Math.min(b.y+b.h+8-bw-52,p.y-34),bottom=Math.max(b.y+b.h+16,470,p.y+p.h+34);
+ const k=clamp(Math.max((right-left)/VIEWBASE.w,(bottom-top)/VIEWBASE.h),1,1.75);
+ return{k,cx:(left+right)/2,cy:(top+bottom)/2};}
 function snapCamToPlayer(){
  const p=player;
  if(!L||L.special){cam.x=Math.max(0,p.x-VIEW.w*.32);cam.y=540-VIEW.h;return;}
+ const bf=bossFrameTarget();
+ if(bf){bossZoom=bf.k;applyBossZoom();cam.x=bf.cx-VIEW.w/2;cam.y=bf.cy-VIEW.h/2;keepPlayerInView();return;}
  camLook=p.face*46; /* v82 */
  let targetX=p.x+p.w/2-VIEW.w/2+camLook;
  if(L.bossActive){const aMin=L.arenaX+20,aMax=Math.max(aMin,L.arenaX+1100-VIEW.w);
@@ -3336,7 +3365,7 @@ function keepPlayerInView(){
  if(sy<24)cam.y=p.y-24;
  else if(sy>VIEW.h-74)cam.y=p.y-(VIEW.h-74);}
 function startLevel(idx,spawnBench){deathToken++;
- levelIdx=idx;L=genLevel(idx);save.lastLevel=idx;persist();
+ levelIdx=idx;L=genLevel(idx);save.lastLevel=idx;persist();bossZoom=1;applyBossZoom(); /* v84 */
  player.punchT=0;player.punchCd=0;player.armorCharges=armorTier();Object.assign(player,{x:L.special?90:80,y:L.special?L.special.startY:L.plats[0].y-64,w:36,h:50,slowT:0,vx:0,vy:0,face:1,hearts:save.maxHearts,shells:0,invuln:0,springT:0,jbuf:0,coyote:0,shield:false,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false,gliding:false,glideT:0,glideStamina:100,glideLock:false,seated:false,dashT:0,dashCd:0,airDash:false,wallDir:0,focusT:0,lastSafe:{x:80,y:L.plats[0].y-64}});bonus=null;
  if(spawnBench&&!L.special&&L.checkpoint.on){player.x=L.checkpoint.x;player.y=L.checkpoint.y-64;player.lastSafe={x:player.x,y:player.y};}
  areaTitleT=2.8;
@@ -5683,7 +5712,7 @@ function update(dt){
   else if(Math.abs(it.x-(p.x+18))<46&&Math.abs(it.y-(p.y+24))<56)noveltyCollect(it);}
  const cp=L.checkpoint;
  if(!cp.on&&Math.abs(p.x+18-cp.x)<70&&Math.abs(p.y+p.h-cp.y)<110){cp.on=true;p.hearts=save.maxHearts;p.armorCharges=Math.max(p.armorCharges||0,armorTier());sfx('checkpoint');toast('❤️ Corações cheios · 🛡️ armadura recarregada · retorno marcado aqui');burst(cp.x,cp.y-70,'#7dffb0',26);updateHud();}
- for(const hz of L.hazards){if(inWaterChapter()&&p.y+p.h>tideSurfaceY())break; /* espinho submerso não machuca */if(p.x+p.w>hz.x+6&&p.x<hz.x+hz.w-6&&p.y+p.h>hz.y-16&&p.y+p.h<hz.y+26){
+ for(const hz of L.hazards){if(/* v84: todo espinho visível machuca, sem exceção */p.x+p.w>hz.x+6&&p.x<hz.x+hz.w-6&&p.y+p.h>hz.y-16&&p.y+p.h<hz.y+26){
    if(p.punchT>0&&p.attackDir==='down'){p.vy=-790;p.airDash=false;p.doubleJump=false;gainEnergy(4);sfx('stomp');}
    else hazardHit();}}
  /* v43: círculos verdes de atalho removidos — sem teleporte invisível */
@@ -5796,11 +5825,16 @@ function update(dt){
     na arena do chefe não antecipa, para não esconder o chefe */
  const lookWant=L.bossActive?0:clamp(p.vx*.30,-(effectiveVertical?118:92),effectiveVertical?118:92)+(Math.abs(p.vx)>40?0:p.face*26);
  camLook+=(lookWant-camLook)*Math.min(1,dt*3.2);
- let targetX=p.x+p.w/2-VIEW.w/2+camLook;
- if(L.bossActive){const aMin=L.arenaX+20,aMax=Math.max(aMin,L.arenaX+1100-VIEW.w);
-  targetX=clamp(p.x+p.w/2-VIEW.w/2,aMin,aMax);}
- cam.x=lerp(cam.x,clamp(targetX,0,Math.max(0,L.length-VIEW.w)),1-Math.pow(.0015,dt));
- cam.y=lerp(cam.y,clamp(p.y-VIEW.h*camFrac(),L.minY-190,L.maxY-VIEW.h+270),1-Math.pow(.01,dt));
+ const bf=bossFrameTarget(); /* v84: arena enquadra Luma + chefe inteiro */
+ if(bf){bossZoom+=(bf.k-bossZoom)*Math.min(1,dt*3.5);
+  if(Math.abs(bf.k-bossZoom)<.002)bossZoom=bf.k;applyBossZoom();
+  cam.x=lerp(cam.x,bf.cx-VIEW.w/2,1-Math.pow(1e-7,dt)); /* v84: persegue o enquadramento sem atraso */
+  cam.y=lerp(cam.y,bf.cy-VIEW.h/2,1-Math.pow(1e-7,dt));}
+ else{if(bossZoom!==1){bossZoom+=(1-bossZoom)*Math.min(1,dt*3.5);
+   if(Math.abs(1-bossZoom)<.002)bossZoom=1;applyBossZoom();}
+  let targetX=p.x+p.w/2-VIEW.w/2+camLook;
+  cam.x=lerp(cam.x,clamp(targetX,0,Math.max(0,L.length-VIEW.w)),1-Math.pow(.0015,dt));
+  cam.y=lerp(cam.y,clamp(p.y-VIEW.h*camFrac(),L.minY-190,L.maxY-VIEW.h+270),1-Math.pow(.01,dt));}
  keepPlayerInView(); /* v33: nunca fora da tela */
 }
 /* v74: animação de derrota — recua, cai de lado, estrelas girando,
@@ -9938,7 +9972,7 @@ L=genLevel(0);buildMenu();$('btnSound').textContent=muted?'🔇':'🔊';tryMenuM
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(!sessionStorage.getItem('lumaSwReload')){sessionStorage.setItem('lumaSwReload','1');location.reload();}}catch(e){}});}catch(e){}} /* v76: versao nova entra sem ficar presa no cache antigo */
 window.__LUMA__={v79Update,v79Draw,v79NearestSecret,v79Objective,v79Extra,CHAPTER_ENEMY_POOL,buildMenu,damageBoss,finishChapterEnd,get save(){return save;},npcLines,startDialogue,endDialogue,advanceDialogue,hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,prevFinale,finaleSkipReady,get finaleKind(){return finaleKind;},get finaleSlides(){return finaleSlides;},journeyHtml,openMapFromEnd,finishSecretBoss,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
- get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
+ get boss(){return L?L.boss:null;},get bossZoom(){return bossZoom;},bossFrameTarget,TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},toggleFullscreen,fsActive,loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideGroundRefY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,padUiFocus:padUiFocusInfo,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get hitStopT(){return hitStopT;},get camLook(){return camLook;},get impactRings(){return impactRings;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
 </script>
