@@ -1,4 +1,15 @@
-# Luma e o Reino das Marés — Versão 82 (controle, impacto do soco e chefe legível) · JWJ Produções
+# Luma e o Reino das Marés — Versão 83 (finais com jornada e epílogo) · JWJ Produções
+
+> **Versão 83 — finais que mostram a jornada** (Francisco autorizou mudar os finais se ficasse melhor; inclui a v82 do controle).
+> - 🌅 **Slide 5 com arte própria**: pintura nova da Luma no alto do farol vendo o sol nascer sobre o mar calmo, sem texto embutido (antes era recorte de capa com "s MARÉS" cortado e sem farol/nascer do sol). Mesma Luma de lenço azul dos slides 1–4.
+> - 🖼️ **Paisagem grande de verdade**: a arte do slide ocupa a largura toda em cover com foco na Luma e menos reserva de texto/botões (antes encolhia para ~184px no centro com fundo desfocado). Texto continua legível embaixo, nos dois sentidos.
+> - 🎵 **Uma faixa só** durante os 5 slides (não reinicia a cada clique), **PULAR com trava de 1,5s** e botão **◀ VOLTAR** para rever o slide anterior (controle: B volta um slide; teclado: ←/→).
+> - 🏆 **Cartão final com a jornada**: fases x/50, secretas x/4, conchas no total, amigos conversados, conquistas e chefes vencidos — não só as conchas da última fase. Botões: **▶ Voltar à fase 1** (mantém fases, poderes e conchas), **🗺️ Mapa**, **🎬 Rever o final**, **🌟 Epílogo** e **Menu**.
+> - 🌟 **Epílogo em 3 slides** (era 1 frase num cartão): amizade/exploradora/companhia/coragem no formato do final, mostrando **por que aquele saiu, com o número real** (ex.: amigos 68, pede 60; coragem mostra amigos x/60 e segredos x/6).
+> - 👑 **Chefe secreto com encerramento próprio**: "Guardião Secreto derrotado!" com recompensa **roupa Guardiã dourada liberada e vestida + 300 🐚 uma vez só** (repetindo, só veste de novo) — sem tela de "Capítulo 9 concluído", sem poder repetido e sem botão de capítulo 10.
+> - 🧹 **Sem promessa de New Game+**: saiu o texto da loja ("paga em dobro") e a conquista visível; ele continua fora do caminho desde a v81.
+> - ✅ **Iguais**: menu limpo v81, controle v82, 10 capítulos × 5 fases + 4 secretas, 10 chefes/poderes, capítulo 9 de água, salvamento antigo. Sem compressão de imagem/áudio e sem carregamento por partes. Cache `luma-reino-mares-v83-finais-jornada-epilogo`. Inclui a v82.
+
 
 > **Versão 82 — sensação de controle** (pedido do Francisco: atualizar a Luma junto do F1, pacote pronto para publicar; inclui a v81 do menu limpo).
 > - 🦊 **Pulo mais gostoso**: buffer de pulo e coyote time um pouco maiores, gravidade por fase do salto (sobe leve segurando, flutua um instante no topo, desce firme), soltar cedo corta o pulo uma vez só e o pouso tem poeira + achatada ancorada nos pés. Altura e progressão iguais — capítulo 1 continua só com pulo normal.

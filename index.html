@@ -127,8 +127,26 @@
   #finaleUi{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;pointer-events:none}
   #finaleBarWrap{flex:1;max-width:520px;margin:0 auto;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:3px}
   #finaleBar{height:10px;width:0;border-radius:999px;background:linear-gradient(90deg,#4de8ff,#ffd94d)}
-  #btnSkipFinale,#btnNextFinale{pointer-events:auto;border:2px solid rgba(255,255,255,.65);color:#fff;font-family:inherit;font-weight:900;font-size:16px;padding:13px 22px;border-radius:999px;cursor:pointer;min-height:50px}
-  #btnSkipFinale{background:rgba(8,40,60,.78)}
+  #btnSkipFinale,#btnNextFinale,#btnPrevFinale{pointer-events:auto;border:2px solid rgba(255,255,255,.65);color:#fff;font-family:inherit;font-weight:900;font-size:16px;padding:13px 22px;border-radius:999px;cursor:pointer;min-height:50px}
+  #btnSkipFinale,#btnPrevFinale{background:rgba(8,40,60,.78)}
+  #btnPrevFinale{padding-inline:16px}
+  #btnSkipFinale:disabled,#btnPrevFinale:disabled{opacity:.35;cursor:default}
+  @media (orientation:portrait){#finaleUi{gap:7px;padding:0 10px}
+    #btnSkipFinale,#btnNextFinale,#btnPrevFinale{font-size:14px;padding:11px 14px;min-height:48px}}
+  /* v83: cartão final com a jornada inteira (não só a última fase) */
+  .journeyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px auto 4px;max-width:480px}
+  .journeyGrid div{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:8px 4px}
+  .journeyGrid b{display:block;font-size:19px;color:#ffd94d}
+  .journeyGrid span{font-size:11.5px;font-weight:800;opacity:.92}
+  #endOv .panel{max-width:560px}
+  @media (orientation:landscape) and (max-height:560px){
+    #endOv .panel{padding:10px 18px}
+    #endOv h1{font-size:25px!important;margin:2px 0 2px}
+    #endOv .sub{margin:2px auto 4px;font-size:13.5px;line-height:1.32}
+    .journeyGrid{margin:6px auto 2px;gap:6px}
+    .journeyGrid div{padding:4px 3px}.journeyGrid b{font-size:15px}
+    .journeyGrid span{font-size:10.5px}
+    #endOv .btn{min-height:38px;padding:6px 15px;margin:3px;font-size:15px}}
   #btnNextFinale{background:linear-gradient(180deg,#3ecf6e,#1f9d4d);box-shadow:0 5px 0 #146c34,0 12px 24px rgba(0,0,0,.35)}
   #btnNextFinale:active{transform:translateY(3px);box-shadow:0 2px 0 #146c34}
   @media (orientation:portrait){
@@ -486,7 +504,7 @@
   <div id="bossName"></div>
 </div>
 <div id="rotate"></div>
-<div id="finaleUi" class="hidden"><button id="btnSkipFinale" class="hidden">PULAR »</button><div id="finaleBarWrap"><div id="finaleBar"></div></div><button id="btnNextFinale" class="hidden">PRÓXIMO ▶</button></div>
+<div id="finaleUi" class="hidden"><button id="btnPrevFinale" class="hidden">◀ VOLTAR</button><button id="btnSkipFinale" class="hidden">PULAR »</button><div id="finaleBarWrap"><div id="finaleBar"></div></div><button id="btnNextFinale" class="hidden">PRÓXIMO ▶</button></div>
 <div id="toast" class="hidden" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastClose" aria-label="Fechar dica do tutorial">×</button></div>
 <button id="talkBtn" class="hidden">💬 FALAR</button>
 <div id="dialogue" class="hidden" role="dialog" aria-label="Conversa legendada em português">
@@ -584,7 +602,7 @@
       💨 <b>Esquiva</b> (chefe do capítulo 3): botão <b>ESQUIVA</b> (tecla <b>L</b>) · 🧗 <b>pulo na parede</b> (chefe do capítulo 4): encoste na parede e pule de novo · 🏊 <b>nado rápido</b> (chefe do capítulo 7): no capítulo 9, nadando, segure <b>CORRER</b> para ir mais rápido.<br>
       🏆 <b>Poderes por chefe:</b> cada chefe derrotado dá <b>+1 coração</b> e um poder novo — 🪽 pulo duplo → 🧣 planar + 🛡️ armadura de penas → 💨 esquiva → 🧗 pulo na parede → 🫧 bolha + 🛡️ armadura reforçada → 🌊 especial → 🏊 nado rápido → ✨ transformação → 🪶 cachecol reforçado → 👑 forma lendária. A armadura (🛡️ no HUD) absorve dano sem perder coração — inclusive do chefe — e aparece encaixada no corpo da Luma.<br>
       💎 <b>Puzzle da fase:</b> acenda os <b>3 cristais</b> — um no caminho, um no <b>topo da rota do trampolim</b> 🌀 e um no fundo/caminho de baixo. Completar abre a ponte do tesouro. O anel do poder é bônus opcional.<br>
-      🌊 <b>Transformação da Maré:</b> poder do chefe do capítulo 8; tecla <b>G</b> com a barrinha quase cheia (60). No menu: 🗺️ mapa das fases, ✨ extras (chefe secreto e final alternativo, depois de terminar a aventura) e ♿ acessibilidade e salvamento.<br>
+      🌊 <b>Transformação da Maré:</b> poder do chefe do capítulo 8; tecla <b>G</b> com a barrinha quase cheia (60). No menu: 🗺️ mapa das fases, ✨ extras (chefe secreto e epílogo, depois de terminar a aventura) e ♿ acessibilidade e salvamento.<br>
       🎮 <b>Controle:</b> analógico/setinhas · A pula/confirma · X soco · <b>LT bolha</b> · B corre/volta · Y especial · LB esquiva/conversa · <b>Start pausa</b>. Na pausa e nos menus, as setinhas/analógico movem o foco amarelo, <b>A confirma</b> e <b>B ou Start volta</b> (na pausa, despausa).<br>
       👋 <b>Tutorial:</b> as dicas da primeira fase são curtas, somem sozinhas em poucos segundos e podem ser fechadas no <b>×</b>. Para rever as instruções, use <b>Como jogar</b> no menu ou na pausa.
     </p>
@@ -748,6 +766,15 @@
    v53: luz, sombra e textura nas fases — luz direcional por
    capítulo/clima, sombras projetadas, texturas por material,
    reflexo/cáusticas na água, sem escurecer nem poluir.
+   v83: finais com jornada — arte nova do slide 5 (nascer do sol
+   no farol, sem texto de capa), paisagem em cover com foco e
+   menos reserva, uma faixa só nos slides, PULAR com trava de
+   1,5s, botão voltar slide, cartão final com a jornada inteira
+   (fases/secretas/conchas/amigos/conquistas/chefes) e botões
+   fase 1/mapa/rever final/epílogo/menu, epílogo em 3 slides
+   mostrando o motivo com número real, chefe secreto com
+   encerramento próprio (roupa dourada equipada + 300 conchas
+   uma vez) e promessa de New Game+ removida da loja/conquista.
    v82: sensacao de controle (buffer/coyote maiores, virada e
    freada com poeira, gravidade do pulo por fase do salto,
    pouso com poeira/achatada), camera antecipando a direcao,
@@ -1338,7 +1365,7 @@ function persist(){save.updatedAt=new Date().toISOString();
  try{localStorage.setItem('luma2d-save',JSON.stringify(save));}catch(e){}}
 /* v27: recompensa por conchas — o total da aventura fica salvo e
    A CADA 100 CONCHAS a Luma ganha +1 vida */
-function addShells(n,x,y){if(!n)return;const gain=n*(save.ngPlus?2:1);const before=Math.floor(save.totalShells/100);player.shells+=gain;save.totalShells+=gain;save.shellBank=(save.shellBank||0)+gain;const crossed=Math.floor(save.totalShells/100)-before;if(crossed>0){save.lives+=crossed;if(typeof floater==='function')floater(player.x+18,player.y-30,'🦊 +'+crossed+' vida (100 🐚)!','#ffd94d');}persist();}
+function addShells(n,x,y){if(!n)return;const gain=n; /* v83: sem multiplicador de New Game+ (fora do caminho desde a v81) */const before=Math.floor(save.totalShells/100);player.shells+=gain;save.totalShells+=gain;save.shellBank=(save.shellBank||0)+gain;const crossed=Math.floor(save.totalShells/100)-before;if(crossed>0){save.lives+=crossed;if(typeof floater==='function')floater(player.x+18,player.y-30,'🦊 +'+crossed+' vida (100 🐚)!','#ffd94d');}persist();}
 /* 5 vidas + 5 corações em todas as dificuldades; a dificuldade muda
    inimigos/chefe, não as vidas */
 const DIFFS={facil:{enemy:.60,bossHp:-3,bossSpd:.80,invuln:2.6,label:'Fácil'},
@@ -1347,6 +1374,7 @@ const DIFFS={facil:{enemy:.60,bossHp:-3,bossSpd:.80,invuln:2.6,label:'Fácil'},
 const diff=()=>DIFFS[save.difficulty]||DIFFS.medio;
 let deathToken=0;
 let state='menu',levelIdx=0,L=null,cam={x:0,y:0},shake=0,time=0,toastT=0,finaleT=0,finaleScene=-1,finaleCollected=0,finaleStart=0,finaleSlide=0,finaleSlideT=0; /* v63: final 3D em 5 slides grandes */
+let finaleSlides=null,finaleKind='main'; /* v83: slides do final ou do epílogo, mesmo formato */
 const keys={};
 const player={x:80,y:380,w:36,h:50,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,springT:0,hearts:5,shells:0,invuln:0,shield:false,anim:0,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false,gliding:false,glideT:0,glideStamina:100,glideLock:false,dashT:0,dashCd:0,airDash:false,wallDir:0,focusT:0,lastSafe:{x:80,y:380},attackDir:'side'};
 let bonus=null; /* fase bônus dos balões */
@@ -3379,6 +3407,7 @@ function levelComplete(){
  if(!save.done.includes(levelIdx))save.done.push(levelIdx);
  if(L&&L.v79)v79SaveExtra({crystals:L.v79.got,puzzle:L.v79.done});
  save.unlocked=Math.max(save.unlocked,Math.min(TOTAL_LEVELS,levelIdx+2));persist();v51LevelComplete();
+ if(L.secretBoss){finishSecretBoss();return;} /* v83: chefe secreto tem encerramento próprio, sem tela de capítulo/poder repetido */
  if(L.bossPhase)startChapterEnd(); /* 10s: vitória sobre o chefe + caminho ao próximo capítulo */
  else startVictory(); /* 7s de animação própria da fase */
 }
@@ -3409,7 +3438,7 @@ function startVictory(){
  particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
  for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
- $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');
+ $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');$('btnPrevFinale').classList.add('hidden');
  $('finaleBar').style.width='0%';
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true});
  lumaPose='run';lumaPoseT=0;lumaRot=0;
@@ -3448,7 +3477,7 @@ function startIntro(next){
  particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
  for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
- $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');
+ $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');$('btnPrevFinale').classList.add('hidden');
  $('finaleBar').style.width='0%';
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true,crouch:false,h:50});
  lumaPose='wave';lumaPoseT=0;lumaRot=0;bossMusic=false;musicIntensity=.55;
@@ -3749,7 +3778,7 @@ function startChapterEnd(){
  particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
  for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
- $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');
+ $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');$('btnPrevFinale').classList.add('hidden');
  $('finaleBar').style.width='0%';
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true,crouch:false,h:50});
  lumaPose='run';lumaPoseT=0;lumaRot=0;bossMusic=false;musicIntensity=1;
@@ -3999,16 +4028,18 @@ function drawChapter(W){
    texto da história embaixo de cada desenho, botões PRÓXIMO/PULAR.
    Entra ao derrotar o Lorde Vórtex na fase final (e pelo botão
    🎬 Animação final do menu, depois de terminar a aventura). */
+/* v83: img = pintura do slide, focusY = onde a Luma fica na arte
+   (o cover da paisagem enquadra por aí, sem cortar o rosto). */
 const FINALE_SLIDES=[
- {world:3,track:9,title:'💎 Os Cristais voltaram!',
+ {world:3,img:0,focusY:.55,sfx:'crystal',title:'💎 Os Cristais voltaram!',
   text:'O tornado do Lorde Vórtex se desfez em pétalas de luz. Um a um, os Cristais da Maré desceram do céu e pousaram nas patinhas da Luma: a aventura tinha valido a pena.'},
- {world:0,track:0,title:'🌊 A maré voltou ao equilíbrio',
+ {world:0,img:1,focusY:.40,title:'🌊 A maré voltou ao equilíbrio',
   text:'Com os Cristais de volta, o mar respirou de novo. A maré subiu devagarinho, beijou a areia da Praia das Conchas e as jangadas voltaram a flutuar como antes.'},
- {world:0,track:3,title:'🗼 O farol acendeu outra vez',
+ {world:0,img:2,focusY:.47,sfx:'crystal',title:'🗼 O farol acendeu outra vez',
   text:'Luma subiu as escadas do farol e colocou cada Cristal no seu lugar. Naquela noite, o feixe de luz girou sobre o Reino inteiro — nenhum barco se perderia mais.'},
- {world:1,track:6,title:'🎉 O Reino inteiro celebrou',
+ {world:1,img:3,focusY:.36,sfx:'bossVictory',title:'🎉 O Reino inteiro celebrou',
   text:'Caranguejos, tartarugas, abelhas e cogumelos fizeram uma festa na praia. Todos os amigos que a Luma fez pelo caminho estavam lá, cantando para a guardiã.'},
- {world:0,track:2,title:'🦊 Luma, a guardiã do Reino das Marés',
+ {world:0,img:4,focusY:.46,title:'🦊 Luma, a guardiã do Reino das Marés',
   text:'Quando o sol nasceu, Luma olhou o mar calmo do alto do farol e sorriu. Enquanto houver maré, haverá uma guardiã cuidando dela. FIM — obrigado por jogar!'}];
 /* v63: artes 3D do final (estilo da capa do Instagram), arquivos
    locais finale-1..5.webp, guardados no cache do PWA. */
@@ -4477,40 +4508,105 @@ function v64EntityFinish(r){
  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,r,r*.92,0,0,6.29);ctx.fill();
  ctx.restore();
 }
+/* v83: final e epílogo usam o mesmo motor de slides. Uma faixa só
+   toca do começo ao fim (não reinicia a cada clique), PULAR tem
+   trava de 1,5s (como história/vitória/capítulo) e dá para voltar
+   um slide. O cartão de saída mostra a jornada inteira. */
+const FINALE_SKIP_LOCK=1.5;
+function finaleSkipReady(){return finaleT>=FINALE_SKIP_LOCK;}
+function finaleSyncButtons(){
+ const skip=$('btnSkipFinale'),prev=$('btnPrevFinale');
+ if(skip)skip.disabled=!finaleSkipReady();
+ if(prev)prev.disabled=finaleSlide<=0;}
 function finaleShowSlide(){
- const sc=FINALE_SLIDES[finaleSlide];finaleSlideT=0;finaleScene=finaleSlide;
+ const slides=finaleSlides||FINALE_SLIDES,sc=slides[finaleSlide];
+ finaleSlideT=0;finaleScene=finaleSlide;
  finaleCollected=(finaleSlide+1)*10;
  if(L)L.world=sc.world;
- $('finaleBar').style.width=((finaleSlide+1)/FINALE_SLIDES.length*100)+'%';
- $('btnNextFinale').textContent=finaleSlide>=FINALE_SLIDES.length-1?'TERMINAR 🏆':'PRÓXIMO ▶';
- startMusic(sc.track);
- if(finaleSlide===0||finaleSlide===2)sfx('crystal');
- if(finaleSlide===3)sfx('bossVictory');
+ $('finaleBar').style.width=((finaleSlide+1)/slides.length*100)+'%';
+ $('btnNextFinale').textContent=finaleSlide>=slides.length-1?'TERMINAR 🏆':'PRÓXIMO ▶';
+ finaleSyncButtons();
+ if(sc.sfx)sfx(sc.sfx);
 }
-function startFinale(){
+function startSlides(kind,slides){
+ finaleKind=kind;finaleSlides=slides;
  shake=0;state='finale';finaleT=0;finaleSlide=0;finaleStart=performance.now();particles=[];floaters=[];hideToast();
  document.body.classList.remove('playing');
- for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
+ for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel','v51Ov'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');
- $('btnSkipFinale').classList.remove('hidden');$('btnNextFinale').classList.remove('hidden');
+ $('btnSkipFinale').classList.remove('hidden');$('btnNextFinale').classList.remove('hidden');$('btnPrevFinale').classList.remove('hidden');
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true,crouch:false,h:50});
  lumaPose='hold';lumaPoseT=0;lumaRot=0;bossMusic=false;musicIntensity=.8;
  if(!L)L=genLevel(0);
- audio();finaleShowSlide();
+ audio();startMusic(2); /* uma faixa só durante todos os slides */
+ finaleShowSlide();
 }
+function startFinale(){startSlides('main',FINALE_SLIDES);}
 function nextFinale(){
  if(state!=='finale')return;
- if(finaleSlide>=FINALE_SLIDES.length-1){finishFinale();return;}
+ const slides=finaleSlides||FINALE_SLIDES;
+ if(finaleSlide>=slides.length-1){finishFinale();return;}
  finaleSlide++;particles=[];finaleShowSlide();
 }
+function prevFinale(){
+ if(state!=='finale'||finaleSlide<=0)return;
+ finaleSlide--;particles=[];finaleShowSlide();
+}
+function journeyHtml(){
+ v51Ensure();
+ const fases=save.done.filter(i=>i<TOTAL_LEVELS).length;
+ const secretas=save.done.filter(i=>i>=TOTAL_LEVELS).length;
+ const amigos=new Set(save.talked).size;
+ const chefes=(save.bossHeartChapters||[]).length;
+ const achIds=new Set(V51_ACH.map(a=>a[0]));
+ const conquistas=save.ach.filter(id=>achIds.has(id)).length;
+ const cell=(v,label)=>'<div><b>'+v+'</b><span>'+label+'</span></div>';
+ return '<div class="journeyGrid">'
+  +cell(fases+'/50','💎 fases')
+  +cell(secretas+'/4','🔮 secretas')
+  +cell(save.totalShells,'🐚 conchas no total')
+  +cell(amigos,'💬 amigos conversados')
+  +cell(conquistas+'/'+V51_ACH.length,'🏆 conquistas')
+  +cell(chefes+'/10','⚔️ chefes vencidos')
+  +'</div>';}
+function openMapFromEnd(){
+ stopMusic();bossMusic=false;state='menu';lumaPose='none';lumaRot=0;
+ document.body.classList.remove('playing');
+ $('finaleUi').classList.add('hidden');$('endOv').classList.add('hidden');
+ $('hud').classList.add('hidden');$('stageLabel').classList.add('hidden');
+ buildMenu();$('menu').classList.remove('hidden');$('mapOv').classList.remove('hidden');}
 function finishFinale(){
  if(state!=='finale')return;
  $('finaleUi').classList.add('hidden');stopMusic();bossMusic=false;
  lumaPose='none';lumaRot=0;
  if(L)L.world=3;
+ if(finaleKind==='epilogue'){
+  endScreen('🌟 Epílogo concluído',
+   'Esse foi o epílogo da sua jornada — o motivo dele está no primeiro slide. A aventura continua salva: fases, poderes e conchas ficam.'+journeyHtml(),
+   [['▶ Voltar à fase 1','',()=>startLevel(0)],['🗺️ Mapa','alt',openMapFromEnd],
+    ['🎬 Rever o final','blue',startFinale],['Menu','blue',toMenu]]);
+  return;}
  endScreen('🏆 O Reino das Marés está salvo!',
-  'Luma derrotou o Lorde Vórtex Supremo, os Cristais voltaram ao farol e a maré subiu de novo. Obrigado por jogar! 🦊🌊'+(player.shells?' 🐚 '+player.shells+' conchas coletadas na última fase.':''),
-  [['Jogar de novo','',()=>startLevel(0)],['🌟 Final alternativo','alt',()=>v51AltFinale()],['Menu','blue',toMenu]]);
+  'Luma derrotou o Lorde Vórtex Supremo, os Cristais voltaram ao farol e a maré subiu de novo. Obrigado por jogar! 🦊🌊'+journeyHtml()
+  +'<br>▶ <b>Voltar à fase 1</b> mantém fases, poderes e conchas — é rejogar, não apagar.',
+  [['▶ Voltar à fase 1','',()=>startLevel(0)],['🗺️ Mapa','alt',openMapFromEnd],
+   ['🎬 Rever o final','blue',startFinale],['🌟 Epílogo','alt',()=>v51AltFinale()],['Menu','blue',toMenu]]);
+}
+/* v83: encerramento próprio do chefe secreto — sem "Capítulo 9
+   concluído", sem poder repetido e sem botão de capítulo 10.
+   A recompensa (roupa dourada + 300 conchas) é uma vez só; quem
+   já tinha, só veste a roupa dourada de novo. */
+function finishSecretBoss(){
+ $('finaleUi').classList.add('hidden');stopMusic();bossMusic=false;
+ document.body.classList.remove('playing');hideToast();
+ for(const id of['hud','stageLabel','talkBtn'])$(id).classList.add('hidden');
+ lumaPose='none';lumaRot=0;
+ const first=!!(L&&L.secretRewardFirst);
+ endScreen('👑 Guardião Secreto derrotado!',
+  'A Luma venceu o <b>Guardião Secreto da Maré</b>, o desafio escondido do Reino! 🦊👑<br><br>'
+  +(first?'🎁 <b>Recompensa:</b> 👑 <b>roupa Guardiã dourada</b> liberada e já vestida + <b>300 🐚</b> (agora são '+save.totalShells+' conchas no total).'
+         :'👑 A recompensa de <b>300 🐚</b> já tinha sido resgatada antes — desta vez a <b>roupa Guardiã dourada</b> só voltou para o corpo da Luma.'),
+  [['🗺️ Mapa','',openMapFromEnd],['👑 Enfrentar de novo','alt',()=>v51SecretBoss()],['Menu','blue',toMenu]]);
 }
 function finaleCrystalPos(i){
  const groundY=VIEW.h-118;
@@ -4535,8 +4631,9 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagN
  if(k==='escape'&&state==='menu'&&!$('mapOv').classList.contains('hidden')){$('mapOv').classList.add('hidden');return;}
  if((k==='p'||k==='escape')&&(state==='play'||state==='pause'||state==='bonus'||state==='dialogue'))togglePause();
  if((k==='enter'||k==='escape')&&state==='intro'&&introT>1.5)finishIntro();
- if(state==='finale'&&(k==='enter'||k===' '))nextFinale();
- if(state==='finale'&&k==='escape')finishFinale();
+ if(state==='finale'&&(k==='enter'||k===' '||k==='arrowright'))nextFinale();
+ if(state==='finale'&&k==='arrowleft')prevFinale();
+ if(state==='finale'&&k==='escape'&&finaleSkipReady())finishFinale();
  if((k==='enter'||k==='escape')&&state==='victory'&&victoryT>1.5)finishVictory();
  if((k==='enter'||k==='escape')&&state==='chapter'&&chapterT>1.5)finishChapterEnd();
  if((k==='e'||k==='enter')&&state==='play'&&nearNpc&&!e.repeat){e.preventDefault();startDialogue(nearNpc);return;}
@@ -4648,8 +4745,10 @@ function padBack(){
  if(root&&root.id==='v51Ov'){v51ClosePanel();return true;}
  if(root&&root.id==='how'){$('btnBack').click();return true;}
  if(state==='pause'){togglePause();return true;}
- if(root&&root.id==='finaleUi'){const b=$('btnSkipFinale');
-  if(b&&!b.classList.contains('hidden')){b.click();return true;}return false;}
+ if(root&&root.id==='finaleUi'){
+  if(state==='finale'&&finaleSlide>0){prevFinale();return true;}
+  const b=$('btnSkipFinale');
+  if(b&&!b.classList.contains('hidden')&&!b.disabled){b.click();return true;}return false;}
  if(state==='dialogue'){endDialogue();return true;}
  return false;}
 function padUiFocusInfo(){return padFocusEl?
@@ -4790,8 +4889,9 @@ $('btnBack').onclick=()=>{$('how').classList.add('hidden');
  if(howReturn==='pause'&&state==='pause')$('pauseOv').classList.remove('hidden');
  else $('menu').classList.remove('hidden');};
 $('btnFinale').onclick=()=>{audio();startFinale();};
-$('btnSkipFinale').onclick=()=>{if(state==='intro'&&introT>1.5)finishIntro();else if(state==='chapter'&&chapterT>1.5)finishChapterEnd();else if(state==='victory'&&victoryT>1.5)finishVictory();else if(state==='finale')finishFinale();};
+$('btnSkipFinale').onclick=()=>{if(state==='intro'&&introT>1.5)finishIntro();else if(state==='chapter'&&chapterT>1.5)finishChapterEnd();else if(state==='victory'&&victoryT>1.5)finishVictory();else if(state==='finale'&&finaleSkipReady())finishFinale();};
 $('btnNextFinale').onclick=()=>{audio();nextFinale();};
+$('btnPrevFinale').onclick=()=>{audio();prevFinale();};
 function buildMenu(){
  const box=$('levels');box.innerHTML='';
  $('btnFinale').classList.toggle('hidden',!save.done.includes(TOTAL_LEVELS-1));
@@ -5406,14 +5506,15 @@ function update(dt){
  if(state==='chapter'){updateChapter(dt);return;}
  if(state==='bonus'){updateBonus(dt);return;}
  if(state==='finale'){
-  finaleT+=dt;finaleSlideT+=dt;
+  finaleT+=dt;finaleSlideT+=dt;finaleSyncButtons(); /* v83: trava do PULAR */
   cam.x=finaleSlide*300+Math.sin(time*.14)*26;cam.y=540-VIEW.h;
   player.anim+=dt*7;player.face=1;player.onGround=true;player.invuln=0;lumaPoseT=finaleSlideT;
-  lumaPose=['hold','wave','point','hold','wave'][finaleSlide];
+  lumaPose=['hold','wave','point','hold','wave'][finaleSlide%5];
+  const lastSlide=finaleSlide>=(finaleSlides||FINALE_SLIDES).length-1;
   if(finaleSlide===3&&Math.random()<dt*3.2)
    burst(VIEW.w*(.1+Math.random()*.8),50+Math.random()*VIEW.h*.34,
     ['#ffd94d','#4de8ff','#ff8aa0','#7dffb0'][Math.floor(Math.random()*4)],22,220);
-  if(finaleSlide===4&&Math.random()<dt*1.6)
+  if(lastSlide&&Math.random()<dt*1.6)
    burst(VIEW.w*(.15+Math.random()*.7),60+Math.random()*VIEW.h*.3,
     ['#ffd94d','#4de8ff','#fff3a6'][Math.floor(Math.random()*3)],16,180);
   return;}
@@ -5750,7 +5851,7 @@ function damageBoss(n){const b=L.boss;if(!b||b.dead||b.invuln>0)return;
    {const pw=powerForChapter(b.chapter);
     b.rewardToast='🏆 Chefe vencido! +1 ❤️'+(pw?' · Ele ensinou '+pw.icon+' '+pw.name+' — pratique no anel da próxima fase!':'')+' 💎 Pegue o Cristal!';}}
   else{player.hearts=Math.min(save.maxHearts,player.hearts+1);
-   b.rewardToast='💎 Pegue o Cristal da Maré! (+1 ❤️)';}
+   b.rewardToast=(L.secretBoss?'👑 Guardião Secreto derrotado! Pegue o Cristal para fechar a arena!':'💎 Pegue o Cristal da Maré! (+1 ❤️)');}
   updateHud();}}
 const BOSS_ATTACKS={
  shark:[['leap','🦈 Salto do tubarão!'],['wave','🌊 Onda gigante!'],['charge','🦈 Investida!'],['tidewall','🦈 Muralha de maré!']],
@@ -7359,29 +7460,30 @@ function drawIntro(W){
    (mesma Luma, cristais, farol, criaturas e paletas dos mundos),
    com o texto da história embaixo e botões PRÓXIMO/PULAR. */
 function drawFinale(W){
- const slide=finaleSlide,sc=FINALE_SLIDES[slide],t=finaleSlideT;
+ const slides=finaleSlides||FINALE_SLIDES;
+ const slide=finaleSlide,sc=slides[slide],t=finaleSlideT;
  const portrait=VIEW.h>VIEW.w;
- const btnReserve=portrait?82:72;
- const textH=portrait?196:132;
+ /* v83: paisagem com menos reserva (texto 132->122, botões 72->64)
+    e arte em cover de ponta a ponta — antes a pintura encolhia
+    para ~184px no centro com fundo desfocado dos lados. */
+ const btnReserve=portrait?82:64;
+ const textH=portrait?196:122;
  const artH=VIEW.h-textH-btnReserve,AW=VIEW.w;
  const fade=Math.min(1,t/.45);
  ctx.fillStyle='#0b2a4a';ctx.fillRect(-30,-30,AW+60,VIEW.h+60);
  /* v63: arte 3D grande (estilo da capa do Instagram) com leve
-    movimento de câmera (zoom/pan) e brilhos por cima. */
- const img=FINALE_IMGS[slide];
+    movimento de câmera (zoom/pan) e brilhos por cima.
+    v83: cover com foco na Luma (focusY de cada slide). */
+ const img=FINALE_IMGS[sc.img??slide];
  ctx.save();rr(8,8,AW-16,artH-8,22);ctx.clip();
  if(img&&img.complete&&img.naturalWidth){
   const zoom=1.05+.035*Math.sin(Math.min(1,t/6)*Math.PI);
   const scale=Math.max(AW/img.naturalWidth,artH/img.naturalHeight)*zoom;
   const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
   const panX=Math.sin(time*.16+slide)*AW*.012,panY=Math.cos(time*.13+slide)*artH*.010;
-  if(portrait){ctx.drawImage(img,(AW-dw)/2+panX,(artH-dh)/2+panY,dw,dh);}
-  else{/* paisagem: fundo desfocado da própria arte + desenho inteiro no centro, sem cortar a Luma */
-   ctx.globalAlpha=.5;ctx.drawImage(img,(AW-dw)/2,(artH-dh)*.34,dw,dh);ctx.globalAlpha=1;
-   ctx.fillStyle='rgba(6,24,48,.45)';ctx.fillRect(0,0,AW,artH);
-   const fh=artH*1.02,fw=img.naturalWidth*fh/img.naturalHeight;
-   ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=24;
-   ctx.drawImage(img,(AW-fw)/2+panX,(artH-fh)/2+panY,fw,fh);ctx.restore();}
+  const focusY=(sc.focusY??.5)*dh;
+  const dy=clamp(artH/2-focusY+panY,artH-dh,0);
+  ctx.drawImage(img,(AW-dw)/2+panX,dy,dw,dh);
  }else{
   const g=ctx.createLinearGradient(0,0,0,artH);
   g.addColorStop(0,'#274b8f');g.addColorStop(1,'#7fd8e8');
@@ -7406,16 +7508,16 @@ function drawFinale(W){
  ctx.fillStyle='rgba(8,40,60,.88)';rr(px,py,pw,ph,20);ctx.fill();
  ctx.strokeStyle='rgba(255,217,77,.75)';ctx.lineWidth=2.4;rr(px,py,pw,ph,20);ctx.stroke();
  ctx.textAlign='center';
- const titleSize=(portrait?27:23)*(sc.title.length>34?.82:1),capSize=portrait?19.5:16.5;
+ const titleSize=(portrait?27:21)*(sc.title.length>34?.82:1),capSize=portrait?19.5:16;
  ctx.fillStyle='#ffd94d';ctx.font='900 '+titleSize+'px "Trebuchet MS",sans-serif';
  ctx.fillText(sc.title,AW/2,py+titleSize+12);
  ctx.fillStyle='#fff';ctx.font='700 '+capSize+'px "Trebuchet MS",sans-serif';
  const lines=wrapIntroText(sc.text,pw-44);
  let ty=py+titleSize+22+capSize;
  for(const line of lines.slice(0,portrait?4:3)){ctx.fillText(line,AW/2,ty);ty+=capSize*1.28;}
- for(let i=0;i<FINALE_SLIDES.length;i++){
+ for(let i=0;i<slides.length;i++){
   ctx.fillStyle=i===slide?'#ffd94d':'rgba(255,255,255,.4)';
-  circ(AW/2+(i-2)*26,py+ph-16,i===slide?7:5);}
+  circ(AW/2+(i-(slides.length-1)/2)*26,py+ph-14,i===slide?7:5);}
  if(fade<1){ctx.fillStyle='rgba(6,18,38,'+(1-fade)+')';ctx.fillRect(-30,-30,AW+60,VIEW.h+60);}
 }
 
@@ -9066,7 +9168,10 @@ function v51Ensure(){
     tem, conquistas, missão, editor e tempos continuam guardados; só
     o efeito ativo desliga: Luma clássica, sem mascote, 1 jogador e
     dificuldade normal das fases. */
- save.coop=false;save.ngPlus=0;save.pet='';save.outfit='classica';
+ save.coop=false;save.ngPlus=0;save.pet='';
+ /* v83: a roupa dourada é recompensa do chefe secreto (não é
+    acessório da loja) — se foi conquistada e está vestida, fica. */
+ save.outfit=(save.secretBoss&&save.outfits.includes('dourada')&&save.outfit==='dourada')?'dourada':'classica';
  save.shellBank=Math.max(0,Math.floor(save.shellBank||0));
  document.body.classList.toggle('v51-big',!!save.settings.big);
  return save;}
@@ -9094,7 +9199,6 @@ const V51_ACH=[
  ['editor','Criadora','jogue uma fase do seu editor',()=>!!save.stats.editorPlayed],
  ['coop','Dupla da maré','jogue em cooperativo',()=>!!save.stats.coopPlayed],
  ['secreto','Chefe secreto','derrote o Guardião Secreto',()=>!!save.secretBoss],
- ['ngplus','New Game+','comece o New Game+',()=>save.ngPlus>=1],
  ['evolucao','Evolução','chegue ao nível 3 de evolução',()=>save.evo>=3],
  ['reino','Salvadora do Reino','termine a aventura',()=>save.done.includes(TOTAL_LEVELS-1)]];
 function v51Ach(id){v51Ensure();if(save.ach.includes(id))return;
@@ -9276,18 +9380,23 @@ function v51Update(dt){v51Ensure();const p=player;
   if(b.cd<=0&&p.swimming&&Math.abs(b.x-(p.x+18))<46&&Math.abs(b.y-(p.y+24))<56){
    b.cd=4;gainEnergy(8);sfx('bubble');
    floater(b.x,b.y-30,'🫧 +energia','#aee9ff');burst(b.x,b.y,'#aee9ff',14,130);}}
- /* chefe secreto / NG+ reforçam o chefe ao nascer */
+ /* chefe secreto reforça o chefe ao nascer */
  if(L.boss&&!L.boss.dead&&!L.boss.v51boost){
   L.boss.v51boost=true;
   if(L.secretBoss){L.boss.hp=Math.round(L.boss.hp*1.9);L.boss.maxHp=L.boss.hp;
    L.boss.name='Guardião Secreto da Maré';L.boss.enraged=true;updateBossBar();
    $('bossName').textContent='👑 GUARDIÃO SECRETO DA MARÉ';
-   toast('👑 Chefe secreto! Vença para ganhar a coroa dourada!');}
-  else if(save.ngPlus){L.boss.hp+=save.ngPlus*3;L.boss.maxHp=L.boss.hp;updateBossBar();}}
- if(L.secretBoss&&L.bossDead&&!save.secretBoss){
-  save.secretBoss=true;if(!save.outfits.includes('dourada'))save.outfits.push('dourada');
-  addShells(300,p.x,p.y);persist();v51CheckAch();
-  toast('👑 Guardião Secreto derrotado! Roupa dourada liberada + 300 🐚');}
+   toast('👑 Chefe secreto! Vença para ganhar a roupa dourada!');}}
+ /* v83: recompensa do chefe secreto uma vez só — roupa dourada
+    liberada E vestida + 300 conchas; repetindo, só veste de novo. */
+ if(L.secretBoss&&L.bossDead&&!L.secretRewardDone){
+  L.secretRewardDone=true;
+  if(!save.secretBoss){save.secretBoss=true;L.secretRewardFirst=true;
+   if(!save.outfits.includes('dourada'))save.outfits.push('dourada');
+   save.outfit='dourada';addShells(300,p.x,p.y);persist();v51CheckAch();
+   toast('👑 Guardião Secreto derrotado! Roupa dourada vestida + 300 🐚');}
+  else{save.outfit='dourada';persist();
+   toast('👑 Guardião Secreto derrotado de novo! Roupa dourada vestida.');}}
  /* mascote acompanha e ajuda */
  if(save.pet){v51Pet.ph+=dt*5;
   const tx=p.x-p.face*54,ty=p.y+6+Math.sin(v51Pet.ph)*7;
@@ -9542,7 +9651,7 @@ function v51Panel(title,html){v51Ensure();
  $('menu').classList.add('hidden');$('v51Ov').classList.remove('hidden');}
 function v51ClosePanel(){$('v51Ov').classList.add('hidden');buildMenu();$('menu').classList.remove('hidden');}
 function v51Shop(){v51Ensure();
- let h='<p class="sub">Saldo: <b>🐚 '+save.shellBank+'</b> conchas (colete nas fases; New Game+ paga em dobro)</p>';
+ let h='<p class="sub">Saldo: <b>🐚 '+save.shellBank+'</b> conchas (colete nas fases)</p>';
  h+='<div class="worldTag">👗 ROUPAS DA LUMA</div><div class="diffRow">';
  for(const k in V51_OUTFITS){const o=V51_OUTFITS[k],own=save.outfits.includes(k);
   h+='<button class="diffBtn'+(save.outfit===k?' sel':'')+'" data-act="outfit" data-k="'+k+'">'+o.icon+' '+o.name+(own?(save.outfit===k?' · usando':' · usar'):' · 🐚'+o.price)+'</button>';}
@@ -9574,8 +9683,8 @@ function v51Extras(){v51Ensure();
  let h='<div class="diffRow">'
   +'<button class="diffBtn'+(save.menuMusic?' sel':'')+'" data-act="menumusic">🎵 Trilha do menu: '+(save.menuMusic?'ligada':'desligada')+'</button>'
   +(finaleDone?'<button class="diffBtn" data-act="secretboss">👑 Chefe secreto</button>'
-   +'<button class="diffBtn" data-act="altfinale">🌟 Final alternativo</button>'
-   :'<button class="diffBtn" disabled>👑 Termine a aventura para abrir o chefe secreto e o final alternativo</button>')
+   +'<button class="diffBtn" data-act="altfinale">🌟 Epílogo</button>'
+   :'<button class="diffBtn" disabled>👑 Termine a aventura para abrir o chefe secreto e o epílogo</button>')
   +'</div><p class="sub">💨 Esquiva: botão <b>ESQUIVA</b> ou tecla <b>L</b>. '
   +'🌊 Transformação da Maré: botão <b>FORMA</b> ou tecla <b>G</b>. '
   +'🧗 Pulo na parede: encoste na parede e pule de novo.</p>';
@@ -9652,15 +9761,49 @@ function v51SecretBoss(){v51Ensure();
  if(!save.done.includes(TOTAL_LEVELS-1)){toast('👑 Termine a aventura para enfrentar o chefe secreto!');return;}
  $('v51Ov').classList.add('hidden');startLevel(44);L.secretBoss=true;
  toast('👑 O Guardião Secreto da Maré espera no fim desta fase!');}
+/* v83: o antigo "final alternativo" (1 frase num cartão, critério
+   invisível) virou EPÍLOGO em 3 slides no formato do final, com
+   arte reaproveitada e o motivo mostrado com o número real. */
 function v51AltFinale(){v51Ensure();save.altFinale=true;persist();
- const kind=save.talked.length>=60?'amizade':save.stats.secrets>=6?'exploradora':save.pets.length?'companhia':'coragem';
- const txt={amizade:'Todos os amigos que a Luma fez pelo caminho acenderam lanternas no farol. O Reino das Marés nunca mais ficou escuro — porque ninguém guarda o mar sozinho. 💛',
-  exploradora:'Atrás da última parede de cristal, a Luma achou o Cristal Primordial. A maré subiu mais alto que nunca e a cidade submersa voltou a brilhar. 🏛️✨',
-  companhia:'Com seu mascote ao lado, a Luma virou a guardiã mais querida do Reino. Toda noite, os dois olham a maré do alto do farol. 🐾🌊',
-  coragem:'A Luma fincou o Sino da Maré no farol. Agora, quando o mar precisa, é ela quem chama as ondas — e as ondas obedecem. 🔔🌊'}[kind];
+ const amigos=new Set(save.talked).size,segredos=save.stats.secrets||0;
+ const kind=amigos>=60?'amizade':segredos>=6?'exploradora':save.pets.length?'companhia':'coragem';
+ const motivo={
+  amizade:'Este é o epílogo da <b>amizade</b>: você conversou com <b>'+amigos+' amigos</b> pelo caminho (o epílogo pede 60).',
+  exploradora:'Este é o epílogo da <b>exploradora</b>: você achou <b>'+segredos+' segredos</b> escondidos (o epílogo pede 6).',
+  companhia:'Este é o epílogo da <b>companhia</b>: a Luma terminou a aventura com um mascote ao lado.',
+  coragem:'Este é o epílogo da <b>coragem</b>: amigos '+amigos+'/60 e segredos '+segredos+'/6 ainda não fecharam os outros epílogos — foi a coragem que salvou o Reino.'}[kind]
+  .replace(/<\/?b>/g,'');
+ const story={
+  amizade:[
+   {world:1,img:3,focusY:.36,sfx:'bossVictory',title:'🌟 Epílogo da amizade',
+    text:motivo+' Na primeira noite depois da festa, cada amigo acendeu uma lanterninha na praia.'},
+   {world:0,img:2,focusY:.47,sfx:'crystal',title:'🏮 Um farol de lanternas',
+    text:'As lanternas subiram a escada do farol uma a uma, até a luz da Luma brilhar cercada de luzinhas amigas. O Reino nunca mais ficou escuro — porque ninguém guarda o mar sozinho.'},
+   {world:0,img:4,focusY:.46,title:'🦊 Guardar o mar, juntos',
+    text:'Quando o sol nasceu, Luma olhou a praia cheia de amigos e sorriu. A maré tinha uma guardiã — e a guardiã tinha o Reino inteiro. FIM do epílogo 💛'}],
+  exploradora:[
+   {world:3,img:0,focusY:.55,sfx:'crystal',title:'🌟 Epílogo da exploradora',
+    text:motivo+' Atrás da última parede de cristal do Reino, algo antigo ainda esperava por ela.'},
+   {world:0,img:2,focusY:.47,sfx:'crystal',title:'💎 O Cristal Primordial',
+    text:'Era o Cristal Primordial, o primeiro de todos. Luma o colocou no coração do farol e a maré subiu mais alto que nunca — a Cidade Submersa voltou a brilhar lá embaixo.'},
+   {world:0,img:4,focusY:.46,title:'🦊 Sempre há um segredo a mais',
+    text:'Do alto do farol, Luma olhou o mar calmo e piscou para o horizonte. Quem explora sabe: o Reino sempre guarda mais um segredo. FIM do epílogo ✨'}],
+  companhia:[
+   {world:1,img:3,focusY:.36,sfx:'bossVictory',title:'🌟 Epílogo da companhia',
+    text:motivo+' Na festa da praia, o mascote não saiu do lado dela um minuto sequer.'},
+   {world:0,img:1,focusY:.40,title:'🐾 Passeio na maré baixa',
+    text:'Todo fim de tarde, os dois passeiam pela Praia das Conchas contando jangadas. A guardiã mais querida do Reino nunca faz a ronda sozinha.'},
+   {world:0,img:4,focusY:.46,title:'🦊 Dois olhando a maré',
+    text:'Quando o sol nasceu, Luma e seu mascote olharam o mar calmo do alto do farol. Enquanto houver maré, haverá companhia. FIM do epílogo 🐾'}],
+  coragem:[
+   {world:3,img:0,focusY:.55,sfx:'crystal',title:'🌟 Epílogo da coragem',
+    text:motivo+' Sem atalhos e sem medo, a Luma encarou cada chefe de frente — e venceu todos.'},
+   {world:0,img:2,focusY:.47,sfx:'crystal',title:'🔔 O Sino da Maré',
+    text:'Ela fincou o Sino da Maré no alto do farol. Agora, quando o mar precisa, é a Luma quem chama as ondas — e as ondas obedecem.'},
+   {world:0,img:4,focusY:.46,title:'🦊 A guardiã corajosa',
+    text:'Quando o sol nasceu, Luma olhou o mar calmo e sorriu. Converse com mais amigos e ache mais segredos para ver os outros epílogos. FIM do epílogo 🔔'}]}[kind];
  $('v51Ov').classList.add('hidden');
- endScreen('🌟 Final alternativo — '+kind,txt,
-  [['Menu','blue',toMenu],['Jogar de novo','',()=>startLevel(0)]]);}
+ startSlides('epilogue',story);}
 function v51PanelAction(act,k){v51Ensure();audio();
  if(act==='outfit'){const o=V51_OUTFITS[k];
   if(save.outfits.includes(k)){save.outfit=k;toast(o.icon+' Roupa: '+o.name);}
@@ -9692,9 +9835,6 @@ function v51PanelAction(act,k){v51Ensure();audio();
   if(save.menuMusic)tryMenuMusic();else{stopMusic();updateMenuSoundHint();}v51Extras();return;}
  if(act==='secretboss'){v51SecretBoss();return;}
  if(act==='altfinale'){v51AltFinale();return;}
- if(act==='ngplus'){save.ngPlus=save.ngPlus?0:1;persist();
-  toast(save.ngPlus?'🔁 New Game+ ligado: inimigos e chefes mais fortes, conchas em dobro!':'🔁 New Game+ desligado');
-  v51CheckAch();v51Extras();return;}
  if(act==='set'){save.settings[k]=!save.settings[k];persist();v51Ensure();v51Access();return;}
  if(act==='export'){const t=$('v51SaveTxt');if(t){t.value=btoa(unescape(encodeURIComponent(JSON.stringify(save))));t.select();}
   toast('📤 Código gerado — copie e guarde!');return;}
@@ -9797,7 +9937,7 @@ function frame(now){requestAnimationFrame(frame);
 L=genLevel(0);buildMenu();$('btnSound').textContent=muted?'🔇':'🔊';tryMenuMusic();
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(!sessionStorage.getItem('lumaSwReload')){sessionStorage.setItem('lumaSwReload','1');location.reload();}}catch(e){}});}catch(e){}} /* v76: versao nova entra sem ficar presa no cache antigo */
-window.__LUMA__={v79Update,v79Draw,v79NearestSecret,v79Objective,v79Extra,CHAPTER_ENEMY_POOL,buildMenu,damageBoss,finishChapterEnd,get save(){return save;},npcLines,startDialogue,endDialogue,advanceDialogue,hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
+window.__LUMA__={v79Update,v79Draw,v79NearestSecret,v79Objective,v79Extra,CHAPTER_ENEMY_POOL,buildMenu,damageBoss,finishChapterEnd,get save(){return save;},npcLines,startDialogue,endDialogue,advanceDialogue,hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,prevFinale,finaleSkipReady,get finaleKind(){return finaleKind;},get finaleSlides(){return finaleSlides;},journeyHtml,openMapFromEnd,finishSecretBoss,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},toggleFullscreen,fsActive,loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideGroundRefY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,padUiFocus:padUiFocusInfo,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get hitStopT(){return hitStopT;},get camLook(){return camLook;},get impactRings(){return impactRings;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
