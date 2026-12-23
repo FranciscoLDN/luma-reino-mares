@@ -398,6 +398,73 @@
     white-space:normal;padding:5px 2px}
   body.fs-on #btnFsHud,body.fs-on #btnFsMenu,body.fs-on #btnFsPause{border-color:#ffd94d}
   @media (pointer:coarse){#btnFsHud{display:none}}
+
+  /* v81: menu limpo de UMA tela (sem rolagem no celular deitado):
+     Continuar/Jogar em destaque, mapa em painel próprio e os
+     acessórios (loja/conquistas/missão/editor/foto) fora do caminho.
+     A arte e a identidade da tela inicial aprovada ficam iguais. */
+  #menu .panel{overflow:hidden}
+  .menuHero{min-height:0;height:100%}
+  .menuActions{flex-direction:column;align-items:stretch;gap:10px;max-width:560px}
+  #btnPlay{min-height:62px;font-size:clamp(23px,3.4vw,30px)}
+  .menuRow{display:flex;flex-wrap:wrap;gap:8px}
+  .menuRow .btn{flex:1 1 auto;white-space:nowrap}
+  .menuRow.small .btn{min-height:42px;padding:8px 14px;font-size:15px}
+  #menu .diffRow{justify-content:flex-start;margin:12px 0 0}
+  #menu #saveInfo{margin-top:8px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mapOv{z-index:11;background:rgba(4,30,52,.72)}
+  #mapOv .panel{text-align:left;max-width:900px;padding-top:0;
+    background:linear-gradient(160deg,rgba(10,52,80,.99),rgba(16,32,72,.99))}
+  .mapHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 0 10px;background:linear-gradient(180deg,rgba(10,52,80,.98),rgba(13,42,76,.94))}
+  .mapHead h1{margin:0;font-size:clamp(24px,5vw,36px)}
+  .mapHead .btn{margin:0;min-height:46px}
+  #mapOv .mapWrap{max-width:none}
+  @media (orientation:landscape) and (max-height:560px){
+    #menu .panel{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+    .menuHero{grid-template-columns:minmax(340px,1.3fr) minmax(190px,.7fr)}
+    #menu .badge{font-size:10.5px;padding:4px 11px}
+    #menu h1{font-size:clamp(42px,10.5vh,60px);margin:6px 0 4px}
+    #menu .sub{margin:6px 0 10px;font-size:13.5px;line-height:1.35;max-width:520px}
+    .menuActions{gap:8px}
+    #btnPlay{min-height:54px;font-size:23px}
+    #menu .menuRow .btn{min-height:42px;padding:8px 16px;font-size:16px}
+    #menu .menuRow.small .btn{min-height:37px;padding:6px 12px;font-size:13.5px}
+    #menu .diffRow{margin-top:9px;gap:6px}
+    #menu .diffBtn{padding:6px 12px;font-size:13px}
+    #menu #saveInfo{margin-top:6px;font-size:11.5px}
+    .menuArt{height:92dvh}
+  }
+  @media (orientation:landscape) and (max-height:360px){
+    #menu .sub{display:none}
+    #menu h1{font-size:clamp(36px,11vh,44px)}
+    #btnPlay{min-height:48px}
+  }
+  /* pausa inteira na tela no celular deitado (sem rolar p/ Menu) */
+  @media (orientation:landscape) and (max-height:560px){
+    #pauseOv .panel{padding:12px 18px}
+    #pauseOv h1{font-size:27px!important;margin:2px 0 6px}
+    #pauseOv .btn{min-height:42px;padding:8px 24px;margin:4px;font-size:17px}
+  }
+  /* Voltar sempre à mão nos painéis que rolam (paisagem baixa) */
+  #btnV51Back,#btnBack{position:sticky;bottom:0;z-index:2}
+  @media (orientation:landscape) and (max-height:560px){
+    #menuSoundHint{left:auto;right:calc(14px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));bottom:auto}
+    #menu .sub{font-size:13px}
+    #btnPlay{min-height:52px}
+    #menu .menuRow .btn{min-height:40px}
+    #menu .menuRow.small .btn{min-height:35px}
+    #menu .diffBtn{padding:5px 12px}
+    #menu #saveInfo{margin-top:5px}
+  }
+  @media (orientation:portrait){
+    .menuHero{min-height:0;height:100%;grid-template-columns:minmax(0,1fr);align-items:start;padding-top:4px}
+    #menu .sub{max-width:82%}
+    .menuActions{max-width:none}
+    .menuArt{position:absolute;right:-24px;bottom:-6px;width:min(58vw,280px);height:min(40dvh,360px);margin:0}
+    .menuCrystal{display:none}
+    #menu #saveInfo{white-space:normal}
+  }
 </style>
 </head>
 <body>
@@ -456,38 +523,41 @@
         <p class="sub">Recupere os <b>Cristais da Maré</b>, atravesse <b>10 capítulos</b> e mergulhe na <b>Cidade Submersa</b> com capacete de mergulhadora antiga.</p>
         <div class="menuActions">
           <button class="btn" id="btnPlay">▶ Jogar</button>
-          <button class="btn alt" id="btnHow">Como jogar</button>
-          <button class="btn blue" id="btnIntro">🎬 História</button>
-          <button class="btn blue hidden" id="btnFinale">🎬 Final da história</button>
-          <button class="btn blue" id="btnRestartZero">🔄 Recomeçar do zero</button>
-          <button class="btn blue" id="btnFsMenu">⛶ Tela cheia</button>
+          <div class="menuRow">
+            <button class="btn alt" id="btnMap">🗺️ Mapa</button>
+            <button class="btn alt" id="btnHow">Como jogar</button>
+            <button class="btn blue" id="btnIntro">🎬 História</button>
+            <button class="btn blue hidden" id="btnFinale">🎬 Final da história</button>
+          </div>
+          <div class="menuRow small">
+            <button class="btn blue" id="btnExtras">✨ Extras</button>
+            <button class="btn blue" id="btnAccess">♿ Acessibilidade</button>
+            <button class="btn blue" id="btnFsMenu">⛶ Tela cheia</button>
+          </div>
         </div>
+        <div class="diffRow" id="diffRow" aria-label="Dificuldade">
+          <button class="diffBtn" data-diff="facil">😊 Fácil</button>
+          <button class="diffBtn" data-diff="medio">🦊 Médio</button>
+          <button class="diffBtn" data-diff="dificil">🔥 Difícil</button>
+        </div>
+        <div id="saveInfo"></div>
       </div>
       <div class="menuArt" aria-hidden="true">
         <span class="menuCrystal c1">💎</span><span class="menuCrystal c2">💎</span>
         <img src="luma25-1.webp" alt="">
       </div>
     </section>
-    <div class="menuTools">
-    <div class="diffRow">
-      <button class="diffBtn" id="btnShop">🐚 Loja</button>
-      <button class="diffBtn" id="btnAch">🏆 Conquistas</button>
-      <button class="diffBtn" id="btnDaily">📅 Missão do dia</button>
-      <button class="diffBtn" id="btnEditor">🛠️ Editor</button>
-      <button class="diffBtn" id="btnExtras">✨ Extras</button>
-      <button class="diffBtn" id="btnAccess">♿ Acessibilidade</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="mapOv" role="dialog" aria-label="Mapa do Reino">
+  <div class="panel">
+    <div class="mapHead">
+      <h1>🗺️ Mapa do Reino</h1>
+      <button class="btn blue" id="btnCloseMap">Voltar</button>
     </div>
-    <div class="worldTag">🎚️ DIFICULDADE</div>
-    <div class="diffRow" id="diffRow">
-      <button class="diffBtn" data-diff="facil">😊 Fácil</button>
-      <button class="diffBtn" data-diff="medio">🦊 Médio</button>
-      <button class="diffBtn" data-diff="dificil">🔥 Difícil</button>
-    </div>
-    <div id="saveInfo"></div>
-    <div class="worldTag">🗺️ MAPA DO REINO · 10 CAPÍTULOS</div>
+    <div class="worldTag">10 CAPÍTULOS · 50 FASES + 4 SECRETAS</div>
     <div id="levels" class="mapWrap"></div>
-    <button class="diffBtn" id="btnResetSave" style="font-size:12px;opacity:.85">🗑️ Apagar salvamento</button>
-    </div>
   </div>
 </div>
 
@@ -514,7 +584,7 @@
       💨 <b>Esquiva</b> (chefe do capítulo 3): botão <b>ESQUIVA</b> (tecla <b>L</b>) · 🧗 <b>pulo na parede</b> (chefe do capítulo 4): encoste na parede e pule de novo · 🏊 <b>nado rápido</b> (chefe do capítulo 7): no capítulo 9, nadando, segure <b>CORRER</b> para ir mais rápido.<br>
       🏆 <b>Poderes por chefe:</b> cada chefe derrotado dá <b>+1 coração</b> e um poder novo — 🪽 pulo duplo → 🧣 planar + 🛡️ armadura de penas → 💨 esquiva → 🧗 pulo na parede → 🫧 bolha + 🛡️ armadura reforçada → 🌊 especial → 🏊 nado rápido → ✨ transformação → 🪶 cachecol reforçado → 👑 forma lendária. A armadura (🛡️ no HUD) absorve dano sem perder coração — inclusive do chefe — e aparece encaixada no corpo da Luma.<br>
       💎 <b>Puzzle da fase:</b> acenda os <b>3 cristais</b> — um no caminho, um no <b>topo da rota do trampolim</b> 🌀 e um no fundo/caminho de baixo. Completar abre a ponte do tesouro. O anel do poder é bônus opcional.<br>
-      🌊 <b>Transformação da Maré:</b> poder do chefe do capítulo 8; tecla <b>G</b> com a barrinha quase cheia (60). No menu: 🐚 loja (roupas/mascotes), 🏆 conquistas, 📅 missão do dia, 🛠️ editor de fases, ✨ extras (cooperativo, chefe secreto, New Game+) e ♿ acessibilidade.<br>
+      🌊 <b>Transformação da Maré:</b> poder do chefe do capítulo 8; tecla <b>G</b> com a barrinha quase cheia (60). No menu: 🗺️ mapa das fases, ✨ extras (chefe secreto e final alternativo, depois de terminar a aventura) e ♿ acessibilidade e salvamento.<br>
       🎮 <b>Controle:</b> analógico/setinhas · A pula/confirma · X soco · <b>LT bolha</b> · B corre/volta · Y especial · LB esquiva/conversa · <b>Start pausa</b>. Na pausa e nos menus, as setinhas/analógico movem o foco amarelo, <b>A confirma</b> e <b>B ou Start volta</b> (na pausa, despausa).<br>
       👋 <b>Tutorial:</b> as dicas da primeira fase são curtas, somem sozinhas em poucos segundos e podem ser fechadas no <b>×</b>. Para rever as instruções, use <b>Como jogar</b> no menu ou na pausa.
     </p>
@@ -536,10 +606,8 @@
     <button class="btn" id="btnResume">Continuar</button><br>
     <button class="btn alt" id="btnHowPause">Como jogar / rever tutorial</button><br>
     <button class="btn alt" id="btnRestart">Reiniciar fase</button><br>
-    <button class="btn blue" id="btnPhoto">📸 Modo foto</button><br>
     <button class="btn blue" id="btnFsPause">⛶ Tela cheia</button><br>
     <button class="btn blue" id="btnMenu">Menu</button><br>
-    <button class="btn alt" id="btnRestartZeroPause">🔄 Recomeçar do zero</button>
   </div>
 </div>
 
@@ -680,6 +748,16 @@
    v53: luz, sombra e textura nas fases — luz direcional por
    capítulo/clima, sombras projetadas, texturas por material,
    reflexo/cáusticas na água, sem escurecer nem poluir.
+   v82: sensacao de controle (buffer/coyote maiores, virada e
+   freada com poeira, gravidade do pulo por fase do salto,
+   pouso com poeira/achatada), camera antecipando a direcao,
+   soco com anel/faiscas/micro-pausa e chefe com aviso e janela
+   de cansaco mais obvios. Conteudo e menu v81 iguais.
+   v81: menu limpo de uma tela (Continuar em destaque, mapa em
+   painel próprio, sem rolagem no celular deitado) e acessórios
+   fora do caminho — loja/roupas/mascotes, conquistas, missão do
+   dia, ranking, editor, cooperativo, modo foto e New Game+.
+   Fases, poderes, chefes, história e salvamento iguais.
    v37: REFAZER NA DINÂMICA DE EXPLORAÇÃO E COMBATE (original):
    lâmina direcional c/ pogo, essência ganha ao acertar p/ curar
    canalizando ou lançar magia, dash, parede/pulo duplo por
@@ -1272,7 +1350,7 @@ let state='menu',levelIdx=0,L=null,cam={x:0,y:0},shake=0,time=0,toastT=0,finaleT
 const keys={};
 const player={x:80,y:380,w:36,h:50,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,springT:0,hearts:5,shells:0,invuln:0,shield:false,anim:0,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false,gliding:false,glideT:0,glideStamina:100,glideLock:false,dashT:0,dashCd:0,airDash:false,wallDir:0,focusT:0,lastSafe:{x:80,y:380},attackDir:'side'};
 let bonus=null; /* fase bônus dos balões */
-let particles=[],floaters=[],bubbles=[],shots=[];
+let particles=[],floaters=[],bubbles=[],shots=[],impactRings=[],hitStopT=0,camLook=0; /* v82: anéis de impacto, micro-pausa do soco e antecipação da câmera */
 /* energia do especial (v16): barra pequena, enche AUTOMATICAMENTE */
 let energy=0,specialFxT=0,specialFxMax=1.7,specialKills=0,areaTitleT=0;
 /* v40 MARÉ VIVA: a identidade da Luma — ela comanda o mar */
@@ -3207,7 +3285,8 @@ function mkBoss(idx){
 function snapCamToPlayer(){
  const p=player;
  if(!L||L.special){cam.x=Math.max(0,p.x-VIEW.w*.32);cam.y=540-VIEW.h;return;}
- let targetX=p.x+p.w/2-VIEW.w/2+p.face*70;
+ camLook=p.face*46; /* v82 */
+ let targetX=p.x+p.w/2-VIEW.w/2+camLook;
  if(L.bossActive){const aMin=L.arenaX+20,aMax=Math.max(aMin,L.arenaX+1100-VIEW.w);
   targetX=clamp(p.x+p.w/2-VIEW.w/2,aMin,aMax);}
  cam.x=clamp(targetX,0,Math.max(0,L.length-VIEW.w));
@@ -3233,11 +3312,11 @@ function startLevel(idx,spawnBench){deathToken++;
  player.punchT=0;player.punchCd=0;player.armorCharges=armorTier();Object.assign(player,{x:L.special?90:80,y:L.special?L.special.startY:L.plats[0].y-64,w:36,h:50,slowT:0,vx:0,vy:0,face:1,hearts:save.maxHearts,shells:0,invuln:0,springT:0,jbuf:0,coyote:0,shield:false,dead:false,portalT:0,groundPlat:null,crouch:false,power:null,doubleJump:false,gliding:false,glideT:0,glideStamina:100,glideLock:false,seated:false,dashT:0,dashCd:0,airDash:false,wallDir:0,focusT:0,lastSafe:{x:80,y:L.plats[0].y-64}});bonus=null;
  if(spawnBench&&!L.special&&L.checkpoint.on){player.x=L.checkpoint.x;player.y=L.checkpoint.y-64;player.lastSafe={x:player.x,y:player.y};}
  areaTitleT=2.8;
- particles=[];floaters=[];bubbles=[];shots=[];bossMusic=false;dialogue=null;nearNpc=null;shake=0;
+ particles=[];floaters=[];bubbles=[];shots=[];impactRings=[];hitStopT=0;camLook=0;bossMusic=false;dialogue=null;nearNpc=null;shake=0;
  energy=clamp(energy,0,essenceCap());specialFxT=0;specialKills=0;const _wc=isWaterLevelIdx(idx);tide.level=_wc?1:0;tide.target=_wc?1:0;tide.high=_wc;tide.cd=0;tide.refY=158;player.breath=999;player.swimming=false;player.swimAnim=0;player.swimJumpT=0;player.breathWarnT=0;updateEnergyBar();updateGlideBar();
  document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');
  state='play';lumaPose='none';lumaRot=0;snapCamToPlayer(); /* v33: já nasce com a câmera nela */
- $('menu').classList.add('hidden');$('how').classList.add('hidden');$('endOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
+ $('menu').classList.add('hidden');$('mapOv').classList.add('hidden');$('how').classList.add('hidden');$('endOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
  $('hud').classList.remove('hidden');$('stageLabel').classList.remove('hidden');
  document.body.classList.add('playing');$('finaleUi').classList.add('hidden');
  $('bossBarWrap').classList.add('hidden');$('bossName').textContent='';
@@ -3255,7 +3334,7 @@ function startLevel(idx,spawnBench){deathToken++;
 }
 function toMenu(){deathToken++;shake=0;state='menu';clearTimeout(tutorialToastTimer);tutorialToastTimer=0;hideToast();v51ToMenu();dialogue=null;nearNpc=null;document.body.classList.remove('dialogue');$('dialogue').classList.add('hidden');$('talkBtn').classList.add('hidden');lumaPose='none';lumaRot=0;stopMusic();bossMusic=false;document.body.classList.remove('playing');$('finaleUi').classList.add('hidden');
  $('hud').classList.add('hidden');$('stageLabel').classList.add('hidden');
- $('pauseOv').classList.add('hidden');$('endOv').classList.add('hidden');$('how').classList.add('hidden');
+ $('pauseOv').classList.add('hidden');$('endOv').classList.add('hidden');$('how').classList.add('hidden');$('mapOv').classList.add('hidden');
  buildMenu();$('menu').classList.remove('hidden');
  if(!L)L=genLevel(0);}
 /* v24: variedade de poderes — 8 poderes diferentes no bônus */
@@ -3329,7 +3408,7 @@ function startVictory(){
  shake=0;state='victory';victoryT=0;victoryStart=performance.now();
  particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
- for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
+ for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');
  $('finaleBar').style.width='0%';
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true});
@@ -3368,7 +3447,7 @@ function startIntro(next){
  introNext=next;state='intro';introT=0;introStart=performance.now();introScene=-1;
  particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
- for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
+ for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');
  $('finaleBar').style.width='0%';
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true,crouch:false,h:50});
@@ -3669,7 +3748,7 @@ function startChapterEnd(){
  shake=0;state='chapter';chapterT=0;chapterStart=performance.now();chapterPathStarted=false;
  particles=[];floaters=[];shots=[];bubbles=[];hideToast();
  document.body.classList.remove('playing');
- for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
+ for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');$('btnSkipFinale').classList.add('hidden');$('btnNextFinale').classList.add('hidden');
  $('finaleBar').style.width='0%';
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true,crouch:false,h:50});
@@ -4135,6 +4214,8 @@ function drawV64Luma(){
  if(!p.onGround&&!seated&&!p.gliding&&!p.swimming){
   /* pulo: estica subindo, achata caindo */
   const st=clamp(-p.vy/2400,-.07,.10);sy=1+st;sx=1-st*.6;}
+ if((p.landT||0)>0&&p.onGround){const lk=Math.sin(clamp(p.landT/.30,0,1)*Math.PI);
+  sy*=1-lk*.13;sx*=1+lk*.11;} /* v82: achatada do pouso, ancorada nos pés */
  const squash=p.crouch?.78:1;
  const H=(seated?88:swimming?86:gliding?118:106)*squash,Wd=H*im.naturalWidth/im.naturalHeight;
  const cx=p.x+p.w/2,feet=p.y+p.h+(seated?5:2)-bob-lift; /* v69: sola apoiada no topo do chão */
@@ -4409,7 +4490,7 @@ function finaleShowSlide(){
 function startFinale(){
  shake=0;state='finale';finaleT=0;finaleSlide=0;finaleStart=performance.now();particles=[];floaters=[];hideToast();
  document.body.classList.remove('playing');
- for(const id of['menu','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
+ for(const id of['menu','mapOv','how','endOv','pauseOv','hud','stageLabel'])$(id).classList.add('hidden');
  $('finaleUi').classList.remove('hidden');
  $('btnSkipFinale').classList.remove('hidden');$('btnNextFinale').classList.remove('hidden');
  Object.assign(player,{face:1,vx:0,vy:0,invuln:0,shield:false,dead:false,onGround:true,crouch:false,h:50});
@@ -4429,7 +4510,7 @@ function finishFinale(){
  if(L)L.world=3;
  endScreen('🏆 O Reino das Marés está salvo!',
   'Luma derrotou o Lorde Vórtex Supremo, os Cristais voltaram ao farol e a maré subiu de novo. Obrigado por jogar! 🦊🌊'+(player.shells?' 🐚 '+player.shells+' conchas coletadas na última fase.':''),
-  [['Jogar de novo','',()=>startLevel(0)],['🌟 Final alternativo','alt',()=>v51AltFinale()],['🔁 New Game+','alt',()=>{save.ngPlus=1;persist();v51CheckAch();toast('🔁 New Game+: mais forte, conchas em dobro!');startLevel(0);}],['Menu','blue',toMenu]]);
+  [['Jogar de novo','',()=>startLevel(0)],['🌟 Final alternativo','alt',()=>v51AltFinale()],['Menu','blue',toMenu]]);
 }
 function finaleCrystalPos(i){
  const groundY=VIEW.h-118;
@@ -4451,6 +4532,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagN
  if([' ','arrowup','arrowleft','arrowright'].includes(k))e.preventDefault();
  if(k==='m')toggleSound();
  if(k==='t'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))toggleFullscreen(); /* v67: F e a mare */
+ if(k==='escape'&&state==='menu'&&!$('mapOv').classList.contains('hidden')){$('mapOv').classList.add('hidden');return;}
  if((k==='p'||k==='escape')&&(state==='play'||state==='pause'||state==='bonus'||state==='dialogue'))togglePause();
  if((k==='enter'||k==='escape')&&state==='intro'&&introT>1.5)finishIntro();
  if(state==='finale'&&(k==='enter'||k===' '))nextFinale();
@@ -4464,7 +4546,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagN
  if(k==='j'&&!e.repeat)punch();
  if(k==='f'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)toggleFullscreen(); /* v80: F = tela cheia (MARÉ removida) */
  if((k==='c'||k==='v')&&state==='play'&&!e.repeat)useSpecial();
- if((k===' '||k==='z'||k==='arrowup'||(k==='w'&&!save.coop))&&(state==='play'||state==='bonus')&&!e.repeat)player.jbuf=.13;});
+ if((k===' '||k==='z'||k==='arrowup'||(k==='w'&&!save.coop))&&(state==='play'||state==='bonus')&&!e.repeat)player.jbuf=.16 /* v82: buffer de pulo mais generoso */;});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 /* v27: CONTROLE DE VIDEOGAME (gamepad) — analógico esquerdo e
    setinhas andam; A/✕ pula (segurar no ar plana com o echarpe);
@@ -4501,7 +4583,7 @@ function padClearFocus(){if(padFocusEl)padFocusEl.classList.remove('padFocus');
  padFocusEl=null;padFocusRootId='';}
 addEventListener('pointerdown',()=>{padUiArmed=false;padClearFocus();},true);
 function padUiRoot(){
- for(const id of['v51Ov','pauseOv','how','endOv']){
+ for(const id of['mapOv','v51Ov','pauseOv','how','endOv']){
   const el=$(id);if(el&&!el.classList.contains('hidden'))return el;}
  if(state==='finale'||state==='intro'||state==='victory'||state==='chapter'){
   const el=$('finaleUi');if(el&&!el.classList.contains('hidden'))return el;}
@@ -4518,7 +4600,7 @@ function padFocus(el){if(!el)return null;
  return el;}
 function padInitialFocus(root){
  const items=padItems(root);if(!items.length){padClearFocus();return null;}
- const pref={pauseOv:'btnResume',menu:'btnPlay',how:'btnBack',
+ const pref={pauseOv:'btnResume',menu:'btnPlay',how:'btnBack',mapOv:'btnCloseMap',
   finaleUi:(state==='finale'?'btnNextFinale':'btnSkipFinale')}[root.id];
  let el=pref?items.find(b=>b.id===pref):null;
  if(!el&&root.id==='v51Ov')el=items.find(b=>b.id!=='btnV51Back')||items[0];
@@ -4562,6 +4644,7 @@ function padActivate(){
  return true;}
 function padBack(){
  const root=padUiRoot();
+ if(root&&root.id==='mapOv'){$('mapOv').classList.add('hidden');return true;}
  if(root&&root.id==='v51Ov'){v51ClosePanel();return true;}
  if(root&&root.id==='how'){$('btnBack').click();return true;}
  if(state==='pause'){togglePause();return true;}
@@ -4605,7 +4688,7 @@ function pollGamepad(){
  }else{padNav.dir='';if(!root)padClearFocus();}
  if(edge(0)){audio();
   if(root)padActivate();
-  else if(state==='play'||state==='bonus')player.jbuf=.13;
+  else if(state==='play'||state==='bonus')player.jbuf=.16 /* v82: buffer de pulo mais generoso */;
   else if(state==='dialogue')advanceDialogue();}
  if(edge(1)&&root){audio();padBack();} /* B volta (na pausa despausa) */
  else if(edge(1)&&state==='dialogue'){audio();endDialogue();}
@@ -4623,11 +4706,11 @@ function pollGamepad(){
   if(state==='play'||state==='bonus'){togglePause();
    padUiArmed=true;padInitialFocus($('pauseOv'));}
   else if(state==='pause')togglePause();
-  else if(root&&(root.id==='v51Ov'||root.id==='how'||root.id==='finaleUi'))padBack();
+  else if(root&&(root.id==='mapOv'||root.id==='v51Ov'||root.id==='how'||root.id==='finaleUi'))padBack();
   else if(root)padActivate();
   else if(state==='dialogue')advanceDialogue();}
  if(edge(8)){audio(); /* Back/Select */
-  if(root&&(root.id==='v51Ov'||root.id==='how'||root.id==='finaleUi'))padBack();
+  if(root&&(root.id==='mapOv'||root.id==='v51Ov'||root.id==='how'||root.id==='finaleUi'))padBack();
   else if(state==='dialogue')endDialogue();
   else if(state==='play'||state==='pause')toMenu();}
  padPrev=gp.buttons.map((b,i)=>btn(i));
@@ -4641,7 +4724,7 @@ function bindTouch(id,key,action){const el=$(id);if(!el)return;const pointers=ne
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
  el.addEventListener('pointercancel',off);el.addEventListener('contextmenu',e=>e.preventDefault());}
 bindTouch('tLeft','arrowleft');bindTouch('tRight','arrowright');
-bindTouch('tRun','shift');bindTouch('tJump',' ',()=>{if(state==='play'||state==='bonus')player.jbuf=.13;});
+bindTouch('tRun','shift');bindTouch('tJump',' ',()=>{if(state==='play'||state==='bonus')player.jbuf=.16 /* v82: buffer de pulo mais generoso */;});
 bindTouch('tBubble',null,()=>{if(state==='play'||state==='bonus')shootBubble();});
 bindTouch('tPunch',null,()=>punch());
 bindTouch('tSpecial',null,()=>{if(state==='play')useSpecial();});
@@ -4700,6 +4783,8 @@ $('btnRestart').onclick=()=>{if(L&&L.custom)v51PlayEditor();else startLevel(leve
 $('btnMenu').onclick=()=>toMenu();
 $('btnPlay').onclick=()=>{audio();const t=Math.min(save.unlocked-1,TOTAL_LEVELS-1);if(!introSeen)startIntro(t);else startLevel(t);};
 $('btnIntro').onclick=()=>{audio();startIntro('menu');};
+$('btnMap').onclick=()=>{audio();buildMenu();$('mapOv').classList.remove('hidden');};
+$('btnCloseMap').onclick=()=>{audio();$('mapOv').classList.add('hidden');};
 $('btnHow').onclick=()=>openHow('menu');
 $('btnBack').onclick=()=>{$('how').classList.add('hidden');
  if(howReturn==='pause'&&state==='pause')$('pauseOv').classList.remove('hidden');
@@ -4715,7 +4800,7 @@ function buildMenu(){
  document.querySelectorAll('#diffRow .diffBtn').forEach(b=>
   b.classList.toggle('sel',b.dataset.diff===save.difficulty));
  $('saveInfo').textContent='💾 '+save.done.filter(i=>i<TOTAL_LEVELS).length+'/50 fases · '+diff().label+
-  ' · 🦊×'+save.lives+' vidas · ❤️×'+save.maxHearts+' corações · 🐚 '+save.totalShells+' conchas (saldo da loja: '+(save.shellBank||0)+') · 🏆 '+(save.ach?save.ach.length:0)+' conquistas · 🌟 evolução '+(save.evo||1)+' · 💬 '+save.talked.length+'/100 conversas · 🔮 '+save.done.filter(i=>i>=TOTAL_LEVELS).length+'/4 secretas'+(save.ngPlus?' · 🔁 New Game+':'');
+  ' · 🦊×'+save.lives+' vidas · ❤️×'+save.maxHearts+' corações · 🐚 '+save.totalShells+' conchas · 🔮 '+save.done.filter(i=>i>=TOTAL_LEVELS).length+'/4 secretas';
  for(let ch=0;ch<10;ch++){
   const first=ch*5,lockedCh=first+1>save.unlocked;
   const doneCh=[0,1,2,3,4].every(i=>save.done.includes(first+i));
@@ -4763,17 +4848,15 @@ document.querySelectorAll('#diffRow .diffBtn').forEach(b=>{
  b.onclick=()=>{audio();save.difficulty=b.dataset.diff;persist();buildMenu();
   toast('🎚️ Dificuldade: '+diff().label);};});
 function restartFromZero(){
- if(!confirm('Recomeçar do zero? Todo o progresso (capítulos e fases concluídas) será apagado e a aventura volta ao capítulo 1, com a animação da história.'))return;
+ if(!confirm('Recomeçar do zero? Todo o progresso (capítulos e fases concluídas) será apagado e a aventura volta ao capítulo 1, com a animação da história.'))return false;
  save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:5,yellowHearts:0,bonusCount:0,starCount:0,bossHeartChapters:[],v14:1,v36:1,talked:[],totalShells:0,relics:[],eco:null,v37:1,v39:1};
  persist();introSeen=false;
  try{localStorage.removeItem('luma2d-intro-seen');}catch(e){}
- audio();buildMenu();startIntro(0);}
-$('btnRestartZero').onclick=restartFromZero;
-$('btnRestartZeroPause').onclick=restartFromZero;
-$('btnResetSave').onclick=()=>{
- if(confirm('Apagar o salvamento? Você volta ao capítulo 1.')){
-  save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:5,yellowHearts:0,bonusCount:0,starCount:0,bossHeartChapters:[],v14:1,v36:1,talked:[],totalShells:0,relics:[],eco:null,v37:1,v39:1};
-  persist();buildMenu();toast('💾 Salvamento apagado');}};
+ audio();buildMenu();startIntro(0);return true;}
+function resetSave(){
+ if(!confirm('Apagar o salvamento? Você volta ao capítulo 1.'))return false;
+ save={unlocked:1,done:[],difficulty:save.difficulty,lastLevel:0,updatedAt:null,lives:5,maxHearts:5,yellowHearts:0,bonusCount:0,starCount:0,bossHeartChapters:[],v14:1,v36:1,talked:[],totalShells:0,relics:[],eco:null,v37:1,v39:1};
+ persist();buildMenu();toast('💾 Salvamento apagado');return true;}
 
 
 /* ---------------- ESPECIAL: Onda da Maré (v16) ----------------
@@ -4917,6 +5000,12 @@ function drawSpecialFx(){
 function attackBox(){const p=player,range=78;
  return{dir:'side',x:p.face>0?p.x+p.w-8:p.x-range+8,y:p.y-6,w:range,h:p.h+16};}
 function rectHit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+function punchImpact(x,y,dir,strong){ /* v82: anel + faíscas direcionais do soco */
+ impactRings.push({x,y,r:10,life:strong?.34:.26,t:0,color:strong?'255,217,77':'174,233,255'});
+ for(let i=0;i<(strong?16:11);i++){const a=(dir>0?0:Math.PI)+(Math.random()-.5)*1.5,sp=(strong?330:250)*(.45+Math.random());
+  particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-55,life:.34+Math.random()*.3,t:0,
+   color:i%3?'rgba(255,255,255,.95)':'rgba(255,217,77,.95)',r:2.4+Math.random()*2.6});}
+ hitStopT=Math.max(hitStopT,strong?.055:.038); /* micro-pausa proporcional, sem travar o jogo */}
 function punch(){ /* v40: SOCO da Luma, de frente */
  const p=player;if((state!=='play'&&state!=='bonus')||p.dead||(p.punchCd||0)>0)return;
  const box=attackBox();p.attackDir=box.dir;p.punchCd=.34;p.punchT=.22;p.focusT=0;audio();sfx('punch');v51Voice('punch');save.stats&&(save.stats.punches++);
@@ -4924,11 +5013,11 @@ function punch(){ /* v40: SOCO da Luma, de frente */
  if(state==='bonus')return;
  if(L&&L.special){const sp=L.special;
   for(const o of sp.obs){if(o.hit)continue;const oy=o._y!==undefined?o._y:(o.y||300);
-   if(Math.abs(o.x-(box.x+box.w/2))<92&&Math.abs(oy-(box.y+box.h/2))<96){o.hit=true;o.dead=true;gainEnergy(8);sfx('stomp');
+   if(Math.abs(o.x-(box.x+box.w/2))<92&&Math.abs(oy-(box.y+box.h/2))<96){o.hit=true;o.dead=true;gainEnergy(8);sfx('stomp');punchImpact(o.x,oy,p.face,true);
     burst(o.x,oy,'#ffd94d',24,240);floater(o.x,oy-36,'👊 Quebrou!','#ffd94d');sp.speed=Math.max(330,sp.speed*.94);return;}}
   return;}
  if(!L)return;
- for(const bw of L.breakables||[]){if(!bw.dead&&rectHit(box,bw)){bw.hp--;shake=Math.max(shake,4);sfx('block');
+ for(const bw of L.breakables||[]){if(!bw.dead&&rectHit(box,bw)){bw.hp--;shake=Math.max(shake,4);sfx('block');punchImpact(bw.x+bw.w/2,bw.y+bw.h/2,p.face,bw.hp<=0);
    burst(bw.x+bw.w/2,bw.y+bw.h/2,'#c8f7ff',22,230);
    if(bw.hp<=0){bw.dead=true;floater(bw.x+18,bw.y-24,'💎 Parede secreta aberta!','#4de8ff');toast('💎 Parede quebrável aberta — segredo atrás dela!');}
    else floater(bw.x+18,bw.y-24,'👊 Rachou! '+bw.hp,'#fff');
@@ -4938,8 +5027,9 @@ function punch(){ /* v40: SOCO da Luma, de frente */
  for(const e of L.enemies){if(e.dead||!rectHit(box,e))continue;
   const frontSide=box.dir==='side'&&e.arch==='armored'&&Math.sign(p.x-e.x)===(e.face||1);
   if(frontSide){sfx('block');floater(e.x+20,e.y-18,'🛡️ Blindado de frente!','#aee9ff');
-   p.vx=-p.face*260;burst(e.x+20,e.y+18,'#fff',14,180);hitAny=true;continue;}
-  e.hp=(e.hp||1)-(p.transformT>0?2:1);e.flash=.3;e.x+=box.dir==='side'?p.face*34:0;e.home=e.x;gainEnergy(11);hitAny=true;
+   p.vx=-p.face*260;burst(e.x+20,e.y+18,'#fff',14,180);punchImpact(e.x+20,e.y+18,-p.face,false);hitAny=true;continue;}
+  e.hp=(e.hp||1)-(p.transformT>0?2:1);e.flash=.3;e.hitT=.20;e.x+=box.dir==='side'?p.face*48:0;e.home=e.x;gainEnergy(11);hitAny=true;
+  punchImpact(e.x+20,e.y+16,p.face,e.hp<=0); /* v82: inimigo sente o soco */
   if(e.hp<=0){e.dead=true;sfx('stomp');burst(e.x+20,e.y+16,'#ffd94d',24,240);
    floater(e.x+20,e.y-14,'👊 Derrotado!','#ffd94d');}
   else{sfx('bossHit');burst(e.x+20,e.y+16,'#ffffff',15,190);floater(e.x+20,e.y-14,'👊 Acerto!','#fff');}}
@@ -4953,8 +5043,9 @@ function punch(){ /* v40: SOCO da Luma, de frente */
  const b=L.boss;
  if(b&&!b.dead&&L.bossActive&&rectHit(box,b)){
   if(b.state!=='tired'){sfx('block');floater(b.x+b.w/2,b.y-30,'⏳ Espere ele cansar!','#fff');
+   punchImpact(p.x+p.w/2+p.face*42,p.y+24,-p.face,false);
    p.vx=-p.face*240;updateHud();return;}
-  gainEnergy(9);damageBoss(p.transformT>0?2:1);floater(b.x+b.w/2,b.y-30,'👊 Soco no chefe!','#ffd94d');
+  gainEnergy(9);punchImpact(b.x+b.w/2,b.y+b.h*.42,p.face,true);damageBoss(p.transformT>0?2:1);floater(b.x+b.w/2,b.y-30,'👊 Soco no chefe!','#ffd94d');
   p.vx=-p.face*240;updateHud();}}
 function shootBubble(){ /* v70: Bolha da Maré é recompensa do chefe 5 */
  if((state!=='play'&&state!=='bonus')||player.dead||(player.bubbleCd||0)>0)return;
@@ -5300,13 +5391,15 @@ function updatePlatforms(dt){
 }
 function chapterSpeed37(){return Math.min(90,Math.floor(levelIdx/5)*9);}
 function update(dt){
- time+=dt;if(state!=='play')v51Update(dt);player.hurtFxT=Math.max(0,(player.hurtFxT||0)-dt);v68ExprT=Math.max(0,v68ExprT-dt);player.punchT=Math.max(0,(player.punchT||0)-dt);player.punchCd=Math.max(0,(player.punchCd||0)-dt);player.bubbleCd=Math.max(0,(player.bubbleCd||0)-dt);player.dashT=Math.max(0,(player.dashT||0)-dt);player.dashCd=Math.max(0,(player.dashCd||0)-dt);
+ time+=dt;if(state!=='play')v51Update(dt);player.hurtFxT=Math.max(0,(player.hurtFxT||0)-dt);v68ExprT=Math.max(0,v68ExprT-dt);player.punchT=Math.max(0,(player.punchT||0)-dt);player.landT=Math.max(0,(player.landT||0)-dt); /* v82 */player.punchCd=Math.max(0,(player.punchCd||0)-dt);player.bubbleCd=Math.max(0,(player.bubbleCd||0)-dt);player.dashT=Math.max(0,(player.dashT||0)-dt);player.dashCd=Math.max(0,(player.dashCd||0)-dt);
  shake=Math.max(0,shake-dt*26); /* v32: tremor sempre diminui, em qualquer tela — antes só diminuía jogando e congelava na animação do capítulo (tela tremendo sem parar ao vencer o chefe) */
  updateHudDim(); /* caixa do topo transparente atrás da Luma */
  areaTitleT=Math.max(0,areaTitleT-dt); /* barrinha do especial enche sozinha */
  if(specialFxT>0){specialFxT-=dt;dt*=.22; /* câmera lenta na animação */}
+ if(hitStopT>0){hitStopT-=dt;dt*=.18;} /* v82: micro-pausa do impacto do soco */
  if(toastT>0){toastT-=dt;if(toastT<=0)hideToast();}
  particles=particles.filter(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=520*dt;return p.t<p.life;});
+ impactRings=impactRings.filter(r=>{r.t+=dt;r.r+=340*dt;return r.t<r.life;}); /* v82 */
  floaters=floaters.filter(f=>{f.t+=dt;f.y-=44*dt;return f.t<1.1;});
  if(state==='intro'){updateIntro(dt);return;}
  if(state==='victory'){updateVictory(dt);return;}
@@ -5355,14 +5448,19 @@ function update(dt){
   else if(Math.ceil(p.power.t)!==Math.ceil(p.power.t+dt))updateHud();}
  p.crouch=false; /* sem abaixar: seta para baixo removida (v14) */
  const speedBoost=p.power&&p.power.kind==='speed'?1.38:1;
- const maxV=(run?398:300)*speedBoost*(p.slowT>0?.52:1)*(p.transformT>0?1.35:1)*(inWaterChapter()?.60:1),acc=(p.onGround?2900:1900)*(inWaterChapter()?.55:1);
+ const maxV=(run?398:300)*speedBoost*(p.slowT>0?.52:1)*(p.transformT>0?1.35:1)*(inWaterChapter()?.60:1),acc=(p.onGround?3250:2100)*(inWaterChapter()?.55:1); /* v82: arranque e controle no ar mais vivos, teto igual */
  if(energy<99){energy=Math.min(99,energy+dt*7.5);updateEnergyBar();} /* barrinha enche sozinha */
  p.focusT=0;
  if(p.dashT>0){p.vx=p.dashVx||p.face*760;p.vy=p.dashVy||0;
   particles.push({x:p.x+18-p.vx*.03,y:p.y+25-p.vy*.03,vx:-p.vx*.3,vy:-p.vy*.3,life:.32,t:0,color:p.airDash?'rgba(127,212,255,.95)':'rgba(255,217,77,.95)',r:4.5});}
- else if(left){p.vx=Math.max(p.vx-acc*dt,-maxV);p.face=-1;}
- else if(right){p.vx=Math.min(p.vx+acc*dt,maxV);p.face=1;}
- else{p.vx*=p.onGround?Math.pow(.0001,dt):Math.pow(.12,dt);if(Math.abs(p.vx)<4)p.vx=0;}
+ else if(left||right){const dir=left?-1:1,turning=p.vx*dir<-70;
+  /* v82: virar de direção tem freio forte + poeira de derrapagem,
+     sem deslizar como gelo nem parar de uma vez */
+  p.vx=clamp(p.vx+dir*acc*(turning?1.75:1)*dt,-maxV,maxV);p.face=dir;
+  if(turning&&p.onGround&&Math.random()<dt*30)particles.push({x:p.x+18-dir*10,y:p.y+p.h-3,vx:dir*(70+Math.random()*90),vy:-28-Math.random()*36,life:.42,t:0,color:'rgba(240,230,210,.85)',r:3.2});}
+ else{const skid=p.onGround&&Math.abs(p.vx)>190;
+  p.vx*=p.onGround?Math.pow(.00035,dt):Math.pow(.12,dt);if(Math.abs(p.vx)<4)p.vx=0;
+  if(skid&&Math.random()<dt*24)particles.push({x:p.x+18-Math.sign(p.vx)*12,y:p.y+p.h-3,vx:Math.sign(p.vx)*(60+Math.random()*80),vy:-24-Math.random()*30,life:.4,t:0,color:'rgba(240,230,210,.8)',r:3});}
  const surfY=tideSurfaceY();
  /* v71: NADO corrigido (bug relatado pelo Francisco). Antes ela
     saía do estado de nado ao afundar além de surfY+120 e caía
@@ -5398,13 +5496,18 @@ function update(dt){
   if(tr.glow)gainEnergy(dt*9);
   if(tr.gold)for(const sh of L.shells)if(!sh.taken&&Math.hypot(sh.x-(p.x+18),sh.y-(p.y+24))<240){sh.x+=(p.x+18-sh.x)*dt*2.4;sh.y+=(p.y+24-sh.y)*dt*2.4;}
   p.breath=999; /* v80: capacete antigo de mergulhadora — ar garantido */}}
- else{p.breath=999;p.vy=Math.min(p.vy+1850*dt,980);}
+ else{p.breath=999;
+  /* v82: gravidade por fase do salto — sobe leve segurando,
+     flutua um instante no topo e desce firme (sem cair como pedra) */
+  const jumpHeld=keys[' ']||keys['z']||keys['arrowup']||(!save.coop&&keys['w']);
+  const grav=p.vy<-190?(jumpHeld?1720:2050):(p.vy<110?(jumpHeld?1280:1850):1980);
+  p.vy=Math.min(p.vy+grav*dt,980);}
  if(p.power&&p.power.kind==='feather'&&!p.onGround&&p.vy>165&&(p.springT||0)<=0)
   p.vy=Math.max(165,p.vy-2400*dt); /* 🪶 Pena Leve: queda lenta */
  if(p.power&&p.power.kind==='invincible'&&Math.random()<dt*30)
   particles.push({x:p.x+Math.random()*36,y:p.y+Math.random()*50,vx:(Math.random()-.5)*60,
    vy:-40-Math.random()*70,life:.55,t:0,color:'#ffd94d',r:3});
- if(p.onGround)p.coyote=.11;else p.coyote-=dt;
+ if(p.onGround)p.coyote=.14;else p.coyote-=dt; /* v82: coyote um pouco mais generoso */
  p.jbuf-=dt;
  const jumpKey=keys[' ']||keys['z']||keys['arrowup']||(!save.coop&&keys['w']);
  p.springT=Math.max(0,(p.springT||0)-dt);
@@ -5416,17 +5519,24 @@ function update(dt){
   if(gp&&!gp.vanish&&!gp.move&&!gp.raft&&gp.hp===undefined&&gp.open===undefined)
    p.lastSafe={x:p.x,y:p.y};}
  if(p.jbuf>0&&p.coyote>0){
-  p.vy=(p.power&&p.power.kind==='feather')?-920:-835;p.coyote=0;p.jbuf=0;p.springT=0;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',7,90);}
+  p.vy=(p.power&&p.power.kind==='feather')?-920:-835;p.coyote=0;p.jbuf=0;p.springT=0;p.jumpCut=false;sfx('jump');burst(p.x+18,p.y+p.h,'#ffffff',9,110);}
  else if(p.jbuf>0&&p.springT>.25){p.vy=Math.min(p.vy,-1560);p.jbuf=0;sfx('spring');
   burst(p.x+18,p.y+p.h,'#ffd94d',12,130);}
  else if(p.jbuf>0&&!p.onGround&&p.wallDir&&hasPower('wall')){p.vy=-800;p.vx=-p.wallDir*380;p.face=-p.wallDir;p.jbuf=0;sfx('jump');v51Voice('jump');
   burst(p.x+18+p.wallDir*18,p.y+30,'#ffffff',10,120);floater(p.x+18,p.y-16,'🧗 pulo na parede!','#aee9ff');}
  else if(p.jbuf>0&&(hasAbility('double')||(p.power&&p.power.kind==='double'))&&!p.doubleJump&&!p.onGround){
-  p.doubleJump=true;p.jbuf=0;p.vy=-790;sfx('spring');
+  p.doubleJump=true;p.jbuf=0;p.vy=-790;p.jumpCut=false;sfx('spring');
   burst(p.x+18,p.y+p.h,'#aee9ff',16,140);floater(p.x+18,p.y-12,'🪽 pulo duplo!','#aee9ff');}
- if(!jumpKey&&p.vy<-330&&p.springT<=0)p.vy=-330;
+ if(!jumpKey&&!p.jumpCut&&p.vy<-360&&p.springT<=0){p.vy=-360;p.jumpCut=true;} /* v82: soltar cedo = pulo curto, uma vez só */
+ if(p.onGround)p.jumpCut=false;
  updateGlide(dt,left,right); /* v39: planar com o echarpe de volta — identidade da Luma */
+ const wasGround=p.onGround,fallVy=p.vy;
  collide(p,dt);
+ if(!wasGround&&p.onGround&&fallVy>430){ /* v82: pouso com poeira e achatada */
+  p.landT=clamp(fallVy/2600,.14,.30);
+  for(let i=0;i<Math.min(14,4+fallVy/70);i++){const sd=i%2?1:-1;
+   particles.push({x:p.x+18+sd*8,y:p.y+p.h-3,vx:sd*(70+Math.random()*130),vy:-18-Math.random()*42,life:.38+Math.random()*.25,t:0,color:'rgba(240,230,210,.85)',r:2.8+Math.random()*2});}
+  if(fallVy>790)shake=Math.max(shake,save.settings&&save.settings.flash?0:2.5);}
  if(p.onGround)p.gliding=false;
  if(p.onGround&&Math.abs(p.vx)>30){p.anim+=dt*Math.abs(p.vx)/26;
    if(Math.random()<dt*7)particles.push({x:p.x+18-p.face*12,y:p.y+p.h-3,vx:-p.face*40,vy:-34,life:.4,t:0,color:'rgba(255,255,255,.85)',r:3});}
@@ -5481,7 +5591,7 @@ function update(dt){
    burst(po.x,po.y-58,'#c8f7ff',26,210);p.x=po.tx-p.w/2;p.y=po.ty-p.h;p.vy=0;p.portalT=1.3;snapCamToPlayer();
    burst(po.tx,po.ty-58,'#ffb3ec',26,210);sfx('power');toast('🪞 Portal de espelho!');break;}}
  for(const e of L.enemies){if(e.dead)continue;if(e.frozenT>0){e.frozenT-=dt;continue;} /* v48: congelado nao anda nem machuca */
-   e.ph+=dt*4;e.flash=Math.max(0,(e.flash||0)-dt);
+   e.ph+=dt*4;e.flash=Math.max(0,(e.flash||0)-dt);e.hitT=Math.max(0,(e.hitT||0)-dt); /* v82 */
   if(Math.abs(e.x-p.x)>1250)continue;
   /* v37: arquétipos com leitura clara — bote telegrafado,
      blindado, atirador, brutamontes e voador que mergulha */
@@ -5580,7 +5690,12 @@ function update(dt){
  if(L.crystal){const c=L.crystal;c.ph+=dt*3;
   if(Math.abs(c.x-(p.x+18))<52&&Math.abs(c.y-(p.y+24))<62){L.crystal=null;v68SetExpr('joy',2.2);burst(c.x,c.y,'#4de8ff',36,240);levelComplete();}}
  v51Update(dt);
- let targetX=p.x+p.w/2-VIEW.w/2+p.face*70;
+ /* v82: câmera antecipa para onde ela corre (mais em retrato,
+    onde a vista é estreita), voltando suave ao parar/virar;
+    na arena do chefe não antecipa, para não esconder o chefe */
+ const lookWant=L.bossActive?0:clamp(p.vx*.30,-(effectiveVertical?118:92),effectiveVertical?118:92)+(Math.abs(p.vx)>40?0:p.face*26);
+ camLook+=(lookWant-camLook)*Math.min(1,dt*3.2);
+ let targetX=p.x+p.w/2-VIEW.w/2+camLook;
  if(L.bossActive){const aMin=L.arenaX+20,aMax=Math.max(aMin,L.arenaX+1100-VIEW.w);
   targetX=clamp(p.x+p.w/2-VIEW.w/2,aMin,aMax);}
  cam.x=lerp(cam.x,clamp(targetX,0,Math.max(0,L.length-VIEW.w)),1-Math.pow(.0015,dt));
@@ -5664,7 +5779,8 @@ function updateBoss(dt){const b=L.boss,p=player;b.ph+=dt*3;b.animT=(b.animT||0)+
  b.face=p.x<b.x?-1:1;b.timer-=dt;
  const ch=b.chapter%4+Math.floor(b.chapter/4)*.6,spdScale=(1.10+b.chapter*.05)*(1+((b.phase||1)-1)*.16)*(b.enraged?1.12:1)*diff().bossSpd;
  const groundY=460-b.h,dist=p.x-b.x,dir=dist<0?-1:1;
- const tired=()=>{b.state='tired';b.timer=Math.max(.42,.98-ch*.13-(b.enraged?.16:0));b.vx=0;b.vy=0;};
+ const tired=()=>{b.state='tired';b.timer=Math.max(.72,1.22-ch*.13-(b.enraged?.14:0));b.vx=0;b.vy=0; /* v82: janela de dano óbvia e justa, mesmo no fim */
+   floater(b.x+b.w/2,b.y-44,'💫 CANSADO — AGORA!','#7dffb0');sfx('checkpoint');};
  if(b.state==='enter'){b.x+=(L.arenaX+760-b.x)*dt*1.6;
   if(b.hover)b.y=lerp(b.y,b.baseY,dt*2);
   if(b.timer<=0){b.state='chase';b.timer=1.1;}}
@@ -5673,7 +5789,7 @@ function updateBoss(dt){const b=L.boss,p=player;b.ph+=dt*3;b.animT=(b.animT||0)+
   if(b.hover){b.x+=dir*spd*1.15*dt;b.y=lerp(b.y,b.baseY+Math.sin(b.ph)*34,dt*3);}
   else{b.x+=dir*spd*dt;b.y=groundY-Math.abs(Math.sin(b.ph*1.6))*8;}
   if(b.timer<=0){const list=BOSS_ATTACKS[b.kind];const [atk,name]=list[b.atkIdx%list.length];b.atkIdx++;
-   b.attack=atk;b.teleName=name;b.state='tele';b.atkT=0;b.timer=Math.max(.55,.85-ch*.07); /* v76: aviso maior, gesto do chefe aparece */sfx('roar');
+   b.attack=atk;b.teleName=name;b.state='tele';b.atkT=0;b.timer=Math.max(.68,.98-ch*.07); /* v82: aviso um pouco mais longo, dá para ler e sair */sfx('roar');
    floater(b.x+b.w/2,b.y-30,name,'#ffd94d');}}
  else if(b.state==='tele'){ /* aviso do ataque: hora de se preparar */
   if(b.hover)b.y=lerp(b.y,b.baseY-46,dt*4);
@@ -6370,6 +6486,11 @@ function draw(){
   else{ctx.fillStyle='#ff5a7a';circ(sh.x,sh.y,11);ctx.fillStyle='#ffd94d';circ(sh.x-3,sh.y-3,4);}}
  for(const p of particles){ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.color;circ(p.x,p.y,p.r);}
  ctx.globalAlpha=1;
+ for(const r of impactRings){const k=1-r.t/r.life;ctx.save();ctx.globalAlpha=k*.95;
+  ctx.strokeStyle='rgba('+r.color+','+(.35+.6*k)+')';ctx.lineWidth=3+5*k;ctx.lineCap='round';
+  ctx.beginPath();ctx.ellipse(r.x,r.y,r.r,r.r*.72,0,0,6.29);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,'+(.55*k)+')';ctx.lineWidth=2;
+  ctx.beginPath();ctx.ellipse(r.x,r.y,r.r*.62,r.r*.45,0,0,6.29);ctx.stroke();ctx.restore();} /* v82 */
  ctx.font='900 19px "Trebuchet MS",sans-serif';ctx.textAlign='center';
  for(const f of floaters){ctx.globalAlpha=1-f.t/1.1;ctx.fillStyle=f.color;
   ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=4;ctx.strokeText(f.txt,f.x,f.y);ctx.fillText(f.txt,f.x,f.y);}
@@ -6938,7 +7059,7 @@ function drawPortals(){
   ctx.fillStyle=mg;ell(0,0,35,60);
   ctx.strokeStyle='#ffd94d';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(0,0,35,60,0,0,6.29);ctx.stroke();
   ctx.strokeStyle='rgba(255,179,236,.9)';ctx.lineWidth=4;
-  for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,0,14+i*8,26+i*13,time*2.2+i*2.1,time*2.2+i*2.1+3.6);ctx.stroke();}
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,0,14+i*8,26+i*13,0,time*2.2+i*2.1,time*2.2+i*2.1+3.6);ctx.stroke();}
   ctx.restore();}
 }
 
@@ -8174,8 +8295,9 @@ function drawEnemies(){
   if(useSprite){
    const esc=e.species?e.species.scale:1;
    const eh=68*esc,ew=eh*eim.naturalWidth/eim.naturalHeight;
-   const squash=1+Math.sin(e.ph*2.2)*.035;
-   ctx.save();ctx.scale(1,squash);
+   const hitK=Math.sin(clamp((e.hitT||0)/.20,0,1)*Math.PI); /* v82: achata ao apanhar */
+   const squash=(1+Math.sin(e.ph*2.2)*.035)*(1-hitK*.16);
+   ctx.save();ctx.scale(1+hitK*.14,squash);ctx.rotate(-hitK*.10);
    if(e.flash>0)ctx.filter='brightness(2.1) saturate(.4)';
    ctx.drawImage(eim,-ew/2,-eh+e.h/2+5,ew,eh);
    ctx.filter='none';ctx.restore();
@@ -8433,6 +8555,18 @@ function drawCreature(type,s,ph){
   eyes(0,-1,5.6,4.8,true);
  }
 }
+
+function drawBossPlate(b){ /* v82: placa por cima do corpo, dentro da tela */
+ const tele=b.state==='tele'&&b.teleName,tired=b.state==='tired'&&!b.dead;
+ if(!tele&&!tired)return;
+ const label=tele?b.teleName:'💫 CANSADO — PULE OU SOQUE!';
+ ctx.save();ctx.font='900 '+(tele?19:21)+'px "Trebuchet MS",sans-serif';ctx.textAlign='center';
+ const tw=ctx.measureText(label).width+28;
+ const pcx=clamp(b.x+b.w/2,cam.x+tw/2+8,cam.x+VIEW.w-tw/2-8);
+ const py=tele?Math.max(cam.y+74,b.y-62):b.y-22; /* v82: verde abaixo do título da fase */
+ ctx.fillStyle=tele?'rgba(40,8,16,.85)':'rgba(8,44,28,.88)';rr(pcx-tw/2,py,tw,32,16);ctx.fill();
+ ctx.strokeStyle=tele?'rgba(255,120,120,.95)':'rgba(125,255,176,.95)';ctx.lineWidth=2.6;rr(pcx-tw/2,py,tw,32,16);ctx.stroke();
+ ctx.fillStyle=tele?'#ffe3e3':'#d9ffe8';ctx.fillText(label,pcx,py+22);ctx.restore();}
 function drawBoss(b){
  v53EntityShadow(b.x+b.w/2,b.y+b.h,b.w*1.12,.34); /* v53: sombra do chefe acompanha a altura */
  /* v49: aura sombria de espinhos atrás do chefe — aterrorizante
@@ -8452,11 +8586,25 @@ function drawBoss(b){
    if(!i)ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);}
   ctx.closePath();ctx.fill();ctx.restore();}
  if(b.state==='tele'){const pu=1+Math.sin(time*18)*.12;
+  /* v82: anel fechando = contagem do golpe; nome do ataque em placa */
+  const tk=clamp((b.atkT||0)/Math.max(.4,(b.atkT||0)+(b.timer||0)),0,1);
+  ctx.strokeStyle='rgba(255,90,90,.35)';ctx.lineWidth=7;
+  ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w*.72,b.w*.72,0,0,6.29);ctx.stroke();
+  ctx.strokeStyle='rgba(255,90,90,.95)';ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w*.72,b.w*.72,0,-Math.PI/2,-Math.PI/2+tk*6.29);ctx.stroke();
   ctx.strokeStyle='rgba(255,90,90,.9)';ctx.lineWidth=4;
   ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w*.64*pu,b.w*.64*pu,0,0,6.29);ctx.stroke();
-  ctx.fillStyle='#ff5a5a';ctx.font='900 40px "Trebuchet MS",sans-serif';ctx.textAlign='center';
-  ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=6;
-  ctx.strokeText('!',b.x+b.w/2,b.y-16);ctx.fillText('!',b.x+b.w/2,b.y-16);}
+  ctx.fillStyle='#ff5a5a';ctx.font='900 44px "Trebuchet MS",sans-serif';ctx.textAlign='center';
+  ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=7;
+  ctx.strokeText('!',b.x+b.w/2,b.y-18);ctx.fillText('!',b.x+b.w/2,b.y-18);
+  }
+ if(b.state==='tired'&&!b.dead){ /* v82: janela verde + estrelas girando */
+  const pu=1+Math.sin(time*7)*.05;
+  ctx.strokeStyle='rgba(125,255,176,.95)';ctx.lineWidth=5;ctx.setLineDash([16,11]);ctx.lineDashOffset=-time*46;
+  ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w*.68*pu,b.w*.68*pu,0,0,6.29);ctx.stroke();ctx.setLineDash([]);
+  ctx.font='24px sans-serif';
+  for(let i=0;i<3;i++){const a=time*3.4+i*2.09;
+   ctx.fillText('⭐',b.x+b.w/2+Math.cos(a)*b.w*.42,b.y-6+Math.sin(a)*13);}}
  if(b.enraged&&!b.dead){ctx.fillStyle='rgba(255,90,90,.16)';circ(b.x+b.w/2,b.y+b.h/2,b.w*.7+Math.sin(time*6)*6);}
  /* v75: chefe de MARIONETE — corpo, cabeca e bracos/asas/
     tentaculos sao partes separadas da arte 3D que se mexem de
@@ -8646,6 +8794,7 @@ function drawBoss(b){
    if(b.state==='enter'){ctx.font='900 30px sans-serif';
     ctx.fillText('💢',hx-b.w*.42,hy+6);ctx.fillText('💢',hx+b.w*.42,hy+6);}
    ctx.restore();
+   drawBossPlate(b); /* v82 */
    return;
   }}
  ctx.save(); /* v74: recuo ao apanhar e queda na derrota também no desenho */
@@ -8809,6 +8958,7 @@ function drawBoss(b){
  if(tired){ctx.fillStyle='#ffd94d';ctx.font='900 24px sans-serif';ctx.textAlign='center';
   for(let i=0;i<3;i++){const a=time*4+i*2.1;ctx.fillText('★',Math.cos(a)*34,-58+Math.sin(a)*8);}}
  ctx.restore();
+ drawBossPlate(b); /* v82 */
 }
 
 
@@ -8911,6 +9061,12 @@ function v51Ensure(){
  if(!save.settings)save.settings={flash:false,big:false,assist:false,contrast:false};
  if(!save.stats)save.stats={kills:0,punches:0,deaths:0,photos:0,swims:0,secrets:0,talks:0,finishes:0};
  if(!save.bestTimes)save.bestTimes={};
+ /* v81: acessórios fora do caminho (loja/roupas/mascotes/cooperativo/
+    New Game+). Nada é apagado do salvamento — roupas/mascotes que já
+    tem, conquistas, missão, editor e tempos continuam guardados; só
+    o efeito ativo desliga: Luma clássica, sem mascote, 1 jogador e
+    dificuldade normal das fases. */
+ save.coop=false;save.ngPlus=0;save.pet='';save.outfit='classica';
  save.shellBank=Math.max(0,Math.floor(save.shellBank||0));
  document.body.classList.toggle('v51-big',!!save.settings.big);
  return save;}
@@ -8942,8 +9098,7 @@ const V51_ACH=[
  ['evolucao','Evolução','chegue ao nível 3 de evolução',()=>save.evo>=3],
  ['reino','Salvadora do Reino','termine a aventura',()=>save.done.includes(TOTAL_LEVELS-1)]];
 function v51Ach(id){v51Ensure();if(save.ach.includes(id))return;
- save.ach.push(id);persist();const a=V51_ACH.find(x=>x[0]===id);
- if(a){toast('🏆 Conquista: '+a[1]+'!');sfx('power');}}
+ save.ach.push(id);persist();} /* v81: sem painel nem aviso de conquista */
 function v51CheckAch(){for(const a of V51_ACH)if(!save.ach.includes(a[0])&&a[3]())v51Ach(a[0]);}
 function v51GainXP(n){v51Ensure();save.xp+=n;
  const lvl=save.xp>=900?5:save.xp>=550?4:save.xp>=300?3:save.xp>=140?2:1;
@@ -9037,8 +9192,7 @@ function v51LevelComplete(){if(L&&L.custom)return;v51Ensure();
  save.stats.finishes++;v51GainXP(L&&L.bossPhase?90:35);
  const secs=Math.max(1,Math.round((performance.now()-v51LevelStart)/1000));
  if(levelIdx<TOTAL_LEVELS){const prev=save.bestTimes[levelIdx];
-  if(!prev||secs<prev){save.bestTimes[levelIdx]=secs;
-   setTimeout(()=>{if(state==='play')toast('⏱️ Tempo da fase: '+secs+'s'+(prev?' · novo recorde!':'')+(secs<95?' 🥇':secs<150?' 🥈':' 🥉'));},400);}}
+  if(!prev||secs<prev)save.bestTimes[levelIdx]=secs;} /* v81: sem ranking na tela */
  persist();v51CheckAch();}
 function v51Dodge(){const p=player;
  if((state!=='play'&&state!=='bonus')||p.dead||v51DodgeCd>0)return;
@@ -9418,15 +9572,13 @@ function v51DailyPanel(){const d=v51Daily(),r=v51DailyProg();
 function v51Extras(){v51Ensure();
  const finaleDone=save.done.includes(TOTAL_LEVELS-1);
  let h='<div class="diffRow">'
-  +'<button class="diffBtn'+(save.coop?' sel':'')+'" data-act="coop">👥 Cooperativo 2P: '+(save.coop?'ligado (P2: A/D/W/H)':'desligado')+'</button>'
   +'<button class="diffBtn'+(save.menuMusic?' sel':'')+'" data-act="menumusic">🎵 Trilha do menu: '+(save.menuMusic?'ligada':'desligada')+'</button>'
   +(finaleDone?'<button class="diffBtn" data-act="secretboss">👑 Chefe secreto</button>'
    +'<button class="diffBtn" data-act="altfinale">🌟 Final alternativo</button>'
-   +'<button class="diffBtn'+(save.ngPlus?' sel':'')+'" data-act="ngplus">🔁 New Game+ '+(save.ngPlus?'nível '+save.ngPlus+' (tocar p/ desligar)':'começar')+'</button>'
-   :'<button class="diffBtn" disabled>👑🔁 Termine a aventura para abrir chefe secreto, final alternativo e New Game+</button>')
-  +'</div><p class="sub">Cooperativo: o jogador 2 é a raposinha azul (A/D anda, W pula, H bate). '
-  +'No celular, ela acompanha e ajuda sozinha. 📸 Modo foto: tecla <b>O</b> ou botão na pausa. '
-  +'💨 Esquiva: tecla <b>L</b>. 🌊 Transformação: tecla <b>G</b>. 🧗 Pulo na parede: encoste e pule de novo.</p>';
+   :'<button class="diffBtn" disabled>👑 Termine a aventura para abrir o chefe secreto e o final alternativo</button>')
+  +'</div><p class="sub">💨 Esquiva: botão <b>ESQUIVA</b> ou tecla <b>L</b>. '
+  +'🌊 Transformação da Maré: botão <b>FORMA</b> ou tecla <b>G</b>. '
+  +'🧗 Pulo na parede: encoste na parede e pule de novo.</p>';
  v51Panel('✨ Extras',h);}
 function v51Access(){v51Ensure();const s=save.settings;
  const tg=(k,label)=>'<button class="diffBtn'+(s[k]?' sel':'')+'" data-act="set" data-k="'+k+'">'+label+': '+(s[k]?'ligado':'desligado')+'</button>';
@@ -9436,7 +9588,9 @@ function v51Access(){v51Ensure();const s=save.settings;
   +'<p class="sub">Exporte o salvamento para guardar ou levar para outro aparelho:</p>'
   +'<div class="diffRow"><button class="diffBtn" data-act="export">📤 Exportar salvamento</button>'
   +'<button class="diffBtn" data-act="import">📥 Importar salvamento</button></div>'
-  +'<textarea id="v51SaveTxt" rows="4" style="width:100%;border-radius:12px;padding:8px;font-size:11px" placeholder="O código do salvamento aparece aqui"></textarea>');}
+  +'<textarea id="v51SaveTxt" rows="4" style="width:100%;border-radius:12px;padding:8px;font-size:11px" placeholder="O código do salvamento aparece aqui"></textarea>'
+  +'<div class="diffRow"><button class="diffBtn" data-act="restartzero">🔄 Recomeçar do zero</button>'
+  +'<button class="diffBtn" data-act="resetsave">🗑️ Apagar salvamento</button></div>');}
 /* editor de fases simples e limpo */
 function v51EditorData(){v51Ensure();
  if(!save.editor||!Array.isArray(save.editor.cells))
@@ -9564,14 +9718,18 @@ function v51PanelAction(act,k){v51Ensure();audio();
     save=clean;v51Ensure();persist();buildMenu();
     toast('📥 Salvamento importado!');v51ClosePanel();return;}}catch(e){}
   toast('📥 Código inválido — confira e tente de novo.');return;}
+ if(act==='restartzero'){$('v51Ov').classList.add('hidden');
+  if(!restartFromZero())$('v51Ov').classList.remove('hidden');return;}
+ if(act==='resetsave'){if(resetSave())v51ClosePanel();return;}
  if(act==='cell'){const ed=v51EditorData();ed.cells[+k]=(ed.cells[+k]+1)%6;persist();v51Editor();return;}
  if(act==='cleareditor'){save.editor={theme:0,cells:new Array(14*7).fill(0)};persist();v51Editor();return;}
  if(act==='playeditor'){v51PlayEditor();return;}}
 function v51Init(){v51Ensure();
  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=()=>{audio();fn();};};
- bind('btnShop',v51Shop);bind('btnAch',v51AchPanel);bind('btnDaily',v51DailyPanel);
- bind('btnEditor',v51Editor);bind('btnExtras',v51Extras);bind('btnAccess',v51Access);
- bind('btnV51Back',v51ClosePanel);bind('btnPhoto',v51Photo);
+ /* v81: loja/conquistas/missão/editor/modo foto fora do caminho —
+    os painéis antigos não têm mais botão nem atalho. */
+ bind('btnExtras',v51Extras);bind('btnAccess',v51Access);
+ bind('btnV51Back',v51ClosePanel);
  const body=$('v51Body');
  if(body)body.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(b)v51PanelAction(b.dataset.act,b.dataset.k);});
@@ -9580,7 +9738,7 @@ function v51Init(){v51Ensure();
  addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;const k=e.key.toLowerCase();
   if(k==='l'&&!e.repeat)v51Dodge();
   if(k==='g'&&!e.repeat)v51Transform();
-  if(k==='o'&&!e.repeat&&(state==='play'||state==='pause'||state==='bonus'))v51Photo();});
+});
  addEventListener('pointerdown',()=>{audio();
   if(state==='menu'&&save.menuMusic&&!muted&&curTrack<0)startMusic(0);
   if(state==='play'&&L&&L.v51)v51Ambience(L.v51.identity.amb);},{once:false});
@@ -9642,7 +9800,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');n
 window.__LUMA__={v79Update,v79Draw,v79NearestSecret,v79Objective,v79Extra,CHAPTER_ENEMY_POOL,buildMenu,damageBoss,finishChapterEnd,get save(){return save;},npcLines,startDialogue,endDialogue,advanceDialogue,hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},toggleFullscreen,fsActive,loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
- hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideGroundRefY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,padUiFocus:padUiFocusInfo,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
+ hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideGroundRefY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,padUiFocus:padUiFocusInfo,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get hitStopT(){return hitStopT;},get camLook(){return camLook;},get impactRings(){return impactRings;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
 </script>
 </body>
 </html>
