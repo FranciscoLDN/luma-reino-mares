@@ -1,4 +1,6 @@
-# Luma e o Reino das Marés — Versão 85 (nado em profundidade) · JWJ Produções
+# Luma e o Reino das Marés — Versão 86 (HUD com texto inteiro) · JWJ Produções
+
+> **Versão 86 — HUD sem texto cortado** (auditoria 26/12/2026): a linha do objetivo na caixinha lateral ("🎯 Cristal 💎 · puzzle 0/3") era mais larga que a coluna estreita do HUD e o fim ficava atrás do aviso do topo ("…puz"). Agora o objetivo aparece em duas linhas curtas ("🎯 Cristal" / "puzzle 💎 0/3") e qualquer linha do HUD quebra dentro da caixa — texto inteiro e legível em retrato, paisagem e desktop, centro livre e botões grandes nos cantos iguais. Gameplay sem mudança. Cache `luma-reino-mares-v86-hud-texto-inteiro`. Inclui a v85.
 
 > **Versão 85 — mergulhar de verdade** (Francisco testando no celular: "A Luma na fase da água so nada perto da superfície").
 > - 🤿 **Botão ▼ MERGULHAR no celular**: descer só existia no teclado (↓/S) — no aparelho não havia jeito de mergulhar, e a flutuação puxava de volta para a superfície. Agora, no capítulo 9, aparece um botão grande **▼ MERGULHAR** no canto esquerdo (acima das setas) e o PULAR vira **▲ SUBIR**. Segurando MERGULHAR ela desce até o fundo; soltando os dois, ela **fica na profundidade** (flutuação neutra) e nada para os lados em qualquer altura — conchas e cristal do fundo alcançáveis. Toque rápido no SUBIR perto da superfície sai da água, como antes.

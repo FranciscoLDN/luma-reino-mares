@@ -503,6 +503,29 @@
   @media (orientation:landscape) and (max-height:420px){
     #tDive{bottom:calc(112px + env(safe-area-inset-bottom));
       width:112px;height:58px;font-size:14px}}
+  /* v86: HUD com texto inteiro (auditoria 26/12/2026). A coluna
+     estreita tinha white-space:nowrap: a linha do objetivo
+     ("Cristal / puzzle 0/3") vazava da caixinha e o aviso do topo
+     cobria o fim ("...puz"). Agora cada linha quebra dentro da
+     caixa, o objetivo vira duas linhas curtas e nada fica atrás
+     do aviso — retrato, paisagem e desktop. Centro livre igual. */
+  #hud .box{white-space:normal;overflow:hidden}
+  #hud .hudRow{flex-wrap:wrap;row-gap:1px}
+  #hud .hudRow>*{min-width:0}
+  #hud .hudRow small{font-size:10.5px;line-height:1.25;overflow-wrap:anywhere}
+  /* coluna um pouco mais larga para vidas/corações e o puzzle
+     caberem numa linha cada, sem a caixa crescer para baixo;
+     aviso e barra do chefe deslocam junto, sem sobrepor. */
+  #hud{width:100px}
+  #toast{left:calc(114px + env(safe-area-inset-left));
+    max-width:min(310px,calc(100vw - 126px))}
+  @media (orientation:portrait){
+    #hud{width:96px}
+    #toast{left:calc(110px + env(safe-area-inset-left));
+      max-width:calc(100vw - 122px)}
+    #stageLabel{left:calc(50% + 50px);width:calc(100vw - 126px)}}
+  body.force-vertical #stageLabel{left:calc(50% + 50px);
+    width:min(560px,calc(100vw - 126px))}
 </style>
 </head>
 <body>
@@ -786,6 +809,9 @@
    v53: luz, sombra e textura nas fases — luz direcional por
    capítulo/clima, sombras projetadas, texturas por material,
    reflexo/cáusticas na água, sem escurecer nem poluir.
+   v86: HUD com texto inteiro — objetivo em duas linhas curtas
+   dentro da caixinha lateral, sem vazar atrás do aviso do topo
+   (auditoria 26/12/2026).
    v85: nado em profundidade — botão ▼ MERGULHAR no celular
    (só cap. de água; PULAR vira ▲ SUBIR), controle desce/sobe
    com analógico/setas, flutuação neutra embaixo (soltando os
@@ -3443,7 +3469,7 @@ function updateHud(){updateEnergyBar();
   '<span class="hudRow"><span>🐚 '+player.shells+'</span><small>/ '+save.totalShells+'</small></span>'+
   (inWaterChapter()?'<span class="hudRow"><span>🤿</span><small>cap. de água · capacete</small></span>':'')+
   (extras?'<span class="hudRow"><span>'+extras+'</span></span>':'')+
-  (L&&!L.special?'<span class="hudRow"><small>🎯 Cristal 💎'+(L.v79?' · puzzle '+L.v79.got+'/3':'')+'</small></span>':'');}
+  (L&&!L.special?'<span class="hudRow"><small>🎯 Cristal</small></span>'+(L.v79?'<span class="hudRow"><small>puzzle 💎 '+L.v79.got+'/3</small></span>':''):'');} /* v86: objetivo em duas linhas, inteiro dentro da caixa */
 function endScreen(title,text,btns){state='end';document.body.classList.remove('playing');
  $('endTitle').innerHTML=title;$('endText').innerHTML=text;
  const box=$('endBtns');box.innerHTML='';
