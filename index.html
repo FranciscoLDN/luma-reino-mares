@@ -429,7 +429,8 @@
   .menuRow .btn{flex:1 1 auto;white-space:nowrap}
   .menuRow.small .btn{min-height:42px;padding:8px 14px;font-size:15px}
   #menu .diffRow{justify-content:flex-start;margin:12px 0 0}
-  #menu #saveInfo{margin-top:8px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* v87: status inferior inteiro (auditoria 27/12) — quebra em duas linhas, sem reticencias */
+  #menu #saveInfo{margin-top:8px;font-size:12.5px;white-space:normal;line-height:1.35;max-width:100%}
   #mapOv{z-index:11;background:rgba(4,30,52,.72)}
   #mapOv .panel{text-align:left;max-width:900px;padding-top:0;
     background:linear-gradient(160deg,rgba(10,52,80,.99),rgba(16,32,72,.99))}

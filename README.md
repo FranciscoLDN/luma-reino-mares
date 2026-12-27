@@ -1,4 +1,6 @@
-# Luma e o Reino das Marés — Versão 86 (HUD com texto inteiro) · JWJ Produções
+# Luma e o Reino das Marés — Versão 87 (status do menu inteiro) · JWJ Produções
+
+> **Versão 87 — status inferior do menu sem reticências** (auditoria 27/12/2026): a linha "💾 0/50 fases · Médio · 🦊×5 vidas · ❤️×5 corações · 🐚 0 conchas · 🔮 0/4 secretas" era mais larga que a coluna do menu no desktop e terminava em "0 conch...". Agora quebra em duas linhas curtas, texto inteiro em desktop, retrato e paisagem. Gameplay, centro livre e botões iguais; sem compressão de imagem/áudio. Cache `luma-reino-mares-v87-status-inteiro`. Inclui a v86.
 
 > **Versão 86 — HUD sem texto cortado** (auditoria 26/12/2026): a linha do objetivo na caixinha lateral ("🎯 Cristal 💎 · puzzle 0/3") era mais larga que a coluna estreita do HUD e o fim ficava atrás do aviso do topo ("…puz"). Agora o objetivo aparece em duas linhas curtas ("🎯 Cristal" / "puzzle 💎 0/3") e qualquer linha do HUD quebra dentro da caixa — texto inteiro e legível em retrato, paisagem e desktop, centro livre e botões grandes nos cantos iguais. Gameplay sem mudança. Cache `luma-reino-mares-v86-hud-texto-inteiro`. Inclui a v85.
 
