@@ -1362,6 +1362,89 @@ function scheduleStep(tr,s,t,spb){
  }
 }
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;curTrack=-1;musicList=null;}
+/* ===== v88: músicas mp3 enviadas por Francisco (29 faixas únicas;
+   1 arquivo veio duplicado) distribuídas pelo clima =====
+   Lazy load: só a faixa da tela/fase atual baixa, em partes base64
+   (musicas-b64/), vira Blob e toca em loop. SW não precacheia música;
+   guarda em cache runtime só o que já tocou. Se falhar, cai para a
+   música sintetizada antiga (fallback) e o jogo não trava.
+   Menu l01 game-of-kings · intro l02 epic-piano · final l03 happy-epic
+   bônus l04 game-on · secretas l05 evolving-realms
+   Capítulos (normal/chefe): 1 Praia l06/l07 · 2 Floresta l08/l09 ·
+   3 Caverna l10/l11 · 4 Névoa l12/l13 · 5 Amanhecer l14/l15 ·
+   6 Lanternas l16/l17 · 7 Sussurros l18/l19 · 8 Eclipse l20/l21 ·
+   9 Submersa l22/l23 · 10 Vórtex l24/l25
+   Veículos: trilhos l26 · voo l27 · barco l28 · balão l29 ·
+   submarino l22 (deep house) · foguete l13 (dubstep) */
+const MP3_PARTS={"l01": 2, "l02": 2, "l03": 3, "l04": 3, "l05": 2, "l06": 4, "l07": 2, "l08": 3, "l09": 4, "l10": 3, "l11": 3, "l12": 3, "l13": 4, "l14": 4, "l15": 3, "l16": 4, "l17": 1, "l18": 2, "l19": 2, "l20": 3, "l21": 3, "l22": 4, "l23": 3, "l24": 3, "l25": 3, "l26": 1, "l27": 2, "l28": 2, "l29": 3};
+const MP3_CHAPTER=[['l06','l07'],['l08','l09'],['l10','l11'],['l12','l13'],['l14','l15'],
+ ['l16','l17'],['l18','l19'],['l20','l21'],['l22','l23'],['l24','l25']];
+const MP3_VEHICLE={rails:'l26',plane:'l27',boat:'l28',balloon:'l29',sub:'l22',rocket:'l13'};
+const MP3_VOL=.5;
+let mp3El=null,mp3Src='',mp3Wanted='',mp3Token=0;const mp3Failed={},mp3Url={};
+const _startMusicSynth=startMusic,_stopMusicSynth=stopMusic;
+function mp3Pick(trackIdx,mode){
+ if(mode===true||mode==='bonus')return'l04';
+ if(mode==='special')return MP3_VEHICLE[(typeof L!=='undefined'&&L&&L.special)||'rails']||'l26';
+ if(typeof state!=='undefined'){
+  if(state==='menu')return'l01';
+  if(state==='intro')return'l02';
+  if(state==='finale')return'l03';
+ }
+ const idx=(typeof levelIdx!=='undefined')?levelIdx:trackIdx;
+ if(idx>=50)return'l05'; /* fases secretas */
+ const ch=Math.max(0,Math.min(9,Math.floor(idx/5)));
+ const isBoss=bossMusic||idx%5===4;
+ return MP3_CHAPTER[ch][isBoss?1:0];
+}
+function mp3Load(id){
+ if(mp3Url[id])return Promise.resolve(mp3Url[id]);
+ const total=MP3_PARTS[id];if(!total)return Promise.reject(new Error('faixa desconhecida '+id));
+ window.__MB64=window.__MB64||{};
+ const loadPart=i=>new Promise((res,rej)=>{
+  if(window.__MB64[id]&&window.__MB64[id][i-1])return res();
+  const s=document.createElement('script');
+  s.src='musicas-b64/'+id+'-'+i+'.js';
+  s.onload=()=>{s.remove();(window.__MB64[id]&&window.__MB64[id][i-1])?res():rej(new Error('parte vazia'))};
+  s.onerror=()=>{s.remove();rej(new Error('falha '+s.src))};
+  document.head.appendChild(s);});
+ let chain=Promise.resolve();
+ for(let i=1;i<=total;i++)chain=chain.then(()=>loadPart(i));
+ return chain.then(()=>{
+  const b64=window.__MB64[id].join('');delete window.__MB64[id];
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  mp3Url[id]=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+  return mp3Url[id];});
+}
+function mp3Ensure(){
+ if(mp3El)return mp3El;
+ mp3El=new Audio();mp3El.loop=true;mp3El.preload='auto';mp3El.volume=MP3_VOL;
+ mp3El.addEventListener('error',()=>{
+  if(!mp3Wanted||mp3Failed[mp3Wanted])return;
+  mp3Failed[mp3Wanted]=true;
+  if(!muted)_startMusicSynth(mp3LastIdx,mp3LastMode);},true);
+ return mp3El;
+}
+let mp3LastIdx=0,mp3LastMode=undefined;
+startMusic=function(trackIdx,mode){
+ audio();mp3LastIdx=trackIdx;mp3LastMode=mode;
+ const id=mp3Pick(trackIdx,mode);mp3Wanted=id;
+ if(muted){if(mp3El)mp3El.pause();return;}
+ if(mp3Failed[id]){if(mp3El)mp3El.pause();_startMusicSynth(trackIdx,mode);return;}
+ _stopMusicSynth();
+ const el=mp3Ensure(),token=++mp3Token;
+ if(mp3Src===id&&mp3Url[id]){
+  const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{});return;}
+ mp3Load(id).then(url=>{
+  if(token!==mp3Token||mp3Wanted!==id||muted)return;
+  mp3Src=id;el.src=url;el.load();el.volume=MP3_VOL;
+  const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{});
+ }).catch(()=>{
+  if(token!==mp3Token||mp3Wanted!==id)return;
+  mp3Failed[id]=true;if(!muted)_startMusicSynth(trackIdx,mode);});
+};
+stopMusic=function(){mp3Token++;mp3Wanted='';if(mp3El)mp3El.pause();_stopMusicSynth();};
 
 /* ---------------- estado / save ---------------- */
 let save={unlocked:1,done:[],difficulty:'medio',lastLevel:0,updatedAt:null,lives:5,maxHearts:5,yellowHearts:0,bonusCount:0,starCount:0,bossHeartChapters:[],v14:0,v36:0,talked:[],totalShells:0,relics:[],eco:null,v37:0,v39:0};let persistSoon=false;
@@ -4912,7 +4995,7 @@ bindTouch('tSpecial',null,()=>{if(state==='play')useSpecial();});
 $('talkBtn').addEventListener('pointerdown',e=>{e.preventDefault();audio();if(nearNpc)startDialogue(nearNpc);});
 $('dialogue').addEventListener('pointerdown',e=>{e.preventDefault();advanceDialogue();});
 $('dlgNext').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();advanceDialogue();});
-function toggleSound(){muted=!muted;try{localStorage.setItem('luma2d-muted',muted?'1':'0');}catch(e){}
+function toggleSound(){muted=!muted;if(muted&&typeof mp3El!=='undefined'&&mp3El)mp3El.pause();try{localStorage.setItem('luma2d-muted',muted?'1':'0');}catch(e){}
  if(master&&AC){master.gain.cancelScheduledValues(AC.currentTime);
   master.gain.setTargetAtTime(muted?0:MASTER_GAIN,AC.currentTime,.035);}
  $('btnSound').textContent=muted?'🔇':'🔊';
@@ -4920,7 +5003,8 @@ function toggleSound(){muted=!muted;try{localStorage.setItem('luma2d-muted',mute
  if(!muted&&state==='play'){if(L&&L.special)startMusic(levelIdx,'special');
   else startMusic(levelIdx);}
  if(!muted&&state==='bonus'&&bonus)startMusic(bonus.music,true);
- if(state==='menu')tryMenuMusic();}
+ if(state==='menu')tryMenuMusic();
+ if(!muted&&(state==='finale'||state==='intro')&&typeof mp3Wanted!=='undefined'&&mp3Wanted)startMusic(mp3LastIdx,mp3LastMode);}
 let pauseReturn='play';
 function togglePause(){if(state==='play'||state==='bonus'||state==='dialogue'){pauseReturn=state;state='pause';$('pauseOv').classList.remove('hidden');}
  else if(state==='pause'){state=pauseReturn;$('pauseOv').classList.add('hidden');}}
