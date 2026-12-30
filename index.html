@@ -810,6 +810,11 @@
    v53: luz, sombra e textura nas fases — luz direcional por
    capítulo/clima, sombras projetadas, texturas por material,
    reflexo/cáusticas na água, sem escurecer nem poluir.
+   v89: opção Qualidade Alta (Full HD fixo), desligada por padrão —
+   ligada trava a resolução interna no equivalente Full HD
+   (1920×1080 deitado / 1080×1920 em pé, proporção da tela mantida)
+   sem o adaptativo por FPS baixar; desligar volta ao padrão v56.
+   Gameplay, músicas v88 e salvamento iguais.
    v86: HUD com texto inteiro — objetivo em duas linhas curtas
    dentro da caixinha lateral, sem vazar atrás do aviso do topo
    (auditoria 26/12/2026).
@@ -852,6 +857,23 @@ let VW=960,VH=540,DPR=1;
    aparelho não segurar o ritmo — layout, botões e visual iguais,
    só a nitidez interna cede quando precisa. */
 let qualityStep=0;const QUALITY_STEPS=[1,.85,.7,.55];
+/* v89: Qualidade Alta (Full HD fixo) — DESLIGADA por padrão.
+   Ligada: a resolução interna do canvas fica travada no equivalente
+   Full HD (cabe em 1920×1080 deitado / 1080×1920 em pé, mantendo a
+   proporção da tela, sem distorcer) e o adaptativo por FPS NÃO baixa
+   nem sobe — pode pesar na fluidez de aparelho fraco, é escolha do
+   jogador. Desligada: volta o padrão v56 (teto 1.5 + degraus por FPS).
+   Guardada fora do save de progresso (como o som), p/ não mexer nele. */
+let highQuality=false;
+try{highQuality=localStorage.getItem('luma2d-high-quality')==='1';}catch(e){}
+function fullHdDpr(){
+ const portrait=VW<VH;
+ return Math.min((portrait?1080:1920)/Math.max(1,VW),(portrait?1920:1080)/Math.max(1,VH));}
+function setHighQuality(on){
+ highQuality=!!on;qualityStep=0;
+ if(typeof adaptAcc!=='undefined'){adaptAcc=0;adaptGood=0;intervalEma=16.7;} /* v89: desligar volta ao padrão limpo, sem degrau herdado */
+ try{localStorage.setItem('luma2d-high-quality',highQuality?'1':'0');}catch(e){}
+ resize();return highQuality;}
 let VIEW={w:960,h:540};
 let VIEWBASE={w:960,h:540},bossZoom=1; /* v84: zoom-out suave só na arena do chefe */
 function applyBossZoom(){VIEW.w=Math.round(VIEWBASE.w*bossZoom);VIEW.h=Math.round(VIEWBASE.h*bossZoom);}
@@ -864,7 +886,7 @@ function resize(){
  const vv=window.visualViewport;
  VW=Math.round(vv&&vv.width?vv.width:innerWidth);
  VH=Math.round(vv&&vv.height?vv.height:innerHeight);
- DPR=Math.min(devicePixelRatio||1,1.5)*QUALITY_STEPS[qualityStep];
+ DPR=highQuality?fullHdDpr():Math.min(devicePixelRatio||1,1.5)*QUALITY_STEPS[qualityStep]; /* v89 */
  const cw2=Math.round(VW*DPR),ch2=Math.round(VH*DPR);
  if(cv.width!==cw2||cv.height!==ch2){cv.width=cw2;cv.height=ch2;} /* v56: não realoca à toa */
  const aspect=VW/Math.max(1,VH);
@@ -4249,9 +4271,9 @@ function drawV64Background(chOverride){
   const iw=im.naturalWidth,ih=im.naturalHeight;
   const sc=Math.max(VIEW.w/iw,VIEW.h/ih)*1.05,dw=iw*sc,dh=ih*sc;
   const y=(VIEW.h-dh)/2-clamp(cam.y*.03,-60,60);
-  const key=c+'|'+Math.round(dw)+'x'+Math.round(dh);
+  const k=Math.min(1.25,Math.max(.6,DPR*scaleF()));
+  const key=c+'|'+Math.round(dw)+'x'+Math.round(dh)+'|'+k.toFixed(2); /* v89: cache acompanha a qualidade */
   if(!v64BgCache[key]){
-   const k=Math.min(1.25,Math.max(.6,DPR*scaleF()));
    const cv=document.createElement('canvas');
    cv.width=Math.max(2,Math.round(dw*2*k));cv.height=Math.max(2,Math.round(dh*k));
    const g=cv.getContext('2d');g.scale(k,k);
@@ -9868,7 +9890,9 @@ function v51Extras(){v51Ensure();
 function v51Access(){v51Ensure();const s=save.settings;
  const tg=(k,label)=>'<button class="diffBtn'+(s[k]?' sel':'')+'" data-act="set" data-k="'+k+'">'+label+': '+(s[k]?'ligado':'desligado')+'</button>';
  v51Panel('♿ Acessibilidade e salvamento',
-  '<div class="diffRow">'+tg('flash','🌦️ Menos flashes/clima')+tg('big','🔠 Texto maior')
+  '<div class="diffRow"><button class="diffBtn'+(highQuality?' sel':'')+'" data-act="highquality">✨ Qualidade Alta (Full HD fixo): '+(highQuality?'ligada':'desligada')+'</button></div>'
+  +'<p class="sub" style="margin:2px auto 6px">Mais nitidez sem baixar sozinha; aparelho fraco pode <b>perder fluidez</b>.</p>'
+  +'<div class="diffRow">'+tg('flash','🌦️ Menos flashes/clima')+tg('big','🔠 Texto maior')
   +tg('assist','🐢 Inimigos mais lentos')+tg('contrast','👁️ Contraste alto')+'</div>'
   +'<p class="sub">Exporte o salvamento para guardar ou levar para outro aparelho:</p>'
   +'<div class="diffRow"><button class="diffBtn" data-act="export">📤 Exportar salvamento</button>'
@@ -10011,6 +10035,9 @@ function v51PanelAction(act,k){v51Ensure();audio();
   if(save.menuMusic)tryMenuMusic();else{stopMusic();updateMenuSoundHint();}v51Extras();return;}
  if(act==='secretboss'){v51SecretBoss();return;}
  if(act==='altfinale'){v51AltFinale();return;}
+ if(act==='highquality'){setHighQuality(!highQuality);
+  toast(highQuality?'✨ Qualidade Alta ligada: Full HD fixo':'✨ Qualidade Alta desligada: padrão automático');
+  v51Access();return;}
  if(act==='set'){save.settings[k]=!save.settings[k];persist();v51Ensure();v51Access();return;}
  if(act==='export'){const t=$('v51SaveTxt');if(t){t.value=btoa(unescape(encodeURIComponent(JSON.stringify(save))));t.select();}
   toast('📤 Código gerado — copie e guarde!');return;}
@@ -10096,8 +10123,8 @@ let menuAcc=0,frameNo=0,intervalEma=16.7,adaptAcc=0,adaptGood=0;
 function frame(now){requestAnimationFrame(frame);
  const rawMs=now-last;last=now;frameNo++;
  if(rawMs>0&&rawMs<250)intervalEma=intervalEma*.94+rawMs*.06;
- adaptAcc+=rawMs;
- if(adaptAcc>1500&&(state==='play'||state==='bonus'||state==='menu')){adaptAcc=0;
+ if(highQuality){adaptAcc=0;adaptGood=0;}else adaptAcc+=rawMs; /* v89: nada acumula p/ baixar ao desligar */
+ if(!highQuality&&adaptAcc>1500&&(state==='play'||state==='bonus'||state==='menu')){adaptAcc=0; /* v89: Full HD fixo não varia por FPS */
   const slow=state==='menu'?intervalEma>46:intervalEma>22;
   if(slow&&qualityStep<QUALITY_STEPS.length-1){qualityStep++;adaptGood=0;resize();}
   else if(state!=='menu'&&intervalEma<17.8&&qualityStep>0){if(++adaptGood>=3){qualityStep--;adaptGood=0;resize();}}
@@ -10113,7 +10140,7 @@ function frame(now){requestAnimationFrame(frame);
 L=genLevel(0);buildMenu();$('btnSound').textContent=muted?'🔇':'🔊';tryMenuMusic();
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(!sessionStorage.getItem('lumaSwReload')){sessionStorage.setItem('lumaSwReload','1');location.reload();}}catch(e){}});}catch(e){}} /* v76: versao nova entra sem ficar presa no cache antigo */
-window.__LUMA__={v79Update,v79Draw,v79NearestSecret,v79Objective,v79Extra,CHAPTER_ENEMY_POOL,buildMenu,damageBoss,finishChapterEnd,get save(){return save;},npcLines,startDialogue,endDialogue,advanceDialogue,hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,prevFinale,finaleSkipReady,get finaleKind(){return finaleKind;},get finaleSlides(){return finaleSlides;},journeyHtml,openMapFromEnd,finishSecretBoss,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
+window.__LUMA__={v79Update,v79Draw,v79NearestSecret,v79Objective,v79Extra,CHAPTER_ENEMY_POOL,buildMenu,damageBoss,finishChapterEnd,get save(){return save;},npcLines,startDialogue,endDialogue,advanceDialogue,hasPower,bossesDefeated,armorTier,BOSS_POWERS,v70AssistPlatforms,get qualityStep(){return qualityStep;},get highQuality(){return highQuality;},setHighQuality,get DPR(){return DPR;},get canvasSize(){return{w:cv.width,h:cv.height};},get state(){return state;},get L(){return L;},player,startLevel,startFinale,finishFinale,startVictory,finishVictory,startChapterEnd,finishChapterEnd,CHAPTER_END,restartFromZero,get chapterT(){return chapterT;},levelComplete,VICTORY,get victoryT(){return victoryT;},get finaleT(){return finaleT;},get finaleSlide(){return finaleSlide;},nextFinale,prevFinale,finaleSkipReady,get finaleKind(){return finaleKind;},get finaleSlides(){return finaleSlides;},journeyHtml,openMapFromEnd,finishSecretBoss,FINALE_SLIDES,get view(){return VIEW;},get cam(){return cam;},
  get boss(){return L?L.boss:null;},get bossZoom(){return bossZoom;},bossFrameTarget,TRACKS,LEVELS,genLevel,update,NPC_DEFS,NPC_CHATS,npcLines,POWER_INFO,POWER_KINDS,applyPower,ENEMY_POOL,ENEMY_INFO,NOVELTIES,phaseNovelty,startDialogue,advanceDialogue,endDialogue,get dialogue(){return dialogue;},get nearNpc(){return nearNpc;},updateNearNpc,
  warpToBoss(){player.x=L.arenaX+200;player.y=380;},keys,startBonus,startIntro,finishIntro,get introT(){return introT;},get introSeen(){return introSeen;},LEVELS,TOTAL_LEVELS,genLevel,update,draw,get VIEW(){return VIEW;},get devicePortrait(){return devicePortrait;},get effectiveVertical(){return effectiveVertical;},resize,get bonus(){return bonus;},BONUS_VARIANTS,BONUS_TRACKS,SPECIAL_TRACKS,SPECIAL_TRACK_INDEX,startMusic,bonusLayout,get save(){return save;},toggleFullscreen,fsActive,loseLife,damageBoss,get musicList(){return musicList;},get curTrack(){return curTrack;},get shots(){return shots;},
  hitBoss(){if(L.boss){L.boss.invuln=0;damageBoss(99);}},useSpecial,punch,toggleTide,tide,tideSurfaceY,tideGroundRefY,tideTrait,TIDE_TRAITS,deathReturn,hasAbility,attackBox,speciesFor,friendFor,PHASE_TRACKS,SPECIAL_TRACKS_ALL,BONUS_TRACKS_ALL,CHAPTER_PALETTES,gainEnergy,addShells,SECRET_DEFS,secretUnlocked,pollGamepad,padUiFocus:padUiFocusInfo,BOSS_KINDS,CHAPTER_BOSSES,get shake(){return shake;},get hitStopT(){return hitStopT;},get camLook(){return camLook;},get impactRings(){return impactRings;},get energy(){return energy;},set energy(v){energy=v;updateEnergyBar();},get specialFxT(){return specialFxT;},get specialKills(){return specialKills;},snapCamToPlayer,keepPlayerInView,updateGlide,updateGlideBar,v51Ensure,v51Shop,v51AchPanel,v51DailyPanel,v51Extras,v51Access,v51PanelAction,v51Editor,v51PlayEditor,v51SecretBoss,v51AltFinale,v51Transform,v51Dodge,v51Photo,v51DailyProg,v51Update,v51DrawWorld,v51DrawScreen,audio,sfx,tone,noise,softTone,scheduleStep,v51Ambience,v51StopAmbience,get AC(){return AC;},get masterGain(){return master?master.gain.value:null;},MASTER_GAIN,v53Profile,v53Pattern,v53Backdrop,v53Ambient,V51_ACH,V51_OUTFITS,V51_PETS,V51_CHAPTERS};
